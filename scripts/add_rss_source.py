@@ -81,6 +81,11 @@ def add_source(url, category):
     folder.insertBefore(doc.createTextNode(closing.data + "  "), closing)
     folder.insertBefore(source, closing)
     updated = doc.toxml(encoding="UTF-8").replace(b"?>", b"?>\n", 1) + b"\n"
+    # The serializer escapes markup but can still emit XML-forbidden control characters.
+    try:
+        ET.fromstring(updated)
+    except ET.ParseError as error:
+        raise ValueError(f"Cannot add feed: generated OPML is invalid XML ({error}).") from error
 
     if git("status", "--porcelain", "--", OPML.name, capture=True) or OPML.read_bytes() != original:
         raise ValueError("opml.xml has changed. Resolve the changes and try again.")

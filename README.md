@@ -62,6 +62,14 @@ archive
 
 标准订阅源及其分类层级维护在 [`opml.xml`](./opml.xml) 中。归档任务只保存 RSS/Atom 文档本身，不下载或拆分其中的文章正文。
 
+在已配置 Git 推送目标的仓库中，传入订阅 URL 和已有分类名即可添加订阅：
+
+```sh
+python3 scripts/add_rss_source.py 'https://www.jonwilks.online/blog?format=rss' '英文博客'
+```
+
+脚本会在所有分类中检查 URL。已存在时只输出 `source exists` 并退出。新增时会输出 URL 和分类名，读取订阅标题作为 `SOURCE_NAME`，以 `add ${SOURCE_NAME}` 为消息提交 `opml.xml`，然后执行 `git push`。
+
 RSS 文档使用规范化 Feed URL 的 SHA-256 哈希前 16 位命名，例如：
 
 ```text

@@ -1,0 +1,11 @@
+{
+  "id": "dc4d61e936d45cf9b9f78194",
+  "title": "The return of the Xenon flash bug – Radxa Dragon Q8B edition",
+  "summary": "As I’m reviewing the Radxa Dragon Q8B single board computer, I noticed the board would hang (black screen, no SSH access) every time I took a photo with my DSLR camera. Let’s investigate. After running sbc-bench.sh on the board successfully, I switched to the glmark2-es2-wayland 3D graphics benchmark. It ran well for a while, but I noticed the board would j…",
+  "content": "<div><img width=\"720\" height=\"517\" src=\"https://www.cnx-software.com/wp-content/uploads/2026/11/Radxa-Dragon-Q8B-Xenon-Flash-bug-720x517.jpg\" alt=\"Radxa Dragon Q8B Xenon Flash bug\"></div>\n<p>As I’m reviewing the Radxa Dragon Q8B single board computer, I noticed the board would hang (black screen, no SSH access) every time I took a photo with my DSLR camera. Let’s investigate. After running sbc-bench.sh on the board successfully, I switched to the glmark2-es2-wayland 3D graphics benchmark. It ran well for a while, but I noticed the board would just hang after a while… I initially thought the graphics stack in the Armbian image might have an issue. I gave up and opened the CNX Software website in Chromium to take a photo for the review, and the board hung again right when I took a photo. I thought to myself there must definitely be an issue with the graphics stack, as the board was even unstable while browsing. But then, my brain finally woke up, and I had a “wait a minute!” moment. So I power-cycled the board [...]</p>\n<p>The post <a href=\"https://www.cnx-software.com/2026/11/29/the-return-of-the-xenon-flash-bug-radxa-dragon-q8b-edition/\" target=\"_blank\" rel=\"noopener noreferrer\">The return of the Xenon flash bug – Radxa Dragon Q8B edition</a> appeared first on <a href=\"https://www.cnx-software.com\" target=\"_blank\" rel=\"noopener noreferrer\">CNX Software - Embedded Systems News</a>.</p>",
+  "image": "https://www.cnx-software.com/wp-content/uploads/2026/11/Radxa-Dragon-Q8B-Xenon-Flash-bug-720x517.jpg",
+  "publishedAt": "2026-11-29T04:13:25Z",
+  "sourceId": "7c85dd9b51d568aa",
+  "sourceTitle": "CNX Software – Embedded Systems News",
+  "link": "https://www.cnx-software.com/2026/11/29/the-return-of-the-xenon-flash-bug-radxa-dragon-q8b-edition/"
+}

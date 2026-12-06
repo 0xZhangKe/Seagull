@@ -1,0 +1,11 @@
+{
+  "id": "69161fd560b70c8370eafb45",
+  "title": "datasette 1.0a47",
+  "summary": "Release: datasette 1.0a47 Several neat new features in today's Datasette alpha: Incoming many-to-one rows are now represented on the table page in the same way as many-to-many rows in Datasette 1.046 . You can now re-arrange the order in which columns are shown on the table in a way that mixes the relationship columns with the regular table content. Previou…",
+  "content": "<p><strong>Release:</strong> <a href=\"https://github.com/simonw/datasette/releases/tag/1.0a47\" target=\"_blank\" rel=\"noopener noreferrer\">datasette 1.0a47</a></p>\n        <p>Several neat new features in today&#x27;s Datasette alpha:</p>\n<ul>\n<li>Incoming many-to-one rows are now represented on the table page in the same way as many-to-many rows in <a href=\"https://simonwillison.net/2026/Dec/1/datasette/\" target=\"_blank\" rel=\"noopener noreferrer\">Datasette 1.046</a>.</li>\n<li>You can now re-arrange the order in which columns are shown on the table in a way that mixes the relationship columns with the regular table content. Previously the relationships always came at the end.</li>\n<li>On desktop, table columns can be dragged relative to each other, rather than having to use a separate ordering modal.</li>\n<li>This new column ordering is reflected in the URL, but is also be saved to <code>localStorage</code> so that when you return to a table it remembers your preferences.</li>\n<li>Related rows are displayed using a label. Datasette defaults to using a <code>name</code> or <code>column</code> table, but this release introduces the ability to configure a template like <code>{first_name} {last_name}</code> which brings in label data from more than one column.</li>\n<li>The label template can also now be set through the UI, allowing Datasette users to customize how different tables are presented as related rows.</li>\n</ul>\n<p>Here&#x27;s a short video showing how the new column sorting interface works:</p>\n\n  \n\n    \n    \n        <p>Tags: <a href=\"https://simonwillison.net/tags/datasette\" target=\"_blank\" rel=\"noopener noreferrer\">datasette</a></p>",
+  "image": null,
+  "publishedAt": "2026-12-02T20:09:05Z",
+  "sourceId": "052434531db837d6",
+  "sourceTitle": "Simon Willison's Weblog",
+  "link": "https://simonwillison.net/2026/Dec/2/datasette/"
+}

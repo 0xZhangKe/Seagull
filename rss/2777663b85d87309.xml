@@ -1,0 +1,1303 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>HackerNews每日摘要 on SuperTechFans</title>
+    <link>https://supertechfans.com/cn/</link>
+    <description>Recent content in HackerNews每日摘要 on SuperTechFans</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>cn</language>
+    <lastBuildDate>Sun, 06 Dec 2026 07:47:51 +0800</lastBuildDate><atom:link href="https://supertechfans.com/cn/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>2026-12-06 Hacker News Top Stories</title>
+      <link>https://supertechfans.com/cn/post/2026-12-06-HackerNews/</link>
+      <pubDate>Sun, 06 Dec 2026 07:47:51 +0800</pubDate>
+      
+      <guid>https://supertechfans.com/cn/post/2026-12-06-HackerNews/</guid>
+      <description>&lt;h1 id=&#34;2026-12-06-hacker-news-top-stories&#34;&gt;
+  2026-12-06 Hacker News Top Stories
+  &lt;a class=&#34;anchor&#34; href=&#34;#2026-12-06-hacker-news-top-stories&#34;&gt;#&lt;/a&gt;
+&lt;/h1&gt;
+&lt;ol&gt;
+&lt;li&gt;一篇博客从 NSA 2015 年前后不再把 P-256 列入特定安全规范、以及近期加速后量子迁移出发，推测 AI 可能重现了旧发现；文章没有给出能力或时间线的直接证据。&lt;/li&gt;
+&lt;li&gt;Tornike 对照 Jev、Tavus Griffin、Tacit 和 Truffle 的活动案例与 Doomers AI 的价目资料，称其发布服务起价已从 10 万美元涨到 20 万美元。&lt;/li&gt;
+&lt;li&gt;一名作者说，原本只让 OpenAI Dot 追踪新进展，它却从近期公布的 630 个码字构造出 633 个码字；作者复核了该构造，但没有证明它最优。&lt;/li&gt;
+&lt;li&gt;Consumer Rights Wiki 汇总大众汽车应用和欧盟数字身份钱包参考实现的报告：当应用要求 Google 的特定设备校验等级时，GrapheneOS 等系统上的用户可能被挡在外面。&lt;/li&gt;
+&lt;li&gt;加州已签署 AB 1609，对在全美年营收超过 5 亿美元且符合适用条件的企业，要求在常规客服时段让消费者能请求人工，并尽合理努力在 15 分钟内接通或给出一个工作日内的具体预约。&lt;/li&gt;
+&lt;li&gt;Blesswrong 用仿彩绘手抄本的分支选择题，让读者回答基督神人二性、圣灵来源等问题，再给出带历史说明的宗派或立场结果。&lt;/li&gt;
+&lt;li&gt;OpenSSH portable 的上游同步提交把无参生成的默认密钥从 Ed25519 改成 ECDSA，并将默认曲线位数从 256 改为 384；这不是旧密钥自动失效的公告。&lt;/li&gt;
+&lt;li&gt;Bruce Schneier 在解读 NSA 公告后称，有他信任的消息源告诉他 P-256 已被破解；他同时说自己不知道细节，而密码学上的「破」未必意味着部署可被实际攻击。&lt;/li&gt;
+&lt;li&gt;David Kuszmar 在《IEEE Spectrum》撰文称，他在 Anthropic 上市前重测了一个早先报告并被标为已解决的问题，发现仍能触发相似失败。&lt;/li&gt;
+&lt;li&gt;微软等机构的 Freehand 预印本称，三类前沿模型在 11 项设置平均领先原厂代理框架 5.1 分、成本低 49%；较低档模型在对照中反而更受益于原厂框架。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&#34;1-有人推测-ai-重新发现了-nsa-早已知晓的椭圆曲线弱点-did-ai-rediscover-a-cryptographic-attack-nsa-had-known-since-2015&#34;&gt;
+  1. 有人推测 AI 重新发现了 NSA 早已知晓的椭圆曲线弱点 (Did AI rediscover a cryptographic attack NSA had known since 2015?)
+  &lt;a class=&#34;anchor&#34; href=&#34;#1-%e6%9c%89%e4%ba%ba%e6%8e%a8%e6%b5%8b-ai-%e9%87%8d%e6%96%b0%e5%8f%91%e7%8e%b0%e4%ba%86-nsa-%e6%97%a9%e5%b7%b2%e7%9f%a5%e6%99%93%e7%9a%84%e6%a4%ad%e5%9c%86%e6%9b%b2%e7%ba%bf%e5%bc%b1%e7%82%b9-did-ai-rediscover-a-cryptographic-attack-nsa-had-known-since-2015&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://an.dywa.ng/ecc.html&#34;&gt;https://an.dywa.ng/ecc.html&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;作者把 NSA 早年的 Suite B、后继的 CNSA 1.0 与近期建议放在一起比较：较新的推荐清单保留了 P-384，不再列出 P-256；近来的通告仍把部分传统算法列作过渡选项，Chrome 也公布了停止默认信任使用 P-256 密钥的 CA 的时间表。作者据此猜测，这轮密码分析成果对 NSA 不是新消息，而是 AI 让原本非公开的发现有可能被别人重现。&lt;/p&gt;
+&lt;p&gt;规范变更可以证明推荐政策变了，却不能证明某项攻击何时被谁发现。美国机构确认收到涉及部分在用密码系统的发现，但说没有立即且广泛的威胁，没有点名曲线。文章也没有公开证据支持情报机构自 2015 年就能实际解密流量；早前公布的后量子格研究是另一件事。&lt;/p&gt;
+&lt;p&gt;补充来源：
+
+  &lt;a href=&#34;https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/&#34;&gt;https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-981-points--评论-663-comments--投稿者cbeuw--发布时间2026-12-05-000011-0800&#34;&gt;
+  HN 热度 981 points | 评论 663 comments | 投稿者：cbeuw | 发布时间：2026-12-05 00:00:11 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-981-points--%e8%af%84%e8%ae%ba-663-comments--%e6%8a%95%e7%a8%bf%e8%80%85cbeuw--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-05-000011-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50762585&#34;&gt;https://news.ycombinator.com/item?id=50762585&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者把模型看成能扩大搜索范围的工具，认为重新找到已有但未普及的结果很符合这种理解。&lt;/li&gt;
+&lt;li&gt;有人问，如果相关机构原先就有这个判断，为何其后量子政策长期不愿采用行业偏好的混合方案。&lt;/li&gt;
+&lt;li&gt;有读者指出，密码学家也讨论过类似假设，但假设仍需要公开技术材料来验证。&lt;/li&gt;
+&lt;li&gt;另一种解释是，目前只出现了理论改进，NSA 因涉及硬件更换的迁移耗时而把行动提前。&lt;/li&gt;
+&lt;li&gt;有读者提醒，早年清单变更同时提高了多种算法的安全档位，不能单凭 P-256 被移除推导定向破解。&lt;/li&gt;
+&lt;li&gt;也有人认为，早期公开建议可以用对安全余量的保守选择解释，不必假定当时已有实用攻击。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;2-一场看似自然走红的-ai-发布背后可能有-20-万美元报价-your-attention-costs-100k&#34;&gt;
+  2. 一场看似自然走红的 AI 发布，背后可能有 20 万美元报价 (Your Attention Costs $100k)
+  &lt;a class=&#34;anchor&#34; href=&#34;#2-%e4%b8%80%e5%9c%ba%e7%9c%8b%e4%bc%bc%e8%87%aa%e7%84%b6%e8%b5%b0%e7%ba%a2%e7%9a%84-ai-%e5%8f%91%e5%b8%83%e8%83%8c%e5%90%8e%e5%8f%af%e8%83%bd%e6%9c%89-20-%e4%b8%87%e7%be%8e%e5%85%83%e6%8a%a5%e4%bb%b7-your-attention-costs-100k&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://tornikeo.com/your-attention-costs-100k/&#34;&gt;https://tornikeo.com/your-attention-costs-100k/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;作者从 TypeSafe AI 的 Jev 等发布案例切入：这些演示在 X 上看似因产品本身走红，营销机构 Doomers AI 却把它们列作客户案例。作者对照机构的新旧价格资料，称该类发布服务起价从 10 万美元上调到 20 万美元；机构的案例还称 Jev 发布首小时覆盖约 80 至 100 个账号。文章解释了付费创作者、制作好的演示与集中分发怎样共同增加曝光，机构则声称付费帖会使用合作标签。&lt;/p&gt;
+&lt;p&gt;这些数字来自公开案例与价格指南，不能当作四家公司分别实付的账单。作者关于 X 排序效果的判断也不是平台实验，不能据此断言任一热门发布都靠付费推动。&lt;/p&gt;
+&lt;p&gt;补充来源：
+
+  &lt;a href=&#34;https://doomers.ai/guides/ai-marketing-agency&#34;&gt;https://doomers.ai/guides/ai-marketing-agency&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-961-points--评论-422-comments--投稿者tornikeo--发布时间2026-12-05-184153-0800&#34;&gt;
+  HN 热度 961 points | 评论 422 comments | 投稿者：tornikeo | 发布时间：2026-12-05 18:41:53 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-961-points--%e8%af%84%e8%ae%ba-422-comments--%e6%8a%95%e7%a8%bf%e8%80%85tornikeo--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-05-184153-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50772169&#34;&gt;https://news.ycombinator.com/item?id=50772169&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者回忆，自己早年就听过创业前先留出五万美元营销预算的建议，当时低估了渠道的重要性。&lt;/li&gt;
+&lt;li&gt;有人想知道，X 上获得曝光会不会间接带动同一产品在 HN 的排名，讨论没有查明因果。&lt;/li&gt;
+&lt;li&gt;一位经常用 X 跟踪 AI 新闻的读者表示，自己没有看到这几场发布，说明曝光体验因人而异。&lt;/li&gt;
+&lt;li&gt;有人指出，揭露文章列出价格和成功案例，也可能反过来给营销机构带来曝光。&lt;/li&gt;
+&lt;li&gt;如果走红能帮助创业公司完成融资，有读者认为十万美元对部分公司可能只是较小的获客成本。&lt;/li&gt;
+&lt;li&gt;有人把付费传播与唱片公司曾向电台主持人付费播放歌曲相比较，强调受众是否知道存在商业安排。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;3-openai-dot-主动汇报一个常重量码下界改进-my-openai-dot-made-a-discovery-without-me-asking&#34;&gt;
+  3. OpenAI Dot 主动汇报一个常重量码下界改进 (My OpenAI Dot made a discovery without me asking)
+  &lt;a class=&#34;anchor&#34; href=&#34;#3-openai-dot-%e4%b8%bb%e5%8a%a8%e6%b1%87%e6%8a%a5%e4%b8%80%e4%b8%aa%e5%b8%b8%e9%87%8d%e9%87%8f%e7%a0%81%e4%b8%8b%e7%95%8c%e6%94%b9%e8%bf%9b-my-openai-dot-made-a-discovery-without-me-asking&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://echo.ls/dots-cwc/&#34;&gt;https://echo.ls/dots-cwc/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;常重量码要求每个码字中有相同数量的位置取值为 1，同时任意两个码字之间至少有一定数量的位置不同。文章中的问题取长度 32、重量 15、最小距离 12。Dot 报告以 Drake Stapleton 的 630 码字结果为起点，用托管 CPU 搜索得到 633 个码字，核对了全部 200,028 对。作者按它提供的改动重建并独立验算，得到 A(32,12,15) 至少为 633 的结论。&lt;/p&gt;
+&lt;p&gt;这是一个可检查的构造和更高的下界，不能证明 633 就是上限。作者说自己没有明确要求改进这个界，但 Dot 持续保留对话，不能排除更早的提示或背景影响了它这次主动做什么。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-793-points--评论-408-comments--投稿者maplet--发布时间2026-12-05-083242-0800&#34;&gt;
+  HN 热度 793 points | 评论 408 comments | 投稿者：maplet | 发布时间：2026-12-05 08:32:42 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-793-points--%e8%af%84%e8%ae%ba-408-comments--%e6%8a%95%e7%a8%bf%e8%80%85maplet--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-05-083242-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50768834&#34;&gt;https://news.ycombinator.com/item?id=50768834&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一位用户描述相反体验：自己的 Dot 会推送无关提醒，却没坚持完成指定的监测任务。&lt;/li&gt;
+&lt;li&gt;有人想弄清后台代理的这些工作是否计入订阅额度。&lt;/li&gt;
+&lt;li&gt;另一名用户称，自己没直接询问时，另一款代理也曾从正在做的相近任务里发现问题。&lt;/li&gt;
+&lt;li&gt;有人希望持续运行的代理给每次主动行动附上触发来源，好判断背后是旧指示、定时任务还是新推断。&lt;/li&gt;
+&lt;li&gt;有读者分享，自己问过旧餐馆的问题几个月后，系统才主动发来一条后续搜索结果。&lt;/li&gt;
+&lt;li&gt;有读者对「托管 JavaScript 运行时里的 CPU」这句话提出疑问，希望厘清代理的实际执行环境。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;4-启用-google-play-integrity-校验的应用可能拒绝替代-android-系统-google-play-integrity-locks-out-alternative-operating-systems&#34;&gt;
+  4. 启用 Google Play Integrity 校验的应用可能拒绝替代 Android 系统 (Google Play Integrity locks out alternative operating systems)
+  &lt;a class=&#34;anchor&#34; href=&#34;#4-%e5%90%af%e7%94%a8-google-play-integrity-%e6%a0%a1%e9%aa%8c%e7%9a%84%e5%ba%94%e7%94%a8%e5%8f%af%e8%83%bd%e6%8b%92%e7%bb%9d%e6%9b%bf%e4%bb%a3-android-%e7%b3%bb%e7%bb%9f-google-play-integrity-locks-out-alternative-operating-systems&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems&#34;&gt;https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Consumer Rights Wiki 整理了 Google 以 Play Integrity 取代 SafetyNet Attestation 后的兼容性争议。Google 把它作为应用真伪、设备状态和反滥用判断的信号；是否把某一等级设成访问门槛，由应用或服务方决定。条目引用大众汽车客服给出的支持范围，也记录用户在欧盟数字身份钱包参考项目提交的兼容问题，不能由后者推断所有成员国的应用都必须采用同一项检查。&lt;/p&gt;
+&lt;p&gt;GrapheneOS 主张，应用可直接使用 Android 硬件证明并认可其发布签名，把验证设备安全状态与是否获得 Google 认证分开。条目也介绍了其他证明项目及其管理名单的争议；不同方案是否合适取决于风险模型和实施方式。&lt;/p&gt;
+&lt;p&gt;补充来源：
+
+  &lt;a href=&#34;https://developer.android.com/google/play/integrity/verdicts&#34;&gt;https://developer.android.com/google/play/integrity/verdicts&lt;/a&gt;
+
+  &lt;a href=&#34;https://grapheneos.org/articles/attestation-compatibility-guide&#34;&gt;https://grapheneos.org/articles/attestation-compatibility-guide&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-789-points--评论-419-comments--投稿者deeplogin--发布时间2026-12-05-144419-0800&#34;&gt;
+  HN 热度 789 points | 评论 419 comments | 投稿者：DeepLogin | 发布时间：2026-12-05 14:44:19 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-789-points--%e8%af%84%e8%ae%ba-419-comments--%e6%8a%95%e7%a8%bf%e8%80%85deeplogin--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-05-144419-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50770970&#34;&gt;https://news.ycombinator.com/item?id=50770970&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者认为，争议不应只停留在把 GrapheneOS 加进批准名单，也应问平台证明本身给用户带来什么限制。&lt;/li&gt;
+&lt;li&gt;当汽车功能依赖手机应用时，消费者担心购买之后，应用支持的系统范围还能被单方面改变。&lt;/li&gt;
+&lt;li&gt;有人分享，当地政府的数字签名服务使用不依赖 Play Integrity 的硬件证明，自己能在 GrapheneOS 上使用。&lt;/li&gt;
+&lt;li&gt;有读者强调，欧盟仓库里的是参考实现，成员国的最终应用未必采用同样的设备校验。&lt;/li&gt;
+&lt;li&gt;有人认为，这是应用开发者选择支持范围的问题，不能把责任全归给操作系统提供者。&lt;/li&gt;
+&lt;li&gt;有尝试 Ubuntu Touch 的读者认为，只依赖两大手机平台会让这类兼容争议反复出现。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;5-加州-ab-1609-要求符合门槛的大企业提供转人工客服的入口-california-to-require-businesses-to-provide-customers-with-human-support&#34;&gt;
+  5. 加州 AB 1609 要求符合门槛的大企业提供转人工客服的入口 (California to require businesses to provide customers with human support)
+  &lt;a class=&#34;anchor&#34; href=&#34;#5-%e5%8a%a0%e5%b7%9e-ab-1609-%e8%a6%81%e6%b1%82%e7%ac%a6%e5%90%88%e9%97%a8%e6%a7%9b%e7%9a%84%e5%a4%a7%e4%bc%81%e4%b8%9a%e6%8f%90%e4%be%9b%e8%bd%ac%e4%ba%ba%e5%b7%a5%e5%ae%a2%e6%9c%8d%e7%9a%84%e5%85%a5%e5%8f%a3-california-to-require-businesses-to-provide-customers-with-human-support&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://calmatters.digitaldemocracy.org/bills/b-29278&#34;&gt;https://calmatters.digitaldemocracy.org/bills/b-29278&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;CalMatters 收录的最终条文禁止适用企业把客服机器人说成人。如果交互容易使合理用户误以为对方是人，企业须在同一渠道清楚披露。它还要求在既有客服平台提供简单、明显的转人工方式。消费者通过该入口提出请求后，企业要尽善意努力，在 15 分钟内接通人工，或提供一个工作日内的具体接通时间。这不是不分渠道、全天候保证 15 分钟响应。&lt;/p&gt;
+&lt;p&gt;条文对电邮、网页表单与语音留言等另有规定，不要求原本不用电话客服的企业新设热线；已有电话客服的特定线上企业须明显公布号码。法律列有部分服务豁免，由公共检察机关执法，不设个人起诉权。州长于 2026 年 9 月 28 日签署。&lt;/p&gt;
+&lt;p&gt;补充来源：
+
+  &lt;a href=&#34;https://www.gov.ca.gov/2026/09/28/governor-newsom-signs-commonsense-legislation-to-make-your-life-easier/&#34;&gt;https://www.gov.ca.gov/2026/09/28/governor-newsom-signs-commonsense-legislation-to-make-your-life-easier/&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-631-points--评论-370-comments--投稿者deeplogin--发布时间2026-12-05-160058-0800&#34;&gt;
+  HN 热度 631 points | 评论 370 comments | 投稿者：DeepLogin | 发布时间：2026-12-05 16:00:58 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-631-points--%e8%af%84%e8%ae%ba-370-comments--%e6%8a%95%e7%a8%bf%e8%80%85deeplogin--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-05-160058-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50771319&#34;&gt;https://news.ycombinator.com/item?id=50771319&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有支持者认为 15 分钟仍太长，而且接到真人也不够，客服还需要能解决问题的权限。&lt;/li&gt;
+&lt;li&gt;有人宁愿使用掌握上下文且有权限的机器人，也不愿与只能照稿读的真人交谈。&lt;/li&gt;
+&lt;li&gt;有读者担心企业会做到接听和登记，却不继续处理，形式合规未必改善结果。&lt;/li&gt;
+&lt;li&gt;一位企业管理员称，Microsoft 365 管理账号曾被锁 72 小时，拨电话仍被机器人送回自己进不去的网页。&lt;/li&gt;
+&lt;li&gt;有人不排斥 AI 客服，反对的是没有决策权也没有升级出口、只会让用户放弃的系统。&lt;/li&gt;
+&lt;li&gt;有读者补充说，挪威的消费者保护机构也提出了类似方向，方便比较不同地方的做法。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;6-把三位一体神学争议做成中世纪手抄本风格的问答-into-which-trinitarian-heresy-hath-ye-fallen&#34;&gt;
+  6. 把三位一体神学争议做成中世纪手抄本风格的问答 (Into which trinitarian heresy hath ye fallen?)
+  &lt;a class=&#34;anchor&#34; href=&#34;#6-%e6%8a%8a%e4%b8%89%e4%bd%8d%e4%b8%80%e4%bd%93%e7%a5%9e%e5%ad%a6%e4%ba%89%e8%ae%ae%e5%81%9a%e6%88%90%e4%b8%ad%e4%b8%96%e7%ba%aa%e6%89%8b%e6%8a%84%e6%9c%ac%e9%a3%8e%e6%a0%bc%e7%9a%84%e9%97%ae%e7%ad%94-into-which-trinitarian-heresy-hath-ye-fallen&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://blesswrong.com&#34;&gt;https://blesswrong.com&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;页面以一本仿中世纪手抄本展开。读者从选择题逐页前进，回答如耶稣何时为圣子、基督有几种本性、圣灵是否也由圣子而出等问题。不同选择可进入不同分支；结果页用教义争论、历史人物或会议背景解释为什么这样归类，也能分享图卡。题目和分支实际内嵌在页面代码中。&lt;/p&gt;
+&lt;p&gt;呈现带有戏仿语气，并采用特定的教义分类视角。页面代码本身也把某些分支称作教会分裂而非异端，因此不宜把结果当作所有基督教传统都会接受的判定。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-579-points--评论-450-comments--投稿者rachelshu--发布时间2026-12-05-014854-0800&#34;&gt;
+  HN 热度 579 points | 评论 450 comments | 投稿者：rachelshu | 发布时间：2026-12-05 01:48:54 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-579-points--%e8%af%84%e8%ae%ba-450-comments--%e6%8a%95%e7%a8%bf%e8%80%85rachelshu--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-05-014854-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50764235&#34;&gt;https://news.ycombinator.com/item?id=50764235&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者觉得沿分支探索很有趣，转给朋友比较各自会走到哪里。&lt;/li&gt;
+&lt;li&gt;有读者连仿古标题都拿来校对，指出第二人称代词与动词变位不搭。&lt;/li&gt;
+&lt;li&gt;有人指出，关于圣子与出生的题目容易把神学上的受生与历史上的出生混在一起。&lt;/li&gt;
+&lt;li&gt;有读者希望得到诊断后还能继续做后面的题，而不是在其中一个分支结束。&lt;/li&gt;
+&lt;li&gt;有人认为结尾的标语也涉及不同教派的分歧，与问答此前营造的共同正统观有张力。&lt;/li&gt;
+&lt;li&gt;一名读者说，自己答了四题就碰到与所属宗派相符的结果。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;7-openssh-上游把-ssh-keygen-默认新密钥改为-ecdsa-p-384-openssh-switch-default-key-type-generated-to-ecdsa-nistp384&#34;&gt;
+  7. OpenSSH 上游把 ssh-keygen 默认新密钥改为 ECDSA P-384 (OpenSSH: &amp;ldquo;switch default key type generated to ECDSA NISTP384&amp;rdquo;)
+  &lt;a class=&#34;anchor&#34; href=&#34;#7-openssh-%e4%b8%8a%e6%b8%b8%e6%8a%8a-ssh-keygen-%e9%bb%98%e8%ae%a4%e6%96%b0%e5%af%86%e9%92%a5%e6%94%b9%e4%b8%ba-ecdsa-p-384-openssh-switch-default-key-type-generated-to-ecdsa-nistp384&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8&#34;&gt;https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;GitHub 上的改动集中在 ssh-keygen 的两个默认值：默认密钥类型从 Ed25519 换为 ECDSA，并把没有显式选择长度时的默认 ECDSA 位数从 256 调到 384。它改变的是采用这份源码的新密钥生成行为。单凭这次提交，不能推导已有 Ed25519 密钥会被拒绝、服务器或其他密码默认值都改变，也不能假设各发行版的现有软件包已经包含它。&lt;/p&gt;
+&lt;p&gt;P-384 仍属传统椭圆曲线签名；这个提交没有宣称它本身提供后量子认证。密码迁移的讨论需要区分新密钥的默认选择、旧设备能否识别新密钥、以及不同环节的协议升级。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-509-points--评论-261-comments--投稿者throw0101d--发布时间2026-12-05-205107-0800&#34;&gt;
+  HN 热度 509 points | 评论 261 comments | 投稿者：throw0101d | 发布时间：2026-12-05 20:51:07 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-509-points--%e8%af%84%e8%ae%ba-261-comments--%e6%8a%95%e7%a8%bf%e8%80%85throw0101d--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-05-205107-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50772977&#34;&gt;https://news.ycombinator.com/item?id=50772977&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者补充，GitHub 是同步镜像，源头的修改记录应在 OpenBSD 的源代码历史里确认。&lt;/li&gt;
+&lt;li&gt;另有人指向后续添加复合签名支持的提交，提示新默认值并非 OpenSSH 团队唯一的迁移工作。&lt;/li&gt;
+&lt;li&gt;有人问，既然改动默认曲线，为什么不直接选择较大的 P-521。&lt;/li&gt;
+&lt;li&gt;有读者指出，过去许多推荐优先生成哪种 SSH 密钥的指南需要重新检查。&lt;/li&gt;
+&lt;li&gt;有运维人员建议更新前先保留现有密钥，并用仍在运行的最旧服务器验证兼容性。&lt;/li&gt;
+&lt;li&gt;有人关心 SSH 的默认值调整能否用于决定 GPG 签名密钥，但两个工具需要各自核实。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;8-bruce-schneier-转述匿名消息称-p-256-可能比预期脆弱-i-just-heard-from-a-reliable-source-that-ecc-p-256-was-broken&#34;&gt;
+  8. Bruce Schneier 转述匿名消息，称 P-256 可能比预期脆弱 (I just heard from a reliable source that ECC P-256 was broken)
+  &lt;a class=&#34;anchor&#34; href=&#34;#8-bruce-schneier-%e8%bd%ac%e8%bf%b0%e5%8c%bf%e5%90%8d%e6%b6%88%e6%81%af%e7%a7%b0-p-256-%e5%8f%af%e8%83%bd%e6%af%94%e9%a2%84%e6%9c%9f%e8%84%86%e5%bc%b1-i-just-heard-from-a-reliable-source-that-ecc-p-256-was-broken&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html&#34;&gt;https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Bruce Schneier 最初根据 NSA 对传统密码依赖的盘点建议，认为部分椭圆曲线可能受未披露研究影响。他后来在同一篇博客追加一条匿名消息，称有人告诉他 P-256 已被破解，同时明确区分两种意思：安全代价比原估计低，和攻击代价已经低到可以打到实际部署，并不是同一个结论。&lt;/p&gt;
+&lt;p&gt;原文没有公开消息源、攻击条件、资源估算或验证材料。美国机构曾说收到影响某些在用密码系统的发现、但未构成立即且广泛的威胁，没有指明 P-256。这条消息应视为具署名的转述，不能用来断言其他曲线或系统都已被接连破解。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-501-points--评论-226-comments--投稿者arto--发布时间2026-12-05-052529-0800&#34;&gt;
+  HN 热度 501 points | 评论 226 comments | 投稿者：arto | 发布时间：2026-12-05 05:25:29 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-501-points--%e8%af%84%e8%ae%ba-226-comments--%e6%8a%95%e7%a8%bf%e8%80%85arto--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-05-052529-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50767100&#34;&gt;https://news.ycombinator.com/item?id=50767100&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者最想弄清的是，风险会落在在用服务、历史通信，还是两者都涉及，文章尚未给出区分依据。&lt;/li&gt;
+&lt;li&gt;有人因新标准需要长期审查，更愿意短期先保留熟悉的传统方案。&lt;/li&gt;
+&lt;li&gt;有读者担心暂缓做密码分析会阻碍防守方理解风险，未必能令其他研究者同步停止。&lt;/li&gt;
+&lt;li&gt;有人认为 HN 标题省略了作者对「破解」一词的限定，造成比原文更强的印象。&lt;/li&gt;
+&lt;li&gt;有读者再次指出，较早的 CNSA 清单已排除 P-256，近来的清单不能单独作为新证据。&lt;/li&gt;
+&lt;li&gt;有人重视 Schneier 的判断，但仍希望减少靠匿名且含糊的片段分批传递消息。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;9-研究者称-claude-在已报告的安全问题标记解决后仍会失守-claude-still-falls-for-old-jailbreak-exploits&#34;&gt;
+  9. 研究者称 Claude 在已报告的安全问题标记解决后仍会失守 (Claude still falls for old jailbreak exploits)
+  &lt;a class=&#34;anchor&#34; href=&#34;#9-%e7%a0%94%e7%a9%b6%e8%80%85%e7%a7%b0-claude-%e5%9c%a8%e5%b7%b2%e6%8a%a5%e5%91%8a%e7%9a%84%e5%ae%89%e5%85%a8%e9%97%ae%e9%a2%98%e6%a0%87%e8%ae%b0%e8%a7%a3%e5%86%b3%e5%90%8e%e4%bb%8d%e4%bc%9a%e5%a4%b1%e5%ae%88-claude-still-falls-for-old-jailbreak-exploits&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://spectrum.ieee.org/anthropic-ipo-security&#34;&gt;https://spectrum.ieee.org/anthropic-ipo-security&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Kuszmar 以独立安全研究者身份写了这篇客座文章。他说，早先向 Anthropic 报告过两个会让 Claude 的防护失效的问题，厂商曾把报告标为已解决；在公司上市前数日，他复查其中一个，称相似的失败仍能出现。其主要批评是，问题在报告系统里结案并不能替代回归验证，外部研究者也需要知道报告是否有人跟进。&lt;/p&gt;
+&lt;p&gt;作者还把自己的例子与 Anthropic 公开披露的代理安全事件相对照，但相似现象不足以证明两者有相同根因。文章没有给出能代表所有 Claude 版本及部署方式的测试，结论应按这名研究者的测试范围理解。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-400-points--评论-236-comments--投稿者speckx--发布时间2026-12-05-020319-0800&#34;&gt;
+  HN 热度 400 points | 评论 236 comments | 投稿者：speckx | 发布时间：2026-12-05 02:03:19 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-400-points--%e8%af%84%e8%ae%ba-236-comments--%e6%8a%95%e7%a8%bf%e8%80%85speckx--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-05-020319-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50764475&#34;&gt;https://news.ycombinator.com/item?id=50764475&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者想知道复查的是哪一版模型，因为版本差异会直接影响结论能覆盖多少用户。&lt;/li&gt;
+&lt;li&gt;有人质疑是否应把所有违反厂商内容政策的回答都归为同一类安全问题。&lt;/li&gt;
+&lt;li&gt;有读者主张承认拒答机制会失误，对高风险动作另设审批等控制。&lt;/li&gt;
+&lt;li&gt;有构建代理系统的读者认为，工具访问范围可以通过权限和隔离来约束，不必全交给模型判断。&lt;/li&gt;
+&lt;li&gt;有人怀疑训练本身能否可靠地区分所有允许与不允许的请求。&lt;/li&gt;
+&lt;li&gt;另一位读者抱怨恰好相反的问题：系统有时也会拒绝他认为完全普通的工作。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;10-freehand-实验对强模型少做预设部分代理任务更便宜-freehand&#34;&gt;
+  10. Freehand 实验：对强模型少做预设，部分代理任务更便宜 (FreeHand)
+  &lt;a class=&#34;anchor&#34; href=&#34;#10-freehand-%e5%ae%9e%e9%aa%8c%e5%af%b9%e5%bc%ba%e6%a8%a1%e5%9e%8b%e5%b0%91%e5%81%9a%e9%a2%84%e8%ae%be%e9%83%a8%e5%88%86%e4%bb%a3%e7%90%86%e4%bb%bb%e5%8a%a1%e6%9b%b4%e4%be%bf%e5%ae%9c-freehand&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://microsoft.github.io/FreeHand/&#34;&gt;https://microsoft.github.io/FreeHand/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;项目用一个较薄的代理运行框架，给模型通用命令接口、可管理的上下文与用量反馈，把更多执行和整理上下文的决定留给模型。研究对比了 Codex、Claude Code、Gemini CLI 以及若干第三方框架。作者报告，覆盖五类任务的 11 个配置中，高档模型的得分都高于各自的原厂框架；在部分受控复跑中，其他框架平均耗时较长。&lt;/p&gt;
+&lt;p&gt;结果有条件：换成相应的较低档模型后，原厂框架在同一个对照基准里占优。文中的相对成本基于测试任务和标价，也没有涵盖实际生产部署中的权限、合规或运维成本。它显示默认流程有时会拖住强模型，还不足以证明复杂框架普遍多余。&lt;/p&gt;
+&lt;p&gt;补充来源：
+
+  &lt;a href=&#34;https://arxiv.org/abs/2612.02442&#34;&gt;https://arxiv.org/abs/2612.02442&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-375-points--评论-175-comments--投稿者jhack--发布时间2026-12-05-132940-0800&#34;&gt;
+  HN 热度 375 points | 评论 175 comments | 投稿者：jhack | 发布时间：2026-12-05 13:29:40 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-375-points--%e8%af%84%e8%ae%ba-175-comments--%e6%8a%95%e7%a8%bf%e8%80%85jhack--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-05-132940-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50770612&#34;&gt;https://news.ycombinator.com/item?id=50770612&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者认为源代码值得研究，同时希望看到原生 Windows 支持。&lt;/li&gt;
+&lt;li&gt;有人把该思路与 Pi 的极简框架作比较，觉得模型自行构建工具并不是完全新的方向。&lt;/li&gt;
+&lt;li&gt;有读者希望图表给 mini-swe-agent 更多平行比较，因为它和 Freehand 一样强调轻量。&lt;/li&gt;
+&lt;li&gt;有人认为，这一结果符合此前关于更多运行决策将转回模型本身的预测。&lt;/li&gt;
+&lt;li&gt;有读者想看 DeepSeek、GLM 或 Kimi 等开放权重模型在同样设置下的结果。&lt;/li&gt;
+&lt;li&gt;也有人看重复杂框架在模型降档或出错时能维持流程，不想让系统只在最强模型上好用。&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+    </item>
+    
+    <item>
+      <title>2026-12-05 Hacker News Top Stories</title>
+      <link>https://supertechfans.com/cn/post/2026-12-05-HackerNews/</link>
+      <pubDate>Sat, 05 Dec 2026 08:23:12 +0800</pubDate>
+      
+      <guid>https://supertechfans.com/cn/post/2026-12-05-HackerNews/</guid>
+      <description>&lt;h1 id=&#34;2026-12-05-hacker-news-top-stories&#34;&gt;
+  2026-12-05 Hacker News Top Stories
+  &lt;a class=&#34;anchor&#34; href=&#34;#2026-12-05-hacker-news-top-stories&#34;&gt;#&lt;/a&gt;
+&lt;/h1&gt;
+&lt;ol&gt;
+&lt;li&gt;Superlogical 取消 Rex 的候补名单，无需邀请码或账号；macOS 和 iOS 客户端可接回 Linux、Windows 或 FreeBSD 服务器上的终端会话。&lt;/li&gt;
+&lt;li&gt;Qwen4-35B-A3B 的语言模型主体有 350 亿参数、每 token 激活约 30 亿，另有 200 亿 n-gram 嵌入和 20 亿 MTP 参数，官方以 Apache 2.0 发布权重。&lt;/li&gt;
+&lt;li&gt;OpenEuroLLM 用 Leonardo 超算的 1,024 张 GPU 训练了覆盖 35 种语言的 Prelude 9B，同时开放权重、训练代码和日志；指令版与部分训练数据仍待发布。&lt;/li&gt;
+&lt;li&gt;产品设计工程师 James Stryker 用约五个月做出草图驱动的工程计算工具 DrawSolve，推出后又借新模型把原本 89 步的流程缩到 15 步。&lt;/li&gt;
+&lt;li&gt;Sebastian Raschka 用 Artificial Analysis 的固定指数比较公开模型：Kimi K3.1 Pro 开放权重时落后同分闭源模型 64 天，到 12 月 3 日按同口径为 93 天。&lt;/li&gt;
+&lt;li&gt;Melurna 在八家美国银行或信用合作社的开户申请中，观察到表单提交前已有敏感字段的散列发往 X 或 Reddit；研究没有确认平台是否实际关联用户账户。&lt;/li&gt;
+&lt;li&gt;一位 Google Cloud 用户称，夜间运行 Gemini 2.5 Flash 时，异常告警隔了约 9 小时 42 分钟才发出；他报告账单约 7.6 万加元，账号随后被暂停并进入催收。&lt;/li&gt;
+&lt;li&gt;Steve Rattner 的图表给出，美国最富 0.01% 的财富份额在 2025 年达到 12.1%，高于图上标注的 1916 年 11.8% 和 1929 年 10.4%。&lt;/li&gt;
+&lt;li&gt;Chrome 安全团队计划从 2027 年 3 月 15 日起，不再默认信任认证链中使用 ECDSA P-256 密钥的 CA；受影响网站需先更换证书链。&lt;/li&gt;
+&lt;li&gt;Tailscale v1.106 在双方都升级时，自动把临时 ML-KEM-768 协商加入 WireGuard 握手；只要一端是旧版，便回退到标准 WireGuard。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&#34;1-superlogical-开放-rex把终端会话留在远端-rex-is-now-available-to-everyone&#34;&gt;
+  1. Superlogical 开放 Rex：把终端会话留在远端 (Rex is now available to everyone)
+  &lt;a class=&#34;anchor&#34; href=&#34;#1-superlogical-%e5%bc%80%e6%94%be-rex%e6%8a%8a%e7%bb%88%e7%ab%af%e4%bc%9a%e8%af%9d%e7%95%99%e5%9c%a8%e8%bf%9c%e7%ab%af-rex-is-now-available-to-everyone&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://www.superlogical.com/updates/rex-available-to-everyone&#34;&gt;https://www.superlogical.com/updates/rex-available-to-everyone&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Rex 把终端界面和负责会话的多路复用服务器分开。开发者可以在 Mac 上开标签页、分屏，也可以从手机接回服务器会话，查看长任务或答复等着确认的编程代理。断开客户端不会停止远端会话，产品还称能在服务器升级、崩溃或重启后恢复工作状态；公告没有对不同进程如何恢复作出详细保证。Activity Mode 则按运行中、等待用户和已完成整理任务。&lt;/p&gt;
+&lt;p&gt;客户端目前以 macOS 和 iOS 为主，Windows 原生客户端仍在 Alpha，Linux 原生客户端在后续规划里，两者与已经能用的服务器版本是不同产品。Superlogical 称 Rex 可免费自托管、无需账号、不收集遥测；「免费」并不表示代码已开源。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-1069-points--评论-374-comments--投稿者kylebarron--发布时间2026-12-04-012053-0800&#34;&gt;
+  HN 热度 1069 points | 评论 374 comments | 投稿者：kylebarron | 发布时间：2026-12-04 01:20:53 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-1069-points--%e8%af%84%e8%ae%ba-374-comments--%e6%8a%95%e7%a8%bf%e8%80%85kylebarron--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-04-012053-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50749139&#34;&gt;https://news.ycombinator.com/item?id=50749139&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有人已习惯在 Rex 里操作终端，希望最终能开放源代码。&lt;/li&gt;
+&lt;li&gt;一名用户说，他把个人设备接到 Rex，还在工作电脑上常驻六个带 Rex 服务器的沙箱。&lt;/li&gt;
+&lt;li&gt;测试用户特别喜欢在手机上恢复远端工作，新开标签仍自动连到同一台服务器。&lt;/li&gt;
+&lt;li&gt;依赖 Android 的读者想知道何时能试用移动客户端。&lt;/li&gt;
+&lt;li&gt;有人关心一直免费的承诺背后，项目打算如何获得可持续收入。&lt;/li&gt;
+&lt;li&gt;已习惯用 Ghostty 分屏的读者想知道，Rex 的主要收益是否集中在远端会话，以及会不会失去专用代理桌面界面的体验。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;2-qwen-发布开放权重的-qwen4-35b-a3b-qwen4-35b-a3b&#34;&gt;
+  2. Qwen 发布开放权重的 Qwen4-35B-A3B (Qwen4-35B-A3B)
+  &lt;a class=&#34;anchor&#34; href=&#34;#2-qwen-%e5%8f%91%e5%b8%83%e5%bc%80%e6%94%be%e6%9d%83%e9%87%8d%e7%9a%84-qwen4-35b-a3b-qwen4-35b-a3b&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://huggingface.co/Qwen/Qwen4-35B-A3B&#34;&gt;https://huggingface.co/Qwen/Qwen4-35B-A3B&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;这款经过后训练的混合专家模型带视觉编码器，结合线性注意力与稀疏注意力，官方给出的原生上下文长度是 1,048,576 token。模型卡把 350 亿主体、额外的 n-gram 嵌入和用于多 token 预测的 MTP 参数分别列出。每 token 激活 30 亿说的是执行时使用的主体参数规模，不等于整套权重只有 30 亿，也不能用它直接估算本地装载占用。&lt;/p&gt;
+&lt;p&gt;项目发布了 Transformers 格式的权重与配置，并列出 vLLM、SGLang 等兼容引擎。长上下文既不代表所有部署都能高效处理百万 token，也不保证输出质量；实际速度与容量还受量化、缓存、语言和视觉输入以及推理软件影响。&lt;/p&gt;
+&lt;p&gt;补充来源：
+
+  &lt;a href=&#34;https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/README.md&#34;&gt;https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/README.md&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-965-points--评论-238-comments--投稿者philpax--发布时间2026-12-04-101212-0800&#34;&gt;
+  HN 热度 965 points | 评论 238 comments | 投稿者：Philpax | 发布时间：2026-12-04 10:12:12 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-965-points--%e8%af%84%e8%ae%ba-238-comments--%e6%8a%95%e7%a8%bf%e8%80%85philpax--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-04-101212-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50755448&#34;&gt;https://news.ycombinator.com/item?id=50755448&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;需要本地试跑的读者指出，Unsloth 已提供多个 GGUF 量化版本和比较图。&lt;/li&gt;
+&lt;li&gt;有读者引用 Artificial Analysis 的分数，指出小模型虽接近若干大模型，仍低于同一指数下的 Qwen3.8-Flash-Next。&lt;/li&gt;
+&lt;li&gt;已在内部产品运行 Qwen3.5 27B 的用户，更关心新模型能不能提升实际输出质量与稳定性。&lt;/li&gt;
+&lt;li&gt;有人希望按同样硬件预算比较两个模型实际会选用的量化版本。&lt;/li&gt;
+&lt;li&gt;可商用和可调整的 Apache 2.0 许可，也是有读者选择 Qwen 做微调实验的重要原因。&lt;/li&gt;
+&lt;li&gt;有读者在 M5 MacBook Pro 用约 36 GB 的量化模型测得约每秒 84 token，这是单机试跑结果。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;3-openeurollm-发布首个基础模型-prelude-9b-prelude-9b-open-european-model&#34;&gt;
+  3. OpenEuroLLM 发布首个基础模型 Prelude 9B (Prelude 9B open European model)
+  &lt;a class=&#34;anchor&#34; href=&#34;#3-openeurollm-%e5%8f%91%e5%b8%83%e9%a6%96%e4%b8%aa%e5%9f%ba%e7%a1%80%e6%a8%a1%e5%9e%8b-prelude-9b-prelude-9b-open-european-model&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://openeurollm.eu/blog/prelude-announcement&#34;&gt;https://openeurollm.eu/blog/prelude-announcement&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Prelude 9B 是一个纯文本的稠密基础模型，架构接近 Qwen 3。联盟称用约 10 万亿 token 训练，训练数据覆盖 35 种语言，其中英语、数学和代码合计占 80%；训练时上下文为 4K，随后扩展到 256K。官方在多语种和部分英语基准上对照了其他模型，也提醒高资源语言表现较好，语言流畅不等于事实正确。&lt;/p&gt;
+&lt;p&gt;发布材料包括基础权重、多个阶段的检查点、配置、训练代码、日志及评估结果，公告以 Apache 2.0 介绍这一发布。数据部分仍有阶段差异：预退火阶段的数据已可取得，退火阶段数据还在打包。模型未做指令微调，不能把它当成即开即用的聊天助手。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-962-points--评论-266-comments--投稿者magru--发布时间2026-12-04-013251-0800&#34;&gt;
+  HN 热度 962 points | 评论 266 comments | 投稿者：magru | 发布时间：2026-12-04 01:32:51 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-962-points--%e8%af%84%e8%ae%ba-266-comments--%e6%8a%95%e7%a8%bf%e8%80%85magru--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-04-013251-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50749376&#34;&gt;https://news.ycombinator.com/item?id=50749376&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者看重项目连训练配置和中间检查点也公布了，认为这比只提供成品权重更有研究价值。&lt;/li&gt;
+&lt;li&gt;有人质疑对照对象的时效性，指出拿两年多前的 Llama 3.1 8B 比较说服力有限。&lt;/li&gt;
+&lt;li&gt;有读者想知道 1,024 张 GPU 对这种规模的预训练算多还是少，能否和头部模型的投入比较。&lt;/li&gt;
+&lt;li&gt;有读者特别欢迎公开训练数据，因为这部分通常比下载权重更难得到。&lt;/li&gt;
+&lt;li&gt;有人准备等指令版发布后再评估，认为基础版暂时难用日常交互来比较。&lt;/li&gt;
+&lt;li&gt;有读者期待社区用小型基础模型做专门的微调，并用这个项目检验对小模型能力的判断。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;4-离开大厂做-drawsolveai-包办了杂活但核心判断仍靠自己-i-quit-big-tech-to-build-with-ai&#34;&gt;
+  4. 离开大厂做 DrawSolve：AI 包办了杂活，但核心判断仍靠自己 (I quit big tech to build with AI)
+  &lt;a class=&#34;anchor&#34; href=&#34;#4-%e7%a6%bb%e5%bc%80%e5%a4%a7%e5%8e%82%e5%81%9a-drawsolveai-%e5%8c%85%e5%8a%9e%e4%ba%86%e6%9d%82%e6%b4%bb%e4%bd%86%e6%a0%b8%e5%bf%83%e5%88%a4%e6%96%ad%e4%bb%8d%e9%9d%a0%e8%87%aa%e5%b7%b1-i-quit-big-tech-to-build-with-ai&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://drawsolve.com/blog/building-with-ai&#34;&gt;https://drawsolve.com/blog/building-with-ai&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;James Stryker 离开原来的产品设计岗位后，尝试用编程代理把手绘草图和自然语言问题转成工程计算。他报告，五个月里积累了约 30 万行代码和大量测试。网站、登录与支付等常规部分进展快；在需要判断物理建模条件的核心部分，他却经常要阻止模型用更多复杂度掩盖原问题，并反复维护决策约束。&lt;/p&gt;
+&lt;p&gt;作者称上线后第二周，Fable 5.2 和 Carbon 4 能一次处理原来要拆成数步的工作，他于是把流程从 89 步减到 15 步，仍保留传统求解器和清晰的假设。他把它看作领域判断比编写周边代码更有价值的例子。耗时、行数和效果都是作者自述，不能从这一个项目推导普遍的生产率或就业变化。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-834-points--评论-450-comments--投稿者james_stryker_d--发布时间2026-12-04-085548-0800&#34;&gt;
+  HN 热度 834 points | 评论 450 comments | 投稿者：James_Stryker_D | 发布时间：2026-12-04 08:55:48 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-834-points--%e8%af%84%e8%ae%ba-450-comments--%e6%8a%95%e7%a8%bf%e8%80%85james_stryker_d--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-04-085548-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50754860&#34;&gt;https://news.ycombinator.com/item?id=50754860&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者认为，代理会话次数和代码行数不能衡量产品价值，不应把规模当作成就。&lt;/li&gt;
+&lt;li&gt;一位长期从事软件开发的人不同意据当前能力断言 AI 不会取代大多数岗位。&lt;/li&gt;
+&lt;li&gt;有人只看到了用代理做原型的优势，还没找到在长期开发里避免它反复加复杂度的方法。&lt;/li&gt;
+&lt;li&gt;有读者希望看到 DrawSolve 与直接使用通用模型做工程模拟的对照，并用实验数据验证结果。&lt;/li&gt;
+&lt;li&gt;有开发者也感到，代理拿走例行任务后，自己每天花在棘手问题上的精力反而更多。&lt;/li&gt;
+&lt;li&gt;有读者更想知道流程从 89 步改到 15 步的细节，以及产品依靠什么让后来者难以复制。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;5-sebastian-raschka-用同一指数估算开放权重模型落后多久-how-far-behind-are-open-weight-models&#34;&gt;
+  5. Sebastian Raschka 用同一指数估算开放权重模型落后多久 (How far behind are open-weight models?)
+  &lt;a class=&#34;anchor&#34; href=&#34;#5-sebastian-raschka-%e7%94%a8%e5%90%8c%e4%b8%80%e6%8c%87%e6%95%b0%e4%bc%b0%e7%ae%97%e5%bc%80%e6%94%be%e6%9d%83%e9%87%8d%e6%a8%a1%e5%9e%8b%e8%90%bd%e5%90%8e%e5%a4%9a%e4%b9%85-how-far-behind-are-open-weight-models&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html&#34;&gt;https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Raschka 用 Artificial Analysis Progress Index v1 避免直接比较会更换测试项目的综合榜。他从每个开放权重模型的公开日向前找，定位最早达到或超过同分的公开闭源模型，把两日期相减。Kimi K3.1 Pro 11 月 4 日公开时是 64 天；以 12 月 3 日作统一截面便是 93 天。同一截面下，Amazon Ergo 的 323 分对应的是 177 天前的闭源水平。&lt;/p&gt;
+&lt;p&gt;这个方法衡量的是固定指数上的公开发布时间差。它没有纳入实验室内部模型、部署成本或某个具体业务任务，也不是预测未来模型要多久才能追平。作者借此描述部分旗舰公开时约两到六个月的差距。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-802-points--评论-622-comments--投稿者modelforge--发布时间2026-12-04-002257-0800&#34;&gt;
+  HN 热度 802 points | 评论 622 comments | 投稿者：ModelForge | 发布时间：2026-12-04 00:22:57 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-802-points--%e8%af%84%e8%ae%ba-622-comments--%e6%8a%95%e7%a8%bf%e8%80%85modelforge--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-04-002257-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50748168&#34;&gt;https://news.ycombinator.com/item?id=50748168&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者想知道，在都允许多轮尝试、按总推理预算比较时，较弱模型能否缩小差距。&lt;/li&gt;
+&lt;li&gt;有人在意差距随时间是在收窄还是扩大，并认为只看几个发布点难判断趋势。&lt;/li&gt;
+&lt;li&gt;一位读者报告，按自己实际能交付的工作衡量，开放模型和 Fable 的差距比综合分显示的更大。&lt;/li&gt;
+&lt;li&gt;有人认为简单的标准化任务逐渐难以分辨强模型，而现实任务又更难稳定评测。&lt;/li&gt;
+&lt;li&gt;能够固定一份本地权重、避免服务端变化，对可复现流程可能比赶上最高分更重要。&lt;/li&gt;
+&lt;li&gt;有读者提醒，开放权重与同时公开训练代码及数据是不同程度的开放。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;6-研究者称八家美国金融机构在开户表单提交前发送敏感字段散列-us-banks-are-sharing-social-security-numbers-with-advertising-giants-reddit-x&#34;&gt;
+  6. 研究者称八家美国金融机构在开户表单提交前发送敏感字段散列 (US banks are sharing Social Security numbers with advertising giants Reddit, X)
+  &lt;a class=&#34;anchor&#34; href=&#34;#6-%e7%a0%94%e7%a9%b6%e8%80%85%e7%a7%b0%e5%85%ab%e5%ae%b6%e7%be%8e%e5%9b%bd%e9%87%91%e8%9e%8d%e6%9c%ba%e6%9e%84%e5%9c%a8%e5%bc%80%e6%88%b7%e8%a1%a8%e5%8d%95%e6%8f%90%e4%ba%a4%e5%89%8d%e5%8f%91%e9%80%81%e6%95%8f%e6%84%9f%e5%ad%97%e6%ae%b5%e6%95%a3%e5%88%97-us-banks-are-sharing-social-security-numbers-with-advertising-giants-reddit-x&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://www.melurna.com/research/psa-online-forms-can-collect-your-data-even-if-you-never-hit-submit/&#34;&gt;https://www.melurna.com/research/psa-online-forms-can-collect-your-data-even-if-you-never-hit-submit/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Sam Jadali 与 Subham Chatterjee 表示，他们在八家机构填写线上开户表单，尚未提交就观察到第三方网络请求。一家机构的请求发往 X，涉及姓名、邮箱和美国社会保障号码的散列；另七家的请求发往 Reddit，涉及的字段因机构而异，还可能包含电话或其他证件号码。报告也记录了部分申请中的既有账户及路由号码散列。&lt;/p&gt;
+&lt;p&gt;研究者核验的是浏览器送出了哪些字段。两家平台是否实际把这些访问匹配到个人账户、机构是否故意这样做、问题在整个行业有多普遍，文章均未证实。美国联邦贸易委员会以往的公开说明也指出，散列后的标识仍可能允许关联个人，不能一概视作匿名。&lt;/p&gt;
+&lt;p&gt;补充来源：
+
+  &lt;a href=&#34;https://www.ftc.gov/policy/advocacy-research/tech-at-ftc/2024/07/no-hashing-still-doesnt-make-your-data-anonymous&#34;&gt;https://www.ftc.gov/policy/advocacy-research/tech-at-ftc/2024/07/no-hashing-still-doesnt-make-your-data-anonymous&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-643-points--评论-248-comments--投稿者deeplogin--发布时间2026-12-04-203752-0800&#34;&gt;
+  HN 热度 643 points | 评论 248 comments | 投稿者：DeepLogin | 发布时间：2026-12-04 20:37:52 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-643-points--%e8%af%84%e8%ae%ba-248-comments--%e6%8a%95%e7%a8%bf%e8%80%85deeplogin--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-04-203752-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50759957&#34;&gt;https://news.ycombinator.com/item?id=50759957&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者尤其不满信息在点击提交之前就离开浏览器，而且发生在本应受信任的银行页面。&lt;/li&gt;
+&lt;li&gt;有人追问涉及哪些银行，希望能判断自己的开户流程是否受到影响。&lt;/li&gt;
+&lt;li&gt;有人想弄清银行从这种广告归因里得到什么，指出技术上能匹配并不能说明机构的业务动机。&lt;/li&gt;
+&lt;li&gt;有读者强调，散列不能消除对有限范围标识符的隐私风险。&lt;/li&gt;
+&lt;li&gt;有读者指出，美国社会保障号码常被当作身份验证凭据，又在大量表单中流转，这两个角色彼此冲突。&lt;/li&gt;
+&lt;li&gt;有人回忆此前接触过形式上做了散列、实际仍允许识别原值的数据共享安排。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;7-vertex-ai-用户称费用告警延迟收到约-76-万加元账单-google-sent-me-to-collections-gcps-20-min-ai-alert-fired-10h-late-76k-bill&#34;&gt;
+  7. Vertex AI 用户称费用告警延迟、收到约 7.6 万加元账单 (Google sent me to collections: GCP&amp;rsquo;s 20-min AI alert fired 10h late ($76K bill))
+  &lt;a class=&#34;anchor&#34; href=&#34;#7-vertex-ai-%e7%94%a8%e6%88%b7%e7%a7%b0%e8%b4%b9%e7%94%a8%e5%91%8a%e8%ad%a6%e5%bb%b6%e8%bf%9f%e6%94%b6%e5%88%b0%e7%ba%a6-76-%e4%b8%87%e5%8a%a0%e5%85%83%e8%b4%a6%e5%8d%95-google-sent-me-to-collections-gcps-20-min-ai-alert-fired-10h-late-76k-bill&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/&#34;&gt;https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;发帖人说，9 月 28 日至 29 日在 Vertex AI 跑一项通宵任务时，初创公司抵扣额度用完，原设的 286 加元预算多档通知未按预期发出。他称第一封异常邮件发出时费用已经达到约 4.92 万加元，信用卡扣款失败后才发现并关闭任务，之后仍收到对先前用量的扣款尝试。按其提供的数字，约 7.6 万加元指总用量费用口径，已支付 8,600 加元后被追讨的余额是 63,896 加元，二者并不相同。&lt;/p&gt;
+&lt;p&gt;发帖人说申诉被拒，账号之后暂停。公开帖不足以独立复核账单或裁定双方责任。Google Cloud 文档也将普通预算通知与适用于部分服务的支出上限区分开，前者不会直接阻止继续产生费用。&lt;/p&gt;
+&lt;p&gt;补充来源：
+
+  &lt;a href=&#34;https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps&#34;&gt;https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-556-points--评论-319-comments--投稿者sheep1165--发布时间2026-12-04-213538-0800&#34;&gt;
+  HN 热度 556 points | 评论 319 comments | 投稿者：sheep1165 | 发布时间：2026-12-04 21:35:38 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-556-points--%e8%af%84%e8%ae%ba-319-comments--%e6%8a%95%e7%a8%bf%e8%80%85sheep1165--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-04-213538-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50760520&#34;&gt;https://news.ycombinator.com/item?id=50760520&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者更愿意使用会停掉任务的硬上限，因为睡觉时没人能处理预算通知。&lt;/li&gt;
+&lt;li&gt;有人指出，消费统计的延迟可能同时影响预算提醒和依靠该提醒自动关账的逻辑。&lt;/li&gt;
+&lt;li&gt;有人认为迟报值得追问，但启动高并发或高支出任务的团队也该先限制可用资源。&lt;/li&gt;
+&lt;li&gt;有开发者习惯另给单项工作设置最大操作量，以免一个程序错误把云服务的弹性变成支出风险。&lt;/li&gt;
+&lt;li&gt;有团队在供应商上限之外自己记每次模型调用的 token 和成本，将供应商通知只作为第二信号。&lt;/li&gt;
+&lt;li&gt;有读者追问，计费用量为何可能数小时才可见，短时异常能不能用更实时的量监控。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;8-steve-rattner美国最富-001-持有的财富份额超过-1929-年-richest-001-of-americans-now-hold-more-than-in-1929&#34;&gt;
+  8. Steve Rattner：美国最富 0.01% 持有的财富份额超过 1929 年 (Richest 0.01% of Americans now hold more than in 1929)
+  &lt;a class=&#34;anchor&#34; href=&#34;#8-steve-rattner%e7%be%8e%e5%9b%bd%e6%9c%80%e5%af%8c-001-%e6%8c%81%e6%9c%89%e7%9a%84%e8%b4%a2%e5%af%8c%e4%bb%bd%e9%a2%9d%e8%b6%85%e8%bf%87-1929-%e5%b9%b4-richest-001-of-americans-now-hold-more-than-in-1929&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://bsky.app/profile/steverattner.bsky.social/post/3n3txzafd7s2j&#34;&gt;https://bsky.app/profile/steverattner.bsky.social/post/3n3txzafd7s2j&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Rattner 在 Bluesky 分享了他为 Morning Joe 制作的图表：最富的约 2.6 万名成年人持有的财富份额，从 1978 年标出的 2.5% 抬升，到 2025 年达到 12.1%。他的配套文章给出约 1.25 亿美元的入组净资产门槛，并讨论科技企业创办人的资产集中。这里比较的是净财富份额，与收入、现金余额或当年实现的收益不同。&lt;/p&gt;
+&lt;p&gt;图注明示历史序列来自两组估算：1913 至 1975 年取自 Saez 和 Zucman 在 World Inequality Database 的估计，1976 至 2025 年取自 Realtime Inequality 的年度平均。因此标题里的纪录要放在这条拼接序列及其估计方法下理解。&lt;/p&gt;
+&lt;p&gt;补充来源：
+
+  &lt;a href=&#34;https://stevenrattner.com/2026/12/buffett-huang-and-the-billionaire-era-steve-rattner-on-morning-joe/&#34;&gt;https://stevenrattner.com/2026/12/buffett-huang-and-the-billionaire-era-steve-rattner-on-morning-joe/&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-547-points--评论-410-comments--投稿者afavour--发布时间2026-12-04-223723-0800&#34;&gt;
+  HN 热度 547 points | 评论 410 comments | 投稿者：afavour | 发布时间：2026-12-04 22:37:23 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-547-points--%e8%af%84%e8%ae%ba-410-comments--%e6%8a%95%e7%a8%bf%e8%80%85afavour--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-04-223723-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50761388&#34;&gt;https://news.ycombinator.com/item?id=50761388&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有人指出，图表没有覆盖 19 世纪的镀金时代，因此更严谨的说法是该数据序列所覆盖年代的最高值。&lt;/li&gt;
+&lt;li&gt;有人质疑只看最富 0.01% 的取景，希望同时比较更宽的高财富人群。&lt;/li&gt;
+&lt;li&gt;有读者怀疑难观测的私人财富会影响估计，但没有提供能量化偏差的证据。&lt;/li&gt;
+&lt;li&gt;有人指出，分组越窄，估值和抽样差异越可能改变历史比较的结果。&lt;/li&gt;
+&lt;li&gt;有读者想分清净资产与现金，并指出股价可以在没有交易变现时改写账面净资产。&lt;/li&gt;
+&lt;li&gt;在大量财富以股票持有的情况下，有人问这一指标有多少反映了当前股票市场估值。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;9-chrome-计划-2027-年-3-月停止信任使用-p-256-的-ca-密钥-keeping-https-connections-safe-in-chrome&#34;&gt;
+  9. Chrome 计划 2027 年 3 月停止信任使用 P-256 的 CA 密钥 (Keeping HTTPS Connections Safe in Chrome)
+  &lt;a class=&#34;anchor&#34; href=&#34;#9-chrome-%e8%ae%a1%e5%88%92-2027-%e5%b9%b4-3-%e6%9c%88%e5%81%9c%e6%ad%a2%e4%bf%a1%e4%bb%bb%e4%bd%bf%e7%94%a8-p-256-%e7%9a%84-ca-%e5%af%86%e9%92%a5-keeping-https-connections-safe-in-chrome&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://blog.google/security/keeping-https-connections-safe-in-chrome/&#34;&gt;https://blog.google/security/keeping-https-connections-safe-in-chrome/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Google 公告说，证书如果链到使用 ECDSA P-256（secp256r1）密钥的认证机构，从该日期起 Chrome 将显示拦截页面。网站运营方应检查链上的 CA 密钥，并和签发机构或托管服务商协调换证。公告同时强烈建议网站自有服务器密钥迁离 P-256；这与本次针对 CA 密钥的默认信任规则是两件事。&lt;/p&gt;
+&lt;p&gt;Chrome 也建议部署混合 ML-KEM 密钥交换，并说将与 CA 继续测试面向后量子身份认证的 Merkle Tree Certificates。前者关乎连接怎么协商加密密钥，后者关乎浏览器怎么确认对方身份。公告给出的是 Chrome 的计划，并没有公布导致调整的实用密码攻击。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-503-points--评论-276-comments--投稿者arwt--发布时间2026-12-04-131656-0800&#34;&gt;
+  HN 热度 503 points | 评论 276 comments | 投稿者：arwt | 发布时间：2026-12-04 13:16:56 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-503-points--%e8%af%84%e8%ae%ba-276-comments--%e6%8a%95%e7%a8%bf%e8%80%85arwt--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-04-131656-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50756729&#34;&gt;https://news.ycombinator.com/item?id=50756729&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者指出，手工捆绑中间证书或使用旧企业代理的系统，比自动更新证书的站点更容易遇到短期限带来的问题。&lt;/li&gt;
+&lt;li&gt;有人担心，主流浏览器快速调整默认信任规则，会让生态过度依赖少数厂商的路线。&lt;/li&gt;
+&lt;li&gt;有读者补充，证书签发方 Let&amp;rsquo;s Encrypt 也公布了调整算法和密钥规格的计划。&lt;/li&gt;
+&lt;li&gt;有人主张普通 X.509 也能承载后量子算法，质疑把浏览器部署进度与 Merkle Tree Certificates 绑定。&lt;/li&gt;
+&lt;li&gt;有读者问，浏览器主推的混合密钥交换参数与 NSA 面向国家安全系统的建议为什么不同。&lt;/li&gt;
+&lt;li&gt;有人希望浏览器厂商公开足够的风险背景，免得运维团队只能从更换清单倒推发生了什么。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;10-tailscale-v1106-给双方已更新的连接加入后量子密钥协商-post-quantum-key-exchange-in-tailscale-v1106&#34;&gt;
+  10. Tailscale v1.106 给双方已更新的连接加入后量子密钥协商 (Post-quantum key exchange in Tailscale v1.106)
+  &lt;a class=&#34;anchor&#34; href=&#34;#10-tailscale-v1106-%e7%bb%99%e5%8f%8c%e6%96%b9%e5%b7%b2%e6%9b%b4%e6%96%b0%e7%9a%84%e8%bf%9e%e6%8e%a5%e5%8a%a0%e5%85%a5%e5%90%8e%e9%87%8f%e5%ad%90%e5%af%86%e9%92%a5%e5%8d%8f%e5%95%86-post-quantum-key-exchange-in-tailscale-v1106&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://tailscale.com/blog/pqc-key-exchange&#34;&gt;https://tailscale.com/blog/pqc-key-exchange&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Tailscale 说，新客户端互连时会在标准 WireGuard 的密码操作之外加入一轮临时 ML-KEM-768 密钥协商，用混合方式生成隧道密钥。这一改动经过密码工程师 Deirdre Connolly 审阅。用途是降低现在录下隧道流量、将来再解密的风险；按厂商的设计说明，攻击者需要同时攻破两套保护才能从所录流量恢复密钥。&lt;/p&gt;
+&lt;p&gt;这不是标准 WireGuard 本身新增的能力，而且只更新一端不会启用新协商。公告把它列为 Tailscale 迁移的第一步，没有声称设备认证已经全部迁移到后量子机制。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-501-points--评论-98-comments--投稿者tatersolid--发布时间2026-12-04-022902-0800&#34;&gt;
+  HN 热度 501 points | 评论 98 comments | 投稿者：tatersolid | 发布时间：2026-12-04 02:29:02 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-501-points--%e8%af%84%e8%ae%ba-98-comments--%e6%8a%95%e7%a8%bf%e8%80%85tatersolid--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-04-022902-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50750276&#34;&gt;https://news.ycombinator.com/item?id=50750276&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有人指出，临时密钥协商防的是事后解密风险，不能代表 WireGuard 握手的所有安全属性都已后量子化。&lt;/li&gt;
+&lt;li&gt;有读者预期，后续仍要处理摆脱传统椭圆曲线认证的问题。&lt;/li&gt;
+&lt;li&gt;同时使用原生 WireGuard 和 Tailscale 的读者说，日常更多用后者是因为连接管理方便。&lt;/li&gt;
+&lt;li&gt;有人指出，先把隧道两端升级，可为隧道内还未升级的应用提供额外的链路保护。&lt;/li&gt;
+&lt;li&gt;管理团队设备的读者关心 App Store 版本何时到位，否则难以保证所有端都能更新。&lt;/li&gt;
+&lt;li&gt;有用户发现自己的 Windows 客户端仍停在 v1.104，提醒部署时实际核对版本。&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+    </item>
+    
+    <item>
+      <title>2026-12-04 Hacker News Top Stories</title>
+      <link>https://supertechfans.com/cn/post/2026-12-04-HackerNews/</link>
+      <pubDate>Fri, 04 Dec 2026 07:59:39 +0800</pubDate>
+      
+      <guid>https://supertechfans.com/cn/post/2026-12-04-HackerNews/</guid>
+      <description>&lt;h1 id=&#34;2026-12-04-hacker-news-top-stories&#34;&gt;
+  2026-12-04 Hacker News Top Stories
+  &lt;a class=&#34;anchor&#34; href=&#34;#2026-12-04-hacker-news-top-stories&#34;&gt;#&lt;/a&gt;
+&lt;/h1&gt;
+&lt;ol&gt;
+&lt;li&gt;药物研发作者 Derek Lowe 批评 Anthropic CEO Dario Amodei 关于不到十年让癌症等疾病成为过去的预测，并翻出微软、FDA 和癌症研究机构早年提出过的类似时间表。&lt;/li&gt;
+&lt;li&gt;密码工程师 Filippo Valsorda 从 NSA 的算法清单推断部分 256 位椭圆曲线可能比预想脆弱，但这不是官方证实，作者也未提供证明或可复现攻击。&lt;/li&gt;
+&lt;li&gt;WireGuard 作者 Jason A. Donenfeld 说项目已开始研究 v2，并提醒现有版本能增加 256 位预共享密钥；新协议还没有规格或发布日期。&lt;/li&gt;
+&lt;li&gt;Dwarkesh Patel 建议把 Dario Amodei 的等待期提案改成「同等能力的模型先向公众部署至少 90 天」，才允许实验室用它开发更强的后续模型。&lt;/li&gt;
+&lt;li&gt;Cloudflare 称约 73% 的浏览器连接已使用后量子加密，接下来将加速升级证书等身份认证组件，目标是 2027 年内覆盖所有产品和内部基础设施。&lt;/li&gt;
+&lt;li&gt;做了 17 年自由网页开发的作者说，低价编程代理压缩了自己的接单空间；与此同时，Claude Code 又让他能在几天内完成日法词典等过去可能要做几周的个人项目。&lt;/li&gt;
+&lt;li&gt;Airwars 与 AI Now 通过一篇虚构的互动报道讨论，军事决策过度依赖自动化时，错误和不确定性如何一路累积，以及事后应由谁负责。&lt;/li&gt;
+&lt;li&gt;Grilled 联合 DeSmog 报道，拜耳的「Feed a Bee」宣传鼓励公众种花，公关公司的奖项申报材料却把在六州协助反对农业法规列作成绩。&lt;/li&gt;
+&lt;li&gt;Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 和 Oracle 联合支持采用 NIST 的后量子密码标准，但没有披露具体新发现或统一完成日期。&lt;/li&gt;
+&lt;li&gt;MiniMax 公布原生多模态模型 M4，技术报告列出 2.74 万亿总参数、每 token 激活 660 亿参数以及 100 万 token 上下文；仓库说明权重将稍后发布。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&#34;1-derek-lowe别再给治愈癌症定期限-i-wish-wed-stop-talking-about-how-were-going-to-cure-cancer&#34;&gt;
+  1. Derek Lowe：别再给「治愈癌症」定期限 (I wish we’d stop talking about how we’re going to cure cancer)
+  &lt;a class=&#34;anchor&#34; href=&#34;#1-derek-lowe%e5%88%ab%e5%86%8d%e7%bb%99%e6%b2%bb%e6%84%88%e7%99%8c%e7%97%87%e5%ae%9a%e6%9c%9f%e9%99%90-i-wish-wed-stop-talking-about-how-were-going-to-cure-cancer&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://www.science.org/content/blog-post/stop-it-just-stop-it&#34;&gt;https://www.science.org/content/blog-post/stop-it-just-stop-it&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Derek Lowe 在《Science》的 In the Pipeline 博客回应了 Dario Amodei 在一段拟上市相关视频中的说法。Amodei 说，他认为癌症、阿尔茨海默病、心脏病和精神疾病可能在不到十年内成为过去。Lowe 认为，这类期限超出了现有研究所能支持的判断，并回顾微软 2016 年谈到五至十年内治愈癌症、时任 FDA 负责人 2003 年提出到 2015 年消除癌症造成的痛苦和死亡，以及 Fred Hutchinson 癌症研究中心负责人 2015 年对十年内治疗多数癌症的乐观表态。&lt;/p&gt;
+&lt;p&gt;这篇短文针对的是公开许诺日期的做法，没有评测 AI 药物研发工具。Lowe 的主张是，比起用时间表争取头条或投资者注意，更值得做的是研究本身；离能谈治愈多数癌症仍有很长一段路。原页未能直接打开，正文通过《Science》的公开订阅源核验。&lt;/p&gt;
+&lt;p&gt;补充来源：
+
+  &lt;a href=&#34;https://www.science.org/digital-feed/pipeline&#34;&gt;https://www.science.org/digital-feed/pipeline&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-1231-points--评论-754-comments--投稿者surprisetalk--发布时间2026-12-03-204015-0800&#34;&gt;
+  HN 热度 1231 points | 评论 754 comments | 投稿者：surprisetalk | 发布时间：2026-12-03 20:40:15 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-1231-points--%e8%af%84%e8%ae%ba-754-comments--%e6%8a%95%e7%a8%bf%e8%80%85surprisetalk--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-03-204015-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50744748&#34;&gt;https://news.ycombinator.com/item?id=50744748&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者同意应压低宣传口径，同时认为只要有人在推销产品或想法，乐观修辞就不会消失。&lt;/li&gt;
+&lt;li&gt;夸大的承诺不仅给人不切实际的希望，也会让公众误解药物从研究到验证的过程。&lt;/li&gt;
+&lt;li&gt;有人特别担心，公开许诺会让正在面对癌症的患者和家属把宣传当成有把握的预期。&lt;/li&gt;
+&lt;li&gt;有读者认为，企业有动机夸大能力，同时也可能真的做出有价值的产品，两件事可以同时成立。&lt;/li&gt;
+&lt;li&gt;有人担心，极端的技术许诺被驳回后，连范围较窄且真正有用的研发应用也会被一并否定。&lt;/li&gt;
+&lt;li&gt;有读者提醒，应先界定「治愈癌症」是什么意思，因为部分癌症已经可以预防或治愈，而其他类型仍难处理。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;2-filippo-valsorda-如何解读-nsa-的后量子密码公告-what-to-make-of-the-nsa-advisory&#34;&gt;
+  2. Filippo Valsorda 如何解读 NSA 的后量子密码公告 (What to Make of the NSA Advisory)
+  &lt;a class=&#34;anchor&#34; href=&#34;#2-filippo-valsorda-%e5%a6%82%e4%bd%95%e8%a7%a3%e8%af%bb-nsa-%e7%9a%84%e5%90%8e%e9%87%8f%e5%ad%90%e5%af%86%e7%a0%81%e5%85%ac%e5%91%8a-what-to-make-of-the-nsa-advisory&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://words.filippo.io/nsa-advisory/&#34;&gt;https://words.filippo.io/nsa-advisory/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Filippo Valsorda 把 NSA 给国家安全系统的通告、细则和跨部门声明放在一起读。他注意到文件特别要求盘点部分传统算法，却仍在一定范围内接受 RSA 或 P-384 作过渡，由此怀疑 P-256、Curve25519 等 256 位椭圆曲线可能受到尚未公开的经典密码分析进展影响。这是作者从措辞和算法清单做出的推断，公开材料没有确认发生了针对这些曲线的实用破解。&lt;/p&gt;
+&lt;p&gt;他的行动建议是，把支持 ML-KEM 的密钥交换和向 ML-DSA 认证迁移的工作往前排；对暂时换不了证书体系的场景，则准备好更新和轮换。NSA、CISA 等部门公开说的是近期进展目前没有造成「立即且广泛」的威胁。文中的猜测、过渡方案和官方要求应分开理解。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-1117-points--评论-321-comments--投稿者jvdheyden--发布时间2026-12-03-032441-0800&#34;&gt;
+  HN 热度 1117 points | 评论 321 comments | 投稿者：jvdheyden | 发布时间：2026-12-03 03:24:41 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-1117-points--%e8%af%84%e8%ae%ba-321-comments--%e6%8a%95%e7%a8%bf%e8%80%85jvdheyden--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-03-032441-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50734452&#34;&gt;https://news.ycombinator.com/item?id=50734452&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者要求先考虑算法清单的其他解释，并询问是否有论文或独立披露支持经典破解的推断。&lt;/li&gt;
+&lt;li&gt;混合密钥交换和可替换的认证方式本来就在迁移计划里，推进它们不依赖传闻成真。&lt;/li&gt;
+&lt;li&gt;有人试用新版 SSH 混合签名，发现自己用的 GitHub 和 Forgejo 实例尚不支持，暴露出部署链的兼容性问题。&lt;/li&gt;
+&lt;li&gt;NSA 早在 2015 年就推荐过 384 位椭圆曲线，因此没有列出较小曲线这一点本身不算新证据。&lt;/li&gt;
+&lt;li&gt;有运维人员指出，密钥交换比证书发行和硬件 SSH 密钥更易换，后两项还得等生态支持。&lt;/li&gt;
+&lt;li&gt;对保密期限长于迁移周期的数据，即使风险预计几年以后才出现，也可能值得现在开始升级。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;3-wireguard-开始研究-v2现有协议已有预共享密钥选项-post-quantum-wireguard-wireguard-v2-ongoing-ai-discoveries-and-so-forth&#34;&gt;
+  3. WireGuard 开始研究 v2，现有协议已有预共享密钥选项 (Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth)
+  &lt;a class=&#34;anchor&#34; href=&#34;#3-wireguard-%e5%bc%80%e5%a7%8b%e7%a0%94%e7%a9%b6-v2%e7%8e%b0%e6%9c%89%e5%8d%8f%e8%ae%ae%e5%b7%b2%e6%9c%89%e9%a2%84%e5%85%b1%e4%ba%ab%e5%af%86%e9%92%a5%e9%80%89%e9%a1%b9-post-quantum-wireguard-wireguard-v2-ongoing-ai-discoveries-and-so-forth&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html&#34;&gt;https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Jason A. Donenfeld 在 WireGuard 邮件列表说明，团队已开始研究协议升级。他提醒，现有协议可以为连接额外配置 256 位预共享密钥（PSK），前提是双方能够安全交换和保管。邮件也提到，若无法离线预分发，可考虑用额外的后量子密钥协商获得共享密钥；这是讨论里的过渡思路，不是现有 WireGuard 握手已原生支持后量子协商的声明。&lt;/p&gt;
+&lt;p&gt;关于 v2，Donenfeld 说会沿用以协议版本管理密码原语的思路，但尚未公布最终设计或迁移时间表。他认为既要保留 WireGuard 的简洁性，又要适应新原语的工程取舍，是接下来需要解决的问题。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-982-points--评论-224-comments--投稿者cpach--发布时间2026-12-03-052600-0800&#34;&gt;
+  HN 热度 982 points | 评论 224 comments | 投稿者：cpach | 发布时间：2026-12-03 05:26:00 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-982-points--%e8%af%84%e8%ae%ba-224-comments--%e6%8a%95%e7%a8%bf%e8%80%85cpach--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-03-052600-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50736464&#34;&gt;https://news.ycombinator.com/item?id=50736464&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有管理员分享，自己早已给 WireGuard 服务器启用预共享密钥，觉得多一层防护值得维护。&lt;/li&gt;
+&lt;li&gt;有读者希望新设计考虑硬件加速差异，在保持选项有限的前提下也能使用硬件擅长的算法。&lt;/li&gt;
+&lt;li&gt;有团队已在自己开发的网络方案里采用 iroh 的后量子密钥交换，但工程投入高于直接用现成网关。&lt;/li&gt;
+&lt;li&gt;有读者关心建立在 WireGuard 上的 Tailscale 要怎样跟进。&lt;/li&gt;
+&lt;li&gt;有使用者说，预共享密钥增加了客户端配置的维护负担，生成配置的工具会好用一些。&lt;/li&gt;
+&lt;li&gt;有 VPN 提供方的参与者贴出此前做过的相关工作，并邀请读者审阅改进中的方案。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;4-dwarkesh-patel-提议内部模型先公开部署-90-天再参与研发下一代-anthropic-and-openai-should-release-their-secret-internal-models&#34;&gt;
+  4. Dwarkesh Patel 提议：内部模型先公开部署 90 天，再参与研发下一代 (Anthropic and OpenAI should release their secret internal models)
+  &lt;a class=&#34;anchor&#34; href=&#34;#4-dwarkesh-patel-%e6%8f%90%e8%ae%ae%e5%86%85%e9%83%a8%e6%a8%a1%e5%9e%8b%e5%85%88%e5%85%ac%e5%bc%80%e9%83%a8%e7%bd%b2-90-%e5%a4%a9%e5%86%8d%e5%8f%82%e4%b8%8e%e7%a0%94%e5%8f%91%e4%b8%8b%e4%b8%80%e4%bb%a3-anthropic-and-openai-should-release-their-secret-internal-models&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://www.dwarkesh.com/p/no-internal-external-gap&#34;&gt;https://www.dwarkesh.com/p/no-internal-external-gap&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Patel 回应了 Amodei 关于限制 AI 递归自我改进速度的提案。Amodei 设想先为使用新模型研发下一代设下等待期；Patel 还要求在等待期先让外部用户用到同等能力的版本，建议至少 90 天。他明确不主张训练一完成就公开，也没有要求发布裸权重，认为面向公众的版本仍应配有防护。&lt;/p&gt;
+&lt;p&gt;作者担心，如果领先实验室把最强能力留给内部研发，外界会缺乏观察和评估的机会，公众和政府反应会慢一拍，领先者也更容易扩大优势。他还认为，一个对公众都不够可控的模型，不应被直接信任来建设下一代。这是一项政策倡议，关于内部模型与公开模型差距的判断有推测成分，文章没有独立验证所有实验室的内部能力。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-851-points--评论-554-comments--投稿者jekude--发布时间2026-12-03-042854-0800&#34;&gt;
+  HN 热度 851 points | 评论 554 comments | 投稿者：jekude | 发布时间：2026-12-03 04:28:54 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-851-points--%e8%af%84%e8%ae%ba-554-comments--%e6%8a%95%e7%a8%bf%e8%80%85jekude--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-03-042854-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50735572&#34;&gt;https://news.ycombinator.com/item?id=50735572&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者不同意把模型递归自我改进排在所有人类风险之首，认为这一排序需要更多依据。&lt;/li&gt;
+&lt;li&gt;有人指出，公司本来有利用强模型赚钱的动机，也得承担公开部署后的责任，延迟不能一概归因于拒绝透明。&lt;/li&gt;
+&lt;li&gt;有读者更想看到架构和研究细节，认为这样才便于其他团队理解和复现进展。&lt;/li&gt;
+&lt;li&gt;有人要求先拿出公开证据，证明头部实验室确有能力显著高于公开版本的内部模型。&lt;/li&gt;
+&lt;li&gt;有读者赞同文章的关键追问：如果监控还不足以支撑对外使用，凭什么相信它足以保障内部研发？&lt;/li&gt;
+&lt;li&gt;有人支持扩大外部访问来观察模型表现，同时保留对强制监管力度的疑问。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;5-cloudflare-把全产品后量子化目标从-2029-年提前到-2027-年-cloudflare-will-be-fully-post-quantum-in-2027&#34;&gt;
+  5. Cloudflare 把全产品后量子化目标从 2029 年提前到 2027 年 (Cloudflare will be fully post-quantum in 2027)
+  &lt;a class=&#34;anchor&#34; href=&#34;#5-cloudflare-%e6%8a%8a%e5%85%a8%e4%ba%a7%e5%93%81%e5%90%8e%e9%87%8f%e5%ad%90%e5%8c%96%e7%9b%ae%e6%a0%87%e4%bb%8e-2029-%e5%b9%b4%e6%8f%90%e5%89%8d%e5%88%b0-2027-%e5%b9%b4-cloudflare-will-be-fully-post-quantum-in-2027&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://blog.cloudflare.com/project-quantum-leap/&#34;&gt;https://blog.cloudflare.com/project-quantum-leap/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Cloudflare 发布 Project Quantum Leap，将全产品后量子化的目标从 2029 年提前两年。公司说，浏览器到其服务的连接已有约 73% 使用后量子加密，但这些连接的证书仍采用传统密码来认证对端。新计划在 2027 年第一季度准备好签发后量子 Merkle Tree Certificates（MTC），第二季度让内外部接口支持后量子 JWT、TLS 和 SSH，并计划在年内完成产品与基础设施迁移。&lt;/p&gt;
+&lt;p&gt;这些是公司的目标。访客到 Cloudflare、Cloudflare 到源站，以及客户端认证是不同的链路，各自取决于两端能否使用兼容协议。公告也说，进展有赖浏览器、标准机构、第三方厂商和开源项目一起配合。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-727-points--评论-399-comments--投稿者jupenur--发布时间2026-12-03-202638-0800&#34;&gt;
+  HN 热度 727 points | 评论 399 comments | 投稿者：jupenur | 发布时间：2026-12-03 20:26:38 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-727-points--%e8%af%84%e8%ae%ba-399-comments--%e6%8a%95%e7%a8%bf%e8%80%85jupenur--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-03-202638-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50744609&#34;&gt;https://news.ycombinator.com/item?id=50744609&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者肯定迁移，同时担心代理流量、DNS、域名和证书都交给同一家供应商会增加集中风险。&lt;/li&gt;
+&lt;li&gt;有人支持技术升级，但认为管理层在社交媒体上使用危机式措辞会损害可信度。&lt;/li&gt;
+&lt;li&gt;不用 Cloudflare 的网站和项目仍需要自己的迁移方案，不能把一家公司的进展当成互联网整体完成。&lt;/li&gt;
+&lt;li&gt;有读者用风险的紧迫性衡量时间表，认为交付目标还可以更早。&lt;/li&gt;
+&lt;li&gt;即使站点经过 Cloudflare，也需要分别确认回源链路的配置和支持情况。&lt;/li&gt;
+&lt;li&gt;有读者希望公司公开更多促成时间表调整的依据，以判断风险到底改变了多少。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;6-做了-17-年的自由开发者开始考虑结束网页业务-the-end-of-freelance-web-development&#34;&gt;
+  6. 做了 17 年的自由开发者，开始考虑结束网页业务 (The end of freelance web development)
+  &lt;a class=&#34;anchor&#34; href=&#34;#6-%e5%81%9a%e4%ba%86-17-%e5%b9%b4%e7%9a%84%e8%87%aa%e7%94%b1%e5%bc%80%e5%8f%91%e8%80%85%e5%bc%80%e5%a7%8b%e8%80%83%e8%99%91%e7%bb%93%e6%9d%9f%e7%bd%91%e9%a1%b5%e4%b8%9a%e5%8a%a1-the-end-of-freelance-web-development&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://marcarea.com/weblog/2026/11/04/ai-and-me&#34;&gt;https://marcarea.com/weblog/2026/11/04/ai-and-me&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;作者认为，客户可以用更低的成本获得部分网页开发成果，使自己的生意难以持续。工作却没有变成放手让机器做：他形容需要逐行核对模型输出，开发越来越像连续的代码审查。文章没有把自己 17 年的经营经历扩成关于全行业就业的数据结论。&lt;/p&gt;
+&lt;p&gt;他也列举了亲身受益的例子：用 Claude Code 把公开的 Jibiki 日法词典数据转成 macOS 原生词典，修复旧版《Le Petit Robert》在新系统上的可用性；以及用语音分离、WhisperX 转录和 Claude 翻译生成带时间轴的日法字幕。他说词典项目各用数天，字幕流程用数小时，仍需要手动订正。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-613-points--评论-506-comments--投稿者vishnugupta--发布时间2026-12-03-020041-0800&#34;&gt;
+  HN 热度 613 points | 评论 506 comments | 投稿者：vishnugupta | 发布时间：2026-12-03 02:00:41 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-613-points--%e8%af%84%e8%ae%ba-506-comments--%e6%8a%95%e7%a8%bf%e8%80%85vishnugupta--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-03-020041-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50732864&#34;&gt;https://news.ycombinator.com/item?id=50732864&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一位开发者认同作者的区分：工具可以自己写代码，但当前的监督更像逐项盯进度，而非真正委派。&lt;/li&gt;
+&lt;li&gt;有人指出，老板付钱往往是为了把网站、邮件等事务交给一个可靠的人维护，长期责任不会随生成成本一起消失。&lt;/li&gt;
+&lt;li&gt;一位读者反而比往年收到更多建站咨询，有时会直接建议来问的人自己用订阅工具试做。&lt;/li&gt;
+&lt;li&gt;有读者看到一些网页公司转向 SEO、营销等整套服务，认为它们卖的东西已经变了。&lt;/li&gt;
+&lt;li&gt;有人认为简单展示页可以自助完成，但带数据库和业务逻辑的网站仍需要专业设计及运维。&lt;/li&gt;
+&lt;li&gt;也有人指出，WordPress 模板和自助建站工具早已压缩了一部分低复杂度接单市场，AI 延续了这一变化。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;7-airwars-用虚构案例呈现军事-ai-误判与平民风险-a-fictional-and-simplified-account-of-an-ai-enabled-attack&#34;&gt;
+  7. Airwars 用虚构案例呈现军事 AI 误判与平民风险 (A fictional, and simplified, account of an AI-enabled attack)
+  &lt;a class=&#34;anchor&#34; href=&#34;#7-airwars-%e7%94%a8%e8%99%9a%e6%9e%84%e6%a1%88%e4%be%8b%e5%91%88%e7%8e%b0%e5%86%9b%e4%ba%8b-ai-%e8%af%af%e5%88%a4%e4%b8%8e%e5%b9%b3%e6%b0%91%e9%a3%8e%e9%99%a9-a-fictional-and-simplified-account-of-an-ai-enabled-attack&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://ai-killchain.airwars.org&#34;&gt;https://ai-killchain.airwars.org&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Airwars 与 AI Now 制作了一份互动报道，用一个虚构且经过简化的情境，说明数据不完整、自动化判断出错和人工审核不足如何相互放大，最终伤及平民与救援人员。报道提示，看上去精确的系统输出可能掩盖原始信息里的不确定性，也讨论为何时间压力使人工核查变得更困难。&lt;/p&gt;
+&lt;p&gt;作者明确说，故事不是对某次真实事件的重建，也没有照抄某国的军事流程；技术说明的作用是供公众讨论监督和问责。这个案例可以解释人为决策为什么不能被一个分数取代，但不能单独用来估计某支军队实际使用何种系统、误判率有多高。&lt;/p&gt;
+&lt;p&gt;补充来源：
+
+  &lt;a href=&#34;https://airwars.org/investigations/&#34;&gt;https://airwars.org/investigations/&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-531-points--评论-407-comments--投稿者tastyface--发布时间2026-12-03-161838-0800&#34;&gt;
+  HN 热度 531 points | 评论 407 comments | 投稿者：tastyface | 发布时间：2026-12-03 16:18:38 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-531-points--%e8%af%84%e8%ae%ba-407-comments--%e6%8a%95%e7%a8%bf%e8%80%85tastyface--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-03-161838-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50742477&#34;&gt;https://news.ycombinator.com/item?id=50742477&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者说，随着页面展开才意识到叙事里的人无法改变结局，认为这种表达比抽象讨论更容易感受到平民风险。&lt;/li&gt;
+&lt;li&gt;有人认为互动形式使自主武器的公共讨论更容易进入，相关争议早就需要更多解释。&lt;/li&gt;
+&lt;li&gt;自定义滚动在部分设备上卡顿，读者希望也能用普通网页读到同一材料。&lt;/li&gt;
+&lt;li&gt;有读者肯定可视化，但无法由虚构例子判断多大程度符合实际部署，尤其担心高风险决定依赖语言模型。&lt;/li&gt;
+&lt;li&gt;有人质疑案例把多次失误叠在一起，认为不能据此推断真实部署比既有做法更容易造成平民伤亡。&lt;/li&gt;
+&lt;li&gt;有读者反对把决定使用致命武力的责任交给算法。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;8-调查拜耳feed-a-bee护蜂宣传与农药游说并行-bayers-feed-a-bee-campaign-was-used-to-fight-bee-protections&#34;&gt;
+  8. 调查：拜耳「Feed a Bee」护蜂宣传与农药游说并行 (Bayer&amp;rsquo;s &amp;lsquo;Feed a Bee&amp;rsquo; campaign was used to fight bee protections)
+  &lt;a class=&#34;anchor&#34; href=&#34;#8-%e8%b0%83%e6%9f%a5%e6%8b%9c%e8%80%b3feed-a-bee%e6%8a%a4%e8%9c%82%e5%ae%a3%e4%bc%a0%e4%b8%8e%e5%86%9c%e8%8d%af%e6%b8%b8%e8%af%b4%e5%b9%b6%e8%a1%8c-bayers-feed-a-bee-campaign-was-used-to-fight-bee-protections&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://www.grilled.media/feed-a-bee/&#34;&gt;https://www.grilled.media/feed-a-bee/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;调查记者取得公关奖项的申报材料，并比对州级游说记录。报道称，拜耳 2012 至 2019 年间经营蜜蜂保护项目，包括种花承诺、奖项和社区活动；公关公司 Porter Novelli 在材料里把支持政府事务、影响监管环境列为目标，并宣称协助在六州对抗相关法规。2017 年公关预算为 160 万美元，同年用于种植蜂友好花卉的资助不到 40 万美元。&lt;/p&gt;
+&lt;p&gt;调查还列出明尼苏达、马萨诸塞等州未能通过相关新烟碱类农药限制的例子，但申报文件没列明那六个州，也不足以证明拜耳是每项法案失败的唯一原因。拜耳没有回答具体针对哪些州，回应称仍支持传粉昆虫健康与生物多样性项目。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-488-points--评论-159-comments--投稿者randycupertino--发布时间2026-12-03-224306-0800&#34;&gt;
+  HN 热度 488 points | 评论 159 comments | 投稿者：randycupertino | 发布时间：2026-12-03 22:43:06 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-488-points--%e8%af%84%e8%ae%ba-159-comments--%e6%8a%95%e7%a8%bf%e8%80%85randycupertino--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-03-224306-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50746447&#34;&gt;https://news.ycombinator.com/item?id=50746447&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者把这套宣传与美国回收广告类比，认为企业容易把治理责任转成消费者个人的选择。&lt;/li&gt;
+&lt;li&gt;有人主张公众追究参与策划的公关公司，认为只盯着出资品牌会漏掉宣传链上的责任。&lt;/li&gt;
+&lt;li&gt;有读者希望针对误导性的商业宣传加强约束。&lt;/li&gt;
+&lt;li&gt;有人问，掌握最终决策权的管理者究竟看到了哪些内部信息，是否也在被组织自己的说法误导。&lt;/li&gt;
+&lt;li&gt;有读者提醒，养殖蜜蜂和野生原生蜂不是同一指标，只关注前者可能盖过野生传粉昆虫的下降。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;9-openai-等八家公司联合支持加快后量子密码迁移-joint-statement-on-transition-to-post-quantum-cryptography&#34;&gt;
+  9. OpenAI 等八家公司联合支持加快后量子密码迁移 (Joint statement on transition to post-quantum cryptography)
+  &lt;a class=&#34;anchor&#34; href=&#34;#9-openai-%e7%ad%89%e5%85%ab%e5%ae%b6%e5%85%ac%e5%8f%b8%e8%81%94%e5%90%88%e6%94%af%e6%8c%81%e5%8a%a0%e5%bf%ab%e5%90%8e%e9%87%8f%e5%ad%90%e5%af%86%e7%a0%81%e8%bf%81%e7%a7%bb-joint-statement-on-transition-to-post-quantum-cryptography&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://openai.com/index/joint-statement-post-quantum-cryptography/&#34;&gt;https://openai.com/index/joint-statement-post-quantum-cryptography/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;OpenAI 刊出一份很短的联合声明，八家签署公司支持美国政府近期提出的指导，呼吁尽快采用 NIST 后量子密码标准，并表示正在协助组织和政府实施。它确认了几家供应商在迁移方向上的共同立场，没有列出各公司产品计划，也没有宣布哪种密码已经被破解。&lt;/p&gt;
+&lt;p&gt;与本期关于同一主题的其他投稿相比，Cloudflare 给的是自己的实施时间表，Valsorda 给的是对 NSA 指引的个人解读，而这份联署只说明各公司公开承诺支持加快采用标准。不能从签署方数量或措辞推定某项具体技术结果。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-459-points--评论-427-comments--投稿者thomasm6m6--发布时间2026-12-03-115800-0800&#34;&gt;
+  HN 热度 459 points | 评论 427 comments | 投稿者：thomasm6m6 | 发布时间：2026-12-03 11:58:00 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-459-points--%e8%af%84%e8%ae%ba-427-comments--%e6%8a%95%e7%a8%bf%e8%80%85thomasm6m6--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-03-115800-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50740554&#34;&gt;https://news.ycombinator.com/item?id=50740554&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有人认为八家公司同时发布声明反映协调程度很高，但是否有未公开研究驱动仍只是猜测。&lt;/li&gt;
+&lt;li&gt;有读者说，想让外界准确评估风险，应尽可能用具体的公开材料解释联合声明。&lt;/li&gt;
+&lt;li&gt;声明的措辞留下太多解释空间，有人读成紧急风险，也有人读成提醒大家执行既定计划。&lt;/li&gt;
+&lt;li&gt;有读者找到了 Anthropic 刊出的对应声明，用来确认这不是 OpenAI 单方面表态。&lt;/li&gt;
+&lt;li&gt;有人认为可以认真看待时间表突然提前，同时避免把它读成立即可发生全面危机。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;10-minimax-公布-m4-技术报告开放权重仍待发布-minimax-m4-an-open-weight-natively-multimodal-mixture-of-experts-model&#34;&gt;
+  10. MiniMax 公布 M4 技术报告，开放权重仍待发布 (MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model)
+  &lt;a class=&#34;anchor&#34; href=&#34;#10-minimax-%e5%85%ac%e5%b8%83-m4-%e6%8a%80%e6%9c%af%e6%8a%a5%e5%91%8a%e5%bc%80%e6%94%be%e6%9d%83%e9%87%8d%e4%bb%8d%e5%be%85%e5%8f%91%e5%b8%83-minimax-m4-an-open-weight-natively-multimodal-mixture-of-experts-model&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://github.com/MiniMax-AI/MiniMax-M4&#34;&gt;https://github.com/MiniMax-AI/MiniMax-M4&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;MiniMax 在 GitHub 公布 M4 的技术报告和发布状态。这是一个原生多模态的混合专家模型。报告强调硬件和模型共同设计：用稀疏注意力及 MFlashKV 减轻显存压力，允许把部分推理缓存移到 SSD；后训练把不同集群分别训练的专门能力汇入一个模型。&lt;/p&gt;
+&lt;p&gt;MiniMax 报告了长流程编程和代理任务评测，并称在昇腾 950DT 的推理测试中，M4 的吞吐和延迟可优于若干在 GB300 上运行的较小模型。这是跨硬件的厂商自测，不能当作同条件的通用结论。仓库注明权重将稍后发布，目前能核验的是模型规格、报告和公开发布说明。&lt;/p&gt;
+&lt;p&gt;补充来源：
+
+  &lt;a href=&#34;https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf&#34;&gt;https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-380-points--评论-138-comments--投稿者cmrdporcupine--发布时间2026-12-03-235234-0800&#34;&gt;
+  HN 热度 380 points | 评论 138 comments | 投稿者：cmrdporcupine | 发布时间：2026-12-03 23:52:34 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-380-points--%e8%af%84%e8%ae%ba-138-comments--%e6%8a%95%e7%a8%bf%e8%80%85cmrdporcupine--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-03-235234-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50747624&#34;&gt;https://news.ycombinator.com/item?id=50747624&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有人担心基准成绩受到专项优化影响，希望先看真实任务中的可用性。&lt;/li&gt;
+&lt;li&gt;推理效率比单看模型规模更吸引一位读者，他尤其关注昇腾平台的结果。&lt;/li&gt;
+&lt;li&gt;有使用者初试后对效率和成本印象不错，但也说要继续测试再给出数据。&lt;/li&gt;
+&lt;li&gt;有读者对照 FrontierCode2 后认为，M4 的成绩仍不能说明它在高难度编程上追平最强闭源模型。&lt;/li&gt;
+&lt;li&gt;以前在本地跑 M3 时遇到过回复夹杂中文的读者，想验证 M4 是否改善了这个问题。&lt;/li&gt;
+&lt;li&gt;对个人部署来说，即使每个 token 只激活部分参数，总模型规模仍是很高的硬件门槛。&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+    </item>
+    
+    <item>
+      <title>2026-12-03 Hacker News Top Stories</title>
+      <link>https://supertechfans.com/cn/post/2026-12-03-HackerNews/</link>
+      <pubDate>Thu, 03 Dec 2026 08:38:54 +0800</pubDate>
+      
+      <guid>https://supertechfans.com/cn/post/2026-12-03-HackerNews/</guid>
+      <description>&lt;h1 id=&#34;2026-12-03-hacker-news-top-stories&#34;&gt;
+  2026-12-03 Hacker News Top Stories
+  &lt;a class=&#34;anchor&#34; href=&#34;#2026-12-03-hacker-news-top-stories&#34;&gt;#&lt;/a&gt;
+&lt;/h1&gt;
+&lt;ol&gt;
+&lt;li&gt;伯克希尔·哈撒韦宣布名誉董事长沃伦·巴菲特去世，享年 96 岁；他于 2025 年底卸任 CEO，由格雷格·阿贝尔接任。&lt;/li&gt;
+&lt;li&gt;亚马逊 Ergo 是总计 1.1 万亿参数、每次激活 550 亿参数的混合专家模型；AWS 称它在 Bedrock 的标准档可达每秒 400 个以上输出 token。&lt;/li&gt;
+&lt;li&gt;NSA 要求美国国家安全系统的运营方和供应商着手加快落实 CNSA 2.0，优先盘点固件签名和硬件信任根等难以事后更换的依赖。&lt;/li&gt;
+&lt;li&gt;Ted Gioia 从大卫·埃里森谈华纳兄弟与派拉蒙的访谈出发，批评高管用业务赛道、规模和知识产权来谈电影，却很少提到创作者与观众。&lt;/li&gt;
+&lt;li&gt;英国演员迈克尔·凯恩去世，享年 93 岁；他凭《汉娜姐妹》和《苹果酒屋法则》两获奥斯卡最佳男配角，后来在诺兰的蝙蝠侠系列中饰演阿尔弗雷德。&lt;/li&gt;
+&lt;li&gt;Astral 发布以 Rust 编写的 ty 1.0，兼作类型检查器和语言服务器；据团队报告，OpenAI 内部迁移后检查速度中位数提升至 24 倍，峰值内存降低 73%。&lt;/li&gt;
+&lt;li&gt;Google DeepMind 的 CellGemma 预测人类细胞对候选处理的基因表达变化；团队称它在 32 项研究评估中均超过总体平均反应基线，但这不是临床疗效证据。&lt;/li&gt;
+&lt;li&gt;Eugen Rochko 把自己对大语言模型的反对理由分为伦理、个人和社会三层，重点讨论训练素材的授权、技能退化和平台对信息的控制。&lt;/li&gt;
+&lt;li&gt;Requesty 在 30 天 API 流量中估算，暂停后重建提示缓存占 Claude 总账单的 23.1%、GPT 的 9.3%，差距主要出现在 5 到 30 分钟的停顿。&lt;/li&gt;
+&lt;li&gt;Simon Willison 用 Gemini 4 Neon 生成可编辑的鸮鹦鹉保护海报，认为图表、UI 和游戏素材更适合保留代码与元素，而照片级图像仍有专门模型的用武之地。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&#34;1-沃伦巴菲特去世享年-96-岁-warren-buffett-has-died&#34;&gt;
+  1. 沃伦·巴菲特去世，享年 96 岁 (Warren Buffett has died)
+  &lt;a class=&#34;anchor&#34; href=&#34;#1-%e6%b2%83%e4%bc%a6%e5%b7%b4%e8%8f%b2%e7%89%b9%e5%8e%bb%e4%b8%96%e4%ba%ab%e5%b9%b4-96-%e5%b2%81-warren-buffett-has-died&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html&#34;&gt;https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;伯克希尔·哈撒韦证实，沃伦·巴菲特于当地时间 12 月 1 日去世。CNBC 回顾了他从师本杰明·格雷厄姆、与查理·芒格长期搭档，并把伯克希尔发展成涵盖保险、铁路等业务的企业集团的经历。报道援引约六十年的历史表现，称伯克希尔在他主政期间的复合年回报接近 20%。他倡导长期持有，但报道中的业绩来自具体时代和企业条件，不能视为今天照搬其方法就能取得的回报。&lt;/p&gt;
+&lt;p&gt;巴菲特于 2025 年底卸任 CEO，由格雷格·阿贝尔接任；他在 2026 年 9 月转任名誉董事长，董事长一职由儿子霍华德·巴菲特接任。CNBC 还提到他承诺捐出 99% 的财富，截至报道已捐出超过 600 亿美元。&lt;/p&gt;
+&lt;p&gt;补充来源：
+
+  &lt;a href=&#34;https://www.berkshirehathaway.com/news/dec0126.pdf&#34;&gt;https://www.berkshirehathaway.com/news/dec0126.pdf&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-2069-points--评论-844-comments--投稿者united857--发布时间2026-12-02-070412-0800&#34;&gt;
+  HN 热度 2069 points | 评论 844 comments | 投稿者：United857 | 发布时间：2026-12-02 07:04:12 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-2069-points--%e8%af%84%e8%ae%ba-844-comments--%e6%8a%95%e7%a8%bf%e8%80%85united857--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-02-070412-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50722317&#34;&gt;https://news.ycombinator.com/item?id=50722317&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者认为，互联网让公司信息更容易取得，靠研究发现市场忽略的机会比巴菲特早年更难。&lt;/li&gt;
+&lt;li&gt;有读者说，二十年前读到巴菲特有关价值投资的文章后，就把他和芒格当作未曾见过面的导师。&lt;/li&gt;
+&lt;li&gt;有读者认为，他的影响不只来自收益率，也来自对普通投资者观念的改变，包括推荐低成本的宽基指数基金。&lt;/li&gt;
+&lt;li&gt;有读者把伯克希尔股东会当作学习资料，并分享自己从简单、长期的投资方式中受益的经验。&lt;/li&gt;
+&lt;li&gt;有读者记得他的股东信和股东会，也把慈善捐赠视为其影响的一部分。&lt;/li&gt;
+&lt;li&gt;有读者从他的文字里带走了投资以外的原则，例如用自己的标准衡量得失、和信任的人长期合作。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;2-亚马逊发布开放权重模型-ergo-amazon-ergo-a-fast-cost-effective-open-weights-model&#34;&gt;
+  2. 亚马逊发布开放权重模型 Ergo (Amazon Ergo: A fast, cost-effective open-weights model)
+  &lt;a class=&#34;anchor&#34; href=&#34;#2-%e4%ba%9a%e9%a9%ac%e9%80%8a%e5%8f%91%e5%b8%83%e5%bc%80%e6%94%be%e6%9d%83%e9%87%8d%e6%a8%a1%e5%9e%8b-ergo-amazon-ergo-a-fast-cost-effective-open-weights-model&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://www.aboutamazon.com/amazon-ergo&#34;&gt;https://www.aboutamazon.com/amazon-ergo&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;亚马逊把 Ergo 定位为软件工程和长流程代理模型。模型卡给出的上下文窗口为 100 万 token，开放权重采用亚马逊的自有许可。亚马逊公布的成绩包括 DeepSWE 74.2%、FrontierSWE v2 31.5% 和 Terminal-Bench 4.0 46.2%；同一张成绩表也列出其他模型在部分测试上的领先结果。发布演示包括按设计文档写库、核对发票和分拣客服邮件，这些是厂商选取的示例。&lt;/p&gt;
+&lt;p&gt;亚马逊称，Bedrock 的标准档运行于 AWS Trainium3，每百万 token 的输入、缓存输入、输出标价分别为 1、0.03、3 美元。每秒约 2,200 个输出 token 的 Turbo 档仍是限量预览，价格未公布。这些速度是特定服务档和硬件的指标，开放权重不意味着普通机器能以相同速度运行。&lt;/p&gt;
+&lt;p&gt;补充来源：
+
+  &lt;a href=&#34;https://huggingface.co/Amazon-FMR/Ergo&#34;&gt;https://huggingface.co/Amazon-FMR/Ergo&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-1776-points--评论-689-comments--投稿者mtw14--发布时间2026-12-02-015230-0800&#34;&gt;
+  HN 热度 1776 points | 评论 689 comments | 投稿者：mtw14 | 发布时间：2026-12-02 01:52:30 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-1776-points--%e8%af%84%e8%ae%ba-689-comments--%e6%8a%95%e7%a8%bf%e8%80%85mtw14--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-02-015230-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50718402&#34;&gt;https://news.ycombinator.com/item?id=50718402&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者期待未来高内存的个人电脑能本地运行这一级别的模型，目前并未把它视为普通桌面负载。&lt;/li&gt;
+&lt;li&gt;有人欢迎小体积的实验模型，但更希望亚马逊也提供实用的约 270 亿参数版本。&lt;/li&gt;
+&lt;li&gt;如果 Turbo 档的价格合适，有读者认为它会成为高速推理服务的竞争者。&lt;/li&gt;
+&lt;li&gt;有读者看重亚马逊公布的基准表现与标准档的价格，认为两者合起来值得实测。&lt;/li&gt;
+&lt;li&gt;有人把能下载权重、又能在部分基准与闭源模型竞争看作积极进展。&lt;/li&gt;
+&lt;li&gt;有读者想验证 Ergo 能不能取代 DeepSeek V4.1 Flash，成为低月费产品的默认模型。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;3-nsa-敦促美国国家安全系统加速迁移后量子密码-nsa-advises-immediate-transition-to-post-quantum-cryptography&#34;&gt;
+  3. NSA 敦促美国国家安全系统加速迁移后量子密码 (NSA advises immediate transition to post-quantum cryptography)
+  &lt;a class=&#34;anchor&#34; href=&#34;#3-nsa-%e6%95%a6%e4%bf%83%e7%be%8e%e5%9b%bd%e5%9b%bd%e5%ae%b6%e5%ae%89%e5%85%a8%e7%b3%bb%e7%bb%9f%e5%8a%a0%e9%80%9f%e8%bf%81%e7%a7%bb%e5%90%8e%e9%87%8f%e5%ad%90%e5%af%86%e7%a0%81-nsa-advises-immediate-transition-to-post-quantum-cryptography&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/&#34;&gt;https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;NSA 的公告面向美国国家安全系统（NSS）的所有者、运营方和供应商。它建议先盘点公钥算法、数字签名和固件验证链，再评估风险、安排采购与更新的先后，并为现役设备制定过渡计划。固件签名和硬件信任根可能在采购后难以替换；公告要求在采购时考虑 CNSA 2.0，并为新系统留出将来更换算法所需的处理能力和存储空间。&lt;/p&gt;
+&lt;p&gt;公告还指出，对手可能现在收集加密流量，等具备能力后再解密。关于近期披露的密码学发现，NSA、CISA 与美国国家网络总监办公室的同日联合声明说，当前评估未发现这些进展对相关密码体系构成立即且广泛的威胁。公告给出的是迁移优先级，没有说明哪项研究对应哪套已部署系统，也没有宣告现行密码已被普遍攻破。&lt;/p&gt;
+&lt;p&gt;补充来源：
+
+  &lt;a href=&#34;https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/&#34;&gt;https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-1532-points--评论-849-comments--投稿者intunderflow--发布时间2026-12-02-235227-0800&#34;&gt;
+  HN 热度 1532 points | 评论 849 comments | 投稿者：intunderflow | 发布时间：2026-12-02 23:52:27 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-1532-points--%e8%af%84%e8%ae%ba-849-comments--%e6%8a%95%e7%a8%bf%e8%80%85intunderflow--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-02-235227-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50730738&#34;&gt;https://news.ycombinator.com/item?id=50730738&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者问，迁移期间能否组合不同基础的加密与签名方案，以免把可靠性押在一种算法上。&lt;/li&gt;
+&lt;li&gt;公告没有列明近期发现的细节，因此有人问它指的是不是先前讨论的量子格密码研究。&lt;/li&gt;
+&lt;li&gt;有工程师指出，TLS 握手通常比固化的启动代码更容易更新，后者还受签名大小、内存和硬件成本限制。&lt;/li&gt;
+&lt;li&gt;有读者补上同日的联合声明，提醒应区分提前启动迁移和已经发生广泛威胁。&lt;/li&gt;
+&lt;li&gt;有人担心匆忙采用检验不足的新算法，主张迁移同时保留严格审查。&lt;/li&gt;
+&lt;li&gt;对需要长期保密的数据，即使眼下无法解密，也要把先收集密文、日后再解密的风险算进去。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;4-ted-gioia-批评好莱坞把艺术创作说成内容引擎-dont-trust-people-who-talk-like-this&#34;&gt;
+  4. Ted Gioia 批评好莱坞把艺术创作说成「内容引擎」 (Don&amp;rsquo;t Trust People Who Talk Like This)
+  &lt;a class=&#34;anchor&#34; href=&#34;#4-ted-gioia-%e6%89%b9%e8%af%84%e5%a5%bd%e8%8e%b1%e5%9d%9e%e6%8a%8a%e8%89%ba%e6%9c%af%e5%88%9b%e4%bd%9c%e8%af%b4%e6%88%90%e5%86%85%e5%ae%b9%e5%bc%95%e6%93%8e-dont-trust-people-who-talk-like-this&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://www.honest-broker.com/p/dont-trust-people-who-talk-like-this&#34;&gt;https://www.honest-broker.com/p/dont-trust-people-who-talk-like-this&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;音乐作家 Ted Gioia 把大卫·埃里森在 CNBC 访谈中使用的词汇当作切入点。在谈及华纳兄弟和派拉蒙时，这位高管说的是各业务领域的优势、可开发的知识产权和流媒体规模。Gioia 认为，当这套词汇成为决策层的默认语言，艺术家便容易被看成供应内容的环节，创作过程、灵感和作品与观众之间的关系反而被省略了。&lt;/p&gt;
+&lt;p&gt;他也以自己经营唱片公司的经历和詹姆斯·邦德版权交易相关的报道为例，呼吁创作者和受众支持主流平台之外的发行渠道。文章是对产业话语的批评，没有用数据证明这种语言导致创作质量下降，也承认过去的制片厂与唱片公司并非理想典范。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-890-points--评论-405-comments--投稿者baud147258--发布时间2026-12-02-203723-0800&#34;&gt;
+  HN 热度 890 points | 评论 405 comments | 投稿者：baud147258 | 发布时间：2026-12-02 20:37:23 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-890-points--%e8%af%84%e8%ae%ba-405-comments--%e6%8a%95%e7%a8%bf%e8%80%85baud147258--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-02-203723-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50728302&#34;&gt;https://news.ycombinator.com/item?id=50728302&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者预计艺术家仍会在新媒介创作，但过去大众传媒能提供的职业机会和文化影响力未必会回来。&lt;/li&gt;
+&lt;li&gt;有人指出，艺术圈自己的展签和评论同样可能堆砌术语，行业黑话并非企业高管独有。&lt;/li&gt;
+&lt;li&gt;有读者更在意连普通影迷也开始用「内容」和「IP 管理」谈作品，觉得这会改变观众看电影的方式。&lt;/li&gt;
+&lt;li&gt;也有人认为 CNBC 访谈面向投资者，埃里森使用投资人熟悉的语言有其场合上的理由。&lt;/li&gt;
+&lt;li&gt;莎士比亚拥有剧院股份这一点，被拿来提醒创作和经营从来不完全分离。&lt;/li&gt;
+&lt;li&gt;有读者认为，把今天的制片公司掌舵人与过去的艺术赞助人相比，比直接拿他和莎士比亚或毕加索比较更合适。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;5-两届奥斯卡得主迈克尔凯恩去世享年-93-岁-michael-caine-has-died&#34;&gt;
+  5. 两届奥斯卡得主迈克尔·凯恩去世，享年 93 岁 (Michael Caine has died)
+  &lt;a class=&#34;anchor&#34; href=&#34;#5-%e4%b8%a4%e5%b1%8a%e5%a5%a5%e6%96%af%e5%8d%a1%e5%be%97%e4%b8%bb%e8%bf%88%e5%85%8b%e5%b0%94%e5%87%af%e6%81%a9%e5%8e%bb%e4%b8%96%e4%ba%ab%e5%b9%b4-93-%e5%b2%81-michael-caine-has-died&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://deadline.com/2026/12/michael-caine-dead-2-1237237066/&#34;&gt;https://deadline.com/2026/12/michael-caine-dead-2-1237237066/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Deadline 引述家属声明称，迈克尔·凯恩于当地时间周二在亲人陪伴下于家中去世，享年 93 岁。报道回顾了他的职业生涯：他凭《祖鲁战争》成名，在《阿尔菲》《意大利任务》等片担任重要角色，并凭《汉娜姐妹》和《苹果酒屋法则》获得两座奥斯卡最佳男配角奖，亦曾四次入围最佳男主角。&lt;/p&gt;
+&lt;p&gt;对后来认识他的观众，蝙蝠侠的管家阿尔弗雷德可能是最熟悉的角色。报道还回顾了他与克里斯托弗·诺兰的多次合作，包括《致命魔术》《盗梦空间》《星际穿越》和《敦刻尔克》。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-742-points--评论-192-comments--投稿者toomuchtodo--发布时间2026-12-02-010912-0800&#34;&gt;
+  HN 热度 742 points | 评论 192 comments | 投稿者：toomuchtodo | 发布时间：2026-12-02 01:09:12 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-742-points--%e8%af%84%e8%ae%ba-192-comments--%e6%8a%95%e7%a8%bf%e8%80%85toomuchtodo--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-02-010912-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50717648&#34;&gt;https://news.ycombinator.com/item?id=50717648&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有影迷记得他演过几十年电影，但想到他时，第一个浮现的仍是阿尔弗雷德。&lt;/li&gt;
+&lt;li&gt;有读者通过《布偶圣诞颂》和《王牌大贱谍 3》认识他，这些并非他最常被提起的作品。&lt;/li&gt;
+&lt;li&gt;有长期影迷从《阿尔菲》和谍战片追到有声书，分享了最近通过 ElevenReader 听到其合成声线的体验。&lt;/li&gt;
+&lt;li&gt;有读者最难忘的是《意大利任务》结尾，车里的人陷入困境时凯恩说自己有了主意。&lt;/li&gt;
+&lt;li&gt;也有人认为，他虽是好演员，在自己看过的几部作品里却常带着相似的银幕性格。&lt;/li&gt;
+&lt;li&gt;有影迷特意推荐他与肖恩·康纳利合演的《国王迷》，把它视作了解凯恩演艺生涯的代表作。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;6-astral-发布-python-类型检查器-ty-10-ty-10-fast-python-type-checker-and-language-server&#34;&gt;
+  6. Astral 发布 Python 类型检查器 ty 1.0 (Ty 1.0: Fast Python type checker and language server)
+  &lt;a class=&#34;anchor&#34; href=&#34;#6-astral-%e5%8f%91%e5%b8%83-python-%e7%b1%bb%e5%9e%8b%e6%a3%80%e6%9f%a5%e5%99%a8-ty-10-ty-10-fast-python-type-checker-and-language-server&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://astral.sh/blog/ty-1.0&#34;&gt;https://astral.sh/blog/ty-1.0&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Astral 把 ty 1.0 定位为 mypy、Pyright 和 Pyrefly 的替代选择。一次编辑后，语言服务器可重用上次分析的结果，只更新受影响的诊断。新版本加强了泛型和上下文类型推断，加入 Pydantic、Django、pytest 与 attrs 的内置支持；对未标注函数启用返回类型推断仍是可选项。文章举例说明，检查器能从 Pydantic 参数别名和字段类型发现传错参数的问题。&lt;/p&gt;
+&lt;p&gt;Astral 公布的 M3 Max 测试中，ty 在 18 个项目的无缓存命令行检查里有 16 个最快，在 17 个编辑器测试里有 14 个最快。OpenAI 内部的 24 倍和 73% 来自自身迁移，不能当作其他项目的预期收益。文章也说明，类型规范测试只是衡量实际正确性的近似指标。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-708-points--评论-159-comments--投稿者burntsushi--发布时间2026-12-02-005520-0800&#34;&gt;
+  HN 热度 708 points | 评论 159 comments | 投稿者：burntsushi | 发布时间：2026-12-02 00:55:20 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-708-points--%e8%af%84%e8%ae%ba-159-comments--%e6%8a%95%e7%a8%bf%e8%80%85burntsushi--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-02-005520-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50717444&#34;&gt;https://news.ycombinator.com/item?id=50717444&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者肯定 MIT 许可，同时担心主流 Python 类型工具的方向越来越依赖几家大公司。&lt;/li&gt;
+&lt;li&gt;有开发者在约一万行的未做类型检查项目上半秒跑完，但 450 条诊断里四百多条集中于一种字典参数展开写法。&lt;/li&gt;
+&lt;li&gt;有用户从 Alpha 就用 ty 取代原有语言服务器，表示对其可靠性的逐步改善有感。&lt;/li&gt;
+&lt;li&gt;依赖 django-stubs 和 mypy 插件的开发者想知道，ty 能否正确理解动态模型和查询集。&lt;/li&gt;
+&lt;li&gt;有读者实测后认为 Django 支持还早，反向关系以及新版框架的类型覆盖仍是迁移障碍。&lt;/li&gt;
+&lt;li&gt;有开发者在改动后总要运行 Ruff、mypy 和 pytest，类型检查一直是反馈最慢的一环。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;7-google-deepmind-发布面向癌症早期研究的-cellgemma-cellgemma--model-built-to-help-accelerate-discovery-of-new-cancer-therapies&#34;&gt;
+  7. Google DeepMind 发布面向癌症早期研究的 CellGemma (CellGemma – Model built to help accelerate discovery of new cancer therapies)
+  &lt;a class=&#34;anchor&#34; href=&#34;#7-google-deepmind-%e5%8f%91%e5%b8%83%e9%9d%a2%e5%90%91%e7%99%8c%e7%97%87%e6%97%a9%e6%9c%9f%e7%a0%94%e7%a9%b6%e7%9a%84-cellgemma-cellgemma--model-built-to-help-accelerate-discovery-of-new-cancer-therapies&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://deepmind.google/models/gemma/cellgemma/&#34;&gt;https://deepmind.google/models/gemma/cellgemma/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;CellGemma 是 Google DeepMind 基于 Gemma 4 E4B 发布的研究模型。它关注的是细胞受到候选处理后会有哪些基因表达变化，对研究者而言，价值在于先对大量假设作虚拟筛选，再决定哪些值得实验。产品页称，这一模型可在单张现代工作站 GPU 上运行；其研究重点是特定处理带来的变化，而不是把没有明显变化的背景表达也当作预测成果。&lt;/p&gt;
+&lt;p&gt;技术报告称，按实验重复之间的一致性归一化后，模型在 32 项留出评估中平均恢复约 49% 的可辨认信号，简单平均反应基线约为 33%。团队也报告了实验室验证。这些结果衡量细胞响应预测，并不能直接回答药物对患者是否有效或有何副作用。&lt;/p&gt;
+&lt;p&gt;补充来源：
+
+  &lt;a href=&#34;https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf&#34;&gt;https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-562-points--评论-112-comments--投稿者estebandalelr--发布时间2026-12-02-164123-0800&#34;&gt;
+  HN 热度 562 points | 评论 112 comments | 投稿者：estebandalelr | 发布时间：2026-12-02 16:41:23 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-562-points--%e8%af%84%e8%ae%ba-112-comments--%e6%8a%95%e7%a8%bf%e8%80%85estebandalelr--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-02-164123-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50726701&#34;&gt;https://news.ycombinator.com/item?id=50726701&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者指出，预测总体平均变化这一基线比看上去更强，有些已发表模型的结果不如它。&lt;/li&gt;
+&lt;li&gt;在生物数据里，数据偏差就可能让模型拿高分，因此简单基线是判断模型是否学到额外信息的必要参照。&lt;/li&gt;
+&lt;li&gt;有人认为模型可以帮助提出初步假设，但现有指标还不足以让多数实验室立刻依赖它。&lt;/li&gt;
+&lt;li&gt;有读者提醒，能预测部分转录变化不等于已经建成能够准确描述细胞结构和行为的模型。&lt;/li&gt;
+&lt;li&gt;做过药物化学的读者分享，以前碰到过模型预测能提高药效、实际测试却没有兑现的情况。&lt;/li&gt;
+&lt;li&gt;有人认为比较实际的用途，是判断一组复杂数据更像已知的反应，还是值得追查的新现象。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;8-mastodon-创始人-eugen-rochko-列出反对使用大语言模型的理由-objections-to-ai&#34;&gt;
+  8. Mastodon 创始人 Eugen Rochko 列出反对使用大语言模型的理由 (Objections to &amp;ldquo;AI&amp;rdquo;)
+  &lt;a class=&#34;anchor&#34; href=&#34;#8-mastodon-%e5%88%9b%e5%a7%8b%e4%ba%ba-eugen-rochko-%e5%88%97%e5%87%ba%e5%8f%8d%e5%af%b9%e4%bd%bf%e7%94%a8%e5%a4%a7%e8%af%ad%e8%a8%80%e6%a8%a1%e5%9e%8b%e7%9a%84%e7%90%86%e7%94%b1-objections-to-ai&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://eugenrochko.com/robots&#34;&gt;https://eugenrochko.com/robots&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;卸任 Mastodon 领导职务后，Eugen Rochko 写了一份持续更新的个人意见清单，明确针对的是大语言模型。伦理层面，他反对把公开发表的创作未经同意用于商业训练，并担忧用电、生成内容挤压可靠信息，以及模型平台掌握越来越多经济和信息权力。关于作品使用的措辞反映他的立场，文章没有逐项分析不同法域的授权规则。&lt;/p&gt;
+&lt;p&gt;个人层面，他认为把写作、查证和创作交给模型，可能削弱练习、试错与跨专业合作的机会。社会层面，他担心文化表达趋同，以及年轻人在建立基础知识和判断力之前就依赖合成答案。这些是作者提出的风险和价值判断，文章没有测量不同使用习惯下风险的大小。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-466-points--评论-681-comments--投稿者speckx--发布时间2026-12-02-223439-0800&#34;&gt;
+  HN 热度 466 points | 评论 681 comments | 投稿者：speckx | 发布时间：2026-12-02 22:34:39 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-466-points--%e8%af%84%e8%ae%ba-681-comments--%e6%8a%95%e7%a8%bf%e8%80%85speckx--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-02-223439-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50729515&#34;&gt;https://news.ycombinator.com/item?id=50729515&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有人说团队已经让自动补全起草约一半的 hook 测试，认为工具被称为自动补全不表示实际价值低。&lt;/li&gt;
+&lt;li&gt;有读者联想到柏拉图对书写损伤记忆的记载，认为新工具改变旧技能的争论并非第一次出现。&lt;/li&gt;
+&lt;li&gt;有人观察到平台上的创作者更常设置付费墙，但仍想弄清其中多少变化可归因于语言模型。&lt;/li&gt;
+&lt;li&gt;有读者由此反思，软件工程师是否在主动向模型平台交出一部分专业知识和生产能力。&lt;/li&gt;
+&lt;li&gt;有读者分享相反体验，认为模型让自己更容易提出问题和质疑答案，同时承认转发未经核对的结果令人困扰。&lt;/li&gt;
+&lt;li&gt;能源消耗和财富集中也存在于更早的技术中，因此有读者想看论证具体指出语言模型如何加剧这些问题。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;9-requesty-实测五分钟和三十分钟缓存如何影响编程代理账单-claude-5-minute-prompt-cache-vs-gpt-30-minute-cache-the-cost-of-pauses&#34;&gt;
+  9. Requesty 实测：五分钟和三十分钟缓存如何影响编程代理账单 (Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses)
+  &lt;a class=&#34;anchor&#34; href=&#34;#9-requesty-%e5%ae%9e%e6%b5%8b%e4%ba%94%e5%88%86%e9%92%9f%e5%92%8c%e4%b8%89%e5%8d%81%e5%88%86%e9%92%9f%e7%bc%93%e5%ad%98%e5%a6%82%e4%bd%95%e5%bd%b1%e5%93%8d%e7%bc%96%e7%a8%8b%e4%bb%a3%e7%90%86%e8%b4%a6%e5%8d%95-claude-5-minute-prompt-cache-vs-gpt-30-minute-cache-the-cost-of-pauses&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://www.requesty.ai/blog/claude-5-minute-prompt-cache&#34;&gt;https://www.requesty.ai/blog/claude-5-minute-prompt-cache&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;编程代理会在多轮调用中反复发送不断增长的会话前缀。缓存命中时可按读取价计费；缓存过期，下一次继续工作可能要重写长前缀。Requesty 用 10 月 24 日至 11 月 22 日的真实 API 调用计数和计费数据估算重写的额外成本，并在不同路由上复测。5 到 30 分钟的停顿单独看，Claude 与 GPT 的重写成本占各自账单的 15.2% 和 0.8%。作者将主要差距归因于所测路由的默认过期时间。&lt;/p&gt;
+&lt;p&gt;这些数字只代表 Requesty 的样本和计费方式，不能套到 Claude Code 订阅或所有代理上。Anthropic 的 Claude Code 文档区分不同订阅和 API 路径；Anthropic 员工在 HN 也指出，订阅内的主要会话通常用一小时缓存，API 可选一小时档，但写入价格更高。作者对主动续暖等措施的节省估算来自流量回放，真实结果取决于用户是否回来继续工作。&lt;/p&gt;
+&lt;p&gt;补充来源：
+
+  &lt;a href=&#34;https://code.claude.com/docs/en/prompt-caching&#34;&gt;https://code.claude.com/docs/en/prompt-caching&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-454-points--评论-202-comments--投稿者danvdb--发布时间2026-12-02-002759-0800&#34;&gt;
+  HN 热度 454 points | 评论 202 comments | 投稿者：danvdb | 发布时间：2026-12-02 00:27:59 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-454-points--%e8%af%84%e8%ae%ba-202-comments--%e6%8a%95%e7%a8%bf%e8%80%85danvdb--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-02-002759-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50717029&#34;&gt;https://news.ycombinator.com/item?id=50717029&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Anthropic 的 Edwin Arbus 提醒，订阅内流量和 API 计费不能混算；换成一小时 API 缓存也要承担更高写入成本。&lt;/li&gt;
+&lt;li&gt;有读者希望供应商公开各路由和模型的缓存时长，因为单看 token 单价难以估算真实开销。&lt;/li&gt;
+&lt;li&gt;有人做了一个按会话显示 Cursor 代理开销和上下文增长的工具，认为长会话尤其需要这种可见性。&lt;/li&gt;
+&lt;li&gt;有读者的做法是经常压缩各代理的上下文，尽量控制每次继续会话时携带的历史量。&lt;/li&gt;
+&lt;li&gt;即使用户没有走开，编译和测试也可能跑过五分钟，有人认为默认时长对真实开发循环仍然太短。&lt;/li&gt;
+&lt;li&gt;跑本地模型没有相同的 API 重写账单，但讨论提到仍需考虑如何在恢复会话时复用本地 KV 缓存。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;10-simon-willison让模型写代码画图方便后续修改-code-driven-ai-illustrations-are-more-useful-than-images-from-image-models&#34;&gt;
+  10. Simon Willison：让模型写代码画图，方便后续修改 (Code-driven AI illustrations are more useful than images from image models)
+  &lt;a class=&#34;anchor&#34; href=&#34;#10-simon-willison%e8%ae%a9%e6%a8%a1%e5%9e%8b%e5%86%99%e4%bb%a3%e7%a0%81%e7%94%bb%e5%9b%be%e6%96%b9%e4%be%bf%e5%90%8e%e7%bb%ad%e4%bf%ae%e6%94%b9-code-driven-ai-illustrations-are-more-useful-than-images-from-image-models&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/&#34;&gt;https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Simon Willison 让 Gemini 4 Neon 调研新西兰鸮鹦鹉保护项目，并生成一张 1970 年代风格的 SVG 海报。他通过多轮反馈让模型改鸟的脸和文字溢出，并称核对了海报中的数据。因为 AI Studio 当时不预览 SVG，他用截图指出排版问题；完成后，文字、字体和矢量元素仍能在代码或矢量编辑器里单独调整。&lt;/p&gt;
+&lt;p&gt;文章把这套方式推广到 HTML、Canvas、Blender 等可用代码控制的输出，认为它适合说明图、可改版的海报、界面和部分游戏素材。作者承认位图模型在照片级任务上仍有优势，更新也提到 Ideogram 4.0 声称能用结构化布局控制构图。文章用具体案例说明工作流程的区别，没有做全面图像质量评测。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-444-points--评论-197-comments--投稿者gmays--发布时间2026-12-02-095611-0800&#34;&gt;
+  HN 热度 444 points | 评论 197 comments | 投稿者：gmays | 发布时间：2026-12-02 09:56:11 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-444-points--%e8%af%84%e8%ae%ba-197-comments--%e6%8a%95%e7%a8%bf%e8%80%85gmays--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-02-095611-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50724017&#34;&gt;https://news.ycombinator.com/item?id=50724017&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者把这类成果比作保留源代码和项目文件，便于分享、复查及继续迭代。&lt;/li&gt;
+&lt;li&gt;有读者注意到模型给 kākāpō 补上了毛利语长音符号，认为这是示例中仍值得保留的细节。&lt;/li&gt;
+&lt;li&gt;有人直接质疑海报质量，指出鸮鹦鹉的脸、脚和羽纹等绘制不准确。&lt;/li&gt;
+&lt;li&gt;有读者用代理画流程图时也需要反复迭代，但最终至少能在可编辑文件上亲自润色。&lt;/li&gt;
+&lt;li&gt;有人建议把代码生成用于布局，再以布局引导图像模型渲染，把两者组合起来。&lt;/li&gt;
+&lt;li&gt;需要精确表达泳道、层级和包含关系的工程图，更容易通过 SVG 或代码布局做逐项修正。&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+    </item>
+    
+    <item>
+      <title>2026-12-02 Hacker News Top Stories</title>
+      <link>https://supertechfans.com/cn/post/2026-12-02-HackerNews/</link>
+      <pubDate>Wed, 02 Dec 2026 07:46:47 +0800</pubDate>
+      
+      <guid>https://supertechfans.com/cn/post/2026-12-02-HackerNews/</guid>
+      <description>&lt;h1 id=&#34;2026-12-02-hacker-news-top-stories&#34;&gt;
+  2026-12-02 Hacker News Top Stories
+  &lt;a class=&#34;anchor&#34; href=&#34;#2026-12-02-hacker-news-top-stories&#34;&gt;#&lt;/a&gt;
+&lt;/h1&gt;
+&lt;ol&gt;
+&lt;li&gt;密码学事件评审小组 CIRG 表示，Anthropic 的新算法改变了对某些格问题在规模扩大时的安全预期，但在现行 ML-KEM 和 ML-DSA 参数下，它仍比已知攻击昂贵得多，建议继续迁移。&lt;/li&gt;
+&lt;li&gt;Eric Wastl 的 Advent of Code 2026 已开赛，首日从货箱编号的频次统计入手；每日两题，完成第一题才解锁第二题。&lt;/li&gt;
+&lt;li&gt;Best Buy 确认把 4K UHD 新片带回多数门店，诺兰的《奥德赛》是首批回归商品，而美国 2026 年第三季度 4K UHD 支出同比增加 7.4%，光盘整体仍下滑。&lt;/li&gt;
+&lt;li&gt;CrowdGPT 把公开语料切成约 10 MB 的任务分给志愿者，聚合他们上传的权重变化，项目称已发布一个 10 亿参数模型，但未证明这种训练方式能扩到前沿规模。&lt;/li&gt;
+&lt;li&gt;Heretic 开发者 Philip Emanuel Weidmann 在印度博帕尔被发现去世，当地警方仍在调查；开源用户也在追念他对 GNOME 扩展 Argos 等项目的贡献。&lt;/li&gt;
+&lt;li&gt;Hetzner 在自有欧洲数据中心推出兼容 OpenAI 和 Anthropic 接口的推理服务；GLM 5.3 Flash 每百万输入、输出 token 分别为 €0.10、€0.40，未含税。&lt;/li&gt;
+&lt;li&gt;Armin Ronacher 用一家汽车软件商的假想故事提出两面风险：Bob 借 Claude 和 Codex 把 16 名工程师裁到 3 名，同样的工具却也可能让别人更容易复制他的产品。&lt;/li&gt;
+&lt;li&gt;Maarten Grootendorst 用 30 多张图对比四种代理框架，解释同一个模型为何在 Pi 的扩展机制、OpenCode 的共享服务器、Hermes 的技能学习和 OpenClaw 的聊天网关中表现不同。&lt;/li&gt;
+&lt;li&gt;Ben Recht 把「2048 位 RSA 被破解」的传言与 Anthropic 后来公开的格问题理论结果对照，批评披露前后的传播方式让实际影响被夸大。&lt;/li&gt;
+&lt;li&gt;一家电商客服 AI 团队称，回归测试流量被怀疑用于蒸馏，提交说明一周后 Claude Opus 5.5 被暂停，原有的跨模型回退把请求切到了 OpenAI。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&#34;1-独立评估anthropic-的量子算法尚未威胁现行后量子标准-initial-assessment-of-anthropics-findings-on-lattice-cryptography&#34;&gt;
+  1. 独立评估：Anthropic 的量子算法尚未威胁现行后量子标准 (Initial Assessment of Anthropic&amp;rsquo;s Findings on Lattice Cryptography)
+  &lt;a class=&#34;anchor&#34; href=&#34;#1-%e7%8b%ac%e7%ab%8b%e8%af%84%e4%bc%b0anthropic-%e7%9a%84%e9%87%8f%e5%ad%90%e7%ae%97%e6%b3%95%e5%b0%9a%e6%9c%aa%e5%a8%81%e8%83%81%e7%8e%b0%e8%a1%8c%e5%90%8e%e9%87%8f%e5%ad%90%e6%a0%87%e5%87%86-initial-assessment-of-anthropics-findings-on-lattice-cryptography&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://cirg.org/statements/1/&#34;&gt;https://cirg.org/statements/1/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;密码学事件评审小组（CIRG）称，Anthropic 11 月 16 日向部分成员分享了一组格密码研究。最受关注的是一个准多项式时间量子算法，适用于某些结构化模格问题。小组认为，其意义在于当参数以特定方式扩大时，量子攻击所需成本的增速可能比原来估计的慢；按 ML-KEM 和 ML-DSA 现行参数评估，新算法反而远比已知最优攻击昂贵，后者本身也远未达到可实用的程度。&lt;/p&gt;
+&lt;p&gt;评估还转述说，Anthropic 没有找到能改进主流格密码经典攻击的结果，也没有改进针对非结构化格的量子攻击。CIRG 建议继续迁移到后量子密码，按应用能承担的成本选择较高安全级别，并保留切换算法的能力，推动不同数学基础的方案进入标准。未来改进会不会改变真实系统的风险，仍是开放问题。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-800-points--评论-435-comments--投稿者nwcs--发布时间2026-12-01-065532-0800&#34;&gt;
+  HN 热度 800 points | 评论 435 comments | 投稿者：nwcs | 发布时间：2026-12-01 06:55:32 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-800-points--%e8%af%84%e8%ae%ba-435-comments--%e6%8a%95%e7%a8%bf%e8%80%85nwcs--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-01-065532-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50707834&#34;&gt;https://news.ycombinator.com/item?id=50707834&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者赞同标准应采用更多数学基础，并指出 TLS 可选的后量子方案仍然有限。&lt;/li&gt;
+&lt;li&gt;有人对押注单一格密码路线持保留态度，更信任基于哈希的签名方案。&lt;/li&gt;
+&lt;li&gt;此次披露一方面带来了理论结果，另一方面没有给出能实际攻破现行标准的方法，和此前的传言落差很大。&lt;/li&gt;
+&lt;li&gt;有读者更看重资源估算，认为计算需求远超可用设备的算法，目前没有实际攻击价值。&lt;/li&gt;
+&lt;li&gt;也有人提醒，当前算法代价巨大并不保证后续改进无法降低代价。&lt;/li&gt;
+&lt;li&gt;有读者质疑两周内只向少数人通报的安排，认为信息空白让比结论更吓人的传言扩散。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;2-2026-年-advent-of-code-开始出题-advent-of-code-2026&#34;&gt;
+  2. 2026 年 Advent of Code 开始出题 (Advent of Code 2026)
+  &lt;a class=&#34;anchor&#34; href=&#34;#2-2026-%e5%b9%b4-advent-of-code-%e5%bc%80%e5%a7%8b%e5%87%ba%e9%a2%98-advent-of-code-2026&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://adventofcode.com/2026&#34;&gt;https://adventofcode.com/2026&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Advent of Code 是 Eric Wastl 制作的年度编程谜题日历，可以用任意语言解题，也可以按自己的节奏参加。2026 年的故事从恶劣天气导致物资短缺开始，精灵改用铁路运输；首日公开的第一部分要求找出输入中最频繁的三个货箱编号，计算它们的乘积。活动每天安排两题，每题一颗星，第二题须先完成第一题才解锁。&lt;/p&gt;
+&lt;p&gt;官方说明称，题目仍从 12 月 1 日开始发布，到 12 月中旬结束。全站总榜已经取消，但仍可在私有榜中约定竞速规则；主办者也建议想练编程的人亲手解题。首日第二部分未登录不可见，本文只介绍公开题面。&lt;/p&gt;
+&lt;p&gt;补充来源：
+
+  &lt;a href=&#34;https://adventofcode.com/2026/day/1&#34;&gt;https://adventofcode.com/2026/day/1&lt;/a&gt;
+
+  &lt;a href=&#34;https://adventofcode.com/2026/about&#34;&gt;https://adventofcode.com/2026/about&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-742-points--评论-4-comments--投稿者meffmadd--发布时间2026-12-01-214757-0800&#34;&gt;
+  HN 热度 742 points | 评论 4 comments | 投稿者：meffmadd | 发布时间：2026-12-01 21:47:57 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-742-points--%e8%af%84%e8%ae%ba-4-comments--%e6%8a%95%e7%a8%bf%e8%80%85meffmadd--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-01-214757-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50714945&#34;&gt;https://news.ycombinator.com/item?id=50714945&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;讨论已合并至先前的投稿：
+
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50698717&#34;&gt;https://news.ycombinator.com/item?id=50698717&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;HN 管理员把评论合并到了更早的同题投稿，当前页面主要保留了合并通知和相关回复。&lt;/li&gt;
+&lt;li&gt;有读者认为，即使 AI 能解题，活动仍能让人亲自感受软件背后的复杂性，并重新体会编程的乐趣。&lt;/li&gt;
+&lt;li&gt;有参赛者先做出能运行的解法，再改得更易读，最后对照别人的写法来学习。&lt;/li&gt;
+&lt;li&gt;有读者借活动多年熟悉 Python 的语法和库，把它当作练习语言的机会。&lt;/li&gt;
+&lt;li&gt;有读者提醒，后续题目的门槛往往是算法或数学知识，单会写代码不一定够。&lt;/li&gt;
+&lt;li&gt;有人希望推出更开放的竞赛，比如比拼对象存储系统或压缩算法的实际表现。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;3-best-buy-让-4k-uhd-蓝光碟重返多数门店-best-buy-putting-4k-uhd-discs-back-on-store-shelves&#34;&gt;
+  3. Best Buy 让 4K UHD 蓝光碟重返多数门店 (Best Buy putting 4k UHD discs back on store shelves)
+  &lt;a class=&#34;anchor&#34; href=&#34;#3-best-buy-%e8%ae%a9-4k-uhd-%e8%93%9d%e5%85%89%e7%a2%9f%e9%87%8d%e8%bf%94%e5%a4%9a%e6%95%b0%e9%97%a8%e5%ba%97-best-buy-putting-4k-uhd-discs-back-on-store-shelves&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://www.mediaplaynews.com/the-odyssey-was-not-a-one-off-best-buy-putting-4k-uhd-discs-back-on-store-shelves/&#34;&gt;https://www.mediaplaynews.com/the-odyssey-was-not-a-one-off-best-buy-putting-4k-uhd-discs-back-on-store-shelves/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;据 Media Play News 报道，Best Buy 三年前宣布逐步下架 DVD 和蓝光碟，现在把 4K UHD 新片带回多数门店。CEO Jason Bonfig 在 11 月 24 日的财报电话会上确认了这项调整，把它与收藏者对实体媒介的兴趣联系起来。诺兰的《奥德赛》于 11 月 17 日发行光盘，是最先重新出现在店内的 4K 蓝光片。报道数到约 15 个由 Best Buy 自营销售的片目，但其中多数仍须在线购买或下单到店取货。&lt;/p&gt;
+&lt;p&gt;据行业组织 DEG，2026 年第三季度美国光盘消费额同比下降 5.5% 至 1.88 亿美元，4K UHD 同比增长 7.4%。这些数字支持高端规格和光盘整体走势有分化，还不能说明普通 DVD 或全部实体影碟已经复苏。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-683-points--评论-559-comments--投稿者kartik147--发布时间2026-12-01-065826-0800&#34;&gt;
+  HN 热度 683 points | 评论 559 comments | 投稿者：kartik147 | 发布时间：2026-12-01 06:58:26 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-683-points--%e8%af%84%e8%ae%ba-559-comments--%e6%8a%95%e7%a8%bf%e8%80%85kartik147--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-01-065826-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50707866&#34;&gt;https://news.ycombinator.com/item?id=50707866&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有人以 Redbox 倒闭为反例，质疑收藏版光盘的回暖能否代表更广泛的实体市场。&lt;/li&gt;
+&lt;li&gt;有顾客观察到门店有闲置空间，认为增加可卖商品比让陈列区空着更合理。&lt;/li&gt;
+&lt;li&gt;有读者用黑胶的回暖作类比，认为被主流消费抛下的媒介仍可能拥有稳定的收藏市场。&lt;/li&gt;
+&lt;li&gt;收藏者为实体物件付费的意愿，不完全取决于同一内容能不能在线获取。&lt;/li&gt;
+&lt;li&gt;即使零售商愿意上架，新剧和新片如果不发行实体版，收藏者也买不到。&lt;/li&gt;
+&lt;li&gt;对想开始收藏的消费者来说，是否已有兼容播放设备仍是实际门槛。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;4-crowdgpt-用志愿者的电脑训练一个共享语言模型-crowdgpt--a-collaboratively-trained-ai&#34;&gt;
+  4. CrowdGPT 用志愿者的电脑训练一个共享语言模型 (CrowdGPT – A Collaboratively Trained AI)
+  &lt;a class=&#34;anchor&#34; href=&#34;#4-crowdgpt-%e7%94%a8%e5%bf%97%e6%84%bf%e8%80%85%e7%9a%84%e7%94%b5%e8%84%91%e8%ae%ad%e7%bb%83%e4%b8%80%e4%b8%aa%e5%85%b1%e4%ba%ab%e8%af%ad%e8%a8%80%e6%a8%a1%e5%9e%8b-crowdgpt--a-collaboratively-trained-ai&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://www.crowdgpt.net/&#34;&gt;https://www.crowdgpt.net/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;CrowdGPT 让志愿者用现有的消费级显卡参与预训练。协调服务器提供公开语料片段和模型权重，客户端在本机训练并回传参数改变量，经检查后由协调端聚合，再把检查点发到 Hugging Face。官网称客户端不读取私人文件，协调端会检查更新的尺寸、异常数值和幅度，并在设计中用其他客户端交叉验证。客户端是公开代码，用户可以自行审查。&lt;/p&gt;
+&lt;p&gt;网站将 Crowd-v1 描述为已经发布的 10 亿参数模型，仓库则记录了 v1.5 的训练和节省传输量的尝试，并提醒其评测不能证明模型有广泛能力。项目宣传中的「零成本」依赖志愿者自行提供设备、电力和网络，也没有给出足以证实相对数据中心更节能的对照。&lt;/p&gt;
+&lt;p&gt;补充来源：
+
+  &lt;a href=&#34;https://github.com/Vxtzq/CrowdGPT&#34;&gt;https://github.com/Vxtzq/CrowdGPT&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-585-points--评论-234-comments--投稿者vxtzq--发布时间2026-12-01-034801-0800&#34;&gt;
+  HN 热度 585 points | 评论 234 comments | 投稿者：Vxtzq | 发布时间：2026-12-01 03:48:01 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-585-points--%e8%af%84%e8%ae%ba-234-comments--%e6%8a%95%e7%a8%bf%e8%80%85vxtzq--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-01-034801-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50705136&#34;&gt;https://news.ycombinator.com/item?id=50705136&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者欢迎协作训练的方向，同时希望项目说明发起团队是谁，以及客户端如何约束本机权限。&lt;/li&gt;
+&lt;li&gt;显卡已经开机不等于训练不额外耗电，分布式协调和网络传输也要计入能耗。&lt;/li&gt;
+&lt;li&gt;项目方称客户端交叉校验有助于防止异常更新，同时承认消费级设备网络的协调效率更低。&lt;/li&gt;
+&lt;li&gt;多张小显卡各自的显存不会自动合成一块连续的大显存，这限制了能在单个节点上训练的模型。&lt;/li&gt;
+&lt;li&gt;高带宽和低延迟的卡间通信是集中训练的重要优势，普通互联网连接很难提供同样的条件。&lt;/li&gt;
+&lt;li&gt;除了算力，志愿者还需解决能否取得足量、高质量的训练数据。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;5-heretic-开发者-philip-emanuel-weidmann-去世-philip-emanuel-weidmann-has-died&#34;&gt;
+  5. Heretic 开发者 Philip Emanuel Weidmann 去世 (Philip Emanuel Weidmann has died)
+  &lt;a class=&#34;anchor&#34; href=&#34;#5-heretic-%e5%bc%80%e5%8f%91%e8%80%85-philip-emanuel-weidmann-%e5%8e%bb%e4%b8%96-philip-emanuel-weidmann-has-died&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://www.reddit.com/r/LocalLLaMA/comments/1y9gsrf/philip_emanuel_weidmann_developer_of_heretic/&#34;&gt;https://www.reddit.com/r/LocalLLaMA/comments/1y9gsrf/philip_emanuel_weidmann_developer_of_heretic/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;这条 HN 投稿链接到 r/LocalLLaMA 的消息帖，帖文指向两家印度媒体的当地报道。《The Hawk》刊载的 IANS 报道援引警方称，一名叫 Philip 的德国软件工程师在博帕尔住处被发现身亡，警方仍在调查具体经过。另一份当地报道所列年龄与《The Hawk》不同；警方尚未确认具体经过，不能根据网络帖子推断死因。&lt;/p&gt;
+&lt;p&gt;Weidmann 在开源社区使用 p-e-w 这一账号。他近期广为人知的项目 Heretic 是面向开放权重语言模型的工具，也维护过为 GNOME Shell 添加脚本菜单的 Argos。HN 上一份更早的讨论转发过他的告别帖；那份帖子可以解释读者提起它的原因，无法确定此次事件的经过。&lt;/p&gt;
+&lt;p&gt;补充来源：
+
+  &lt;a href=&#34;https://www.thehawk.in/news/states-and-uts/madhya-pradesh/mp-german-it-engineer-found-dead-in-bhopal&#34;&gt;https://www.thehawk.in/news/states-and-uts/madhya-pradesh/mp-german-it-engineer-found-dead-in-bhopal&lt;/a&gt;
+
+  &lt;a href=&#34;https://github.com/p-e-w/heretic&#34;&gt;https://github.com/p-e-w/heretic&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-574-points--评论-250-comments--投稿者theanonymousone--发布时间2026-12-01-031522-0800&#34;&gt;
+  HN 热度 574 points | 评论 250 comments | 投稿者：theanonymousone | 发布时间：2026-12-01 03:15:22 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-574-points--%e8%af%84%e8%ae%ba-250-comments--%e6%8a%95%e7%a8%bf%e8%80%85theanonymousone--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-01-031522-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50704546&#34;&gt;https://news.ycombinator.com/item?id=50704546&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者几天前刚读过 Weidmann 发布的告别帖，对这次消息感到意外。&lt;/li&gt;
+&lt;li&gt;有使用者在悼念之外，也关心 Heretic 这类开源工具是否有人继续维护。&lt;/li&gt;
+&lt;li&gt;有人更早通过 GNOME Shell 扩展 Argos 认识他，怀念那款工具给日常桌面带来的便利。&lt;/li&gt;
+&lt;li&gt;也有人至今还在用 Argos 的 KDE 移植版 Kargos，并记得他制作的另一款工具 Shin。&lt;/li&gt;
+&lt;li&gt;有读者提醒，外界无法知道亲友或社区曾采取过什么行动，不能用事后猜测替代事实。&lt;/li&gt;
+&lt;li&gt;线上社区能提供连接和关心，但不能完全替代人在现实中的支持网络。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;6-hetzner-推出在欧洲托管的模型推理-api-hetzner-inference-api&#34;&gt;
+  6. Hetzner 推出在欧洲托管的模型推理 API (Hetzner Inference API)
+  &lt;a class=&#34;anchor&#34; href=&#34;#6-hetzner-%e6%8e%a8%e5%87%ba%e5%9c%a8%e6%ac%a7%e6%b4%b2%e6%89%98%e7%ae%a1%e7%9a%84%e6%a8%a1%e5%9e%8b%e6%8e%a8%e7%90%86-api-hetzner-inference-api&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://www.hetzner.com/ai/inference-api/&#34;&gt;https://www.hetzner.com/ai/inference-api/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Hetzner 将其推理试验转为付费产品，提供 GLM 5.3 Flash、GLM 5.3、Aleph Alpha 的 Kolibri 1，以及向量模型 BGE M3。平台支持常用的 OpenAI 聊天、Responses 与向量接口，也支持 Anthropic Messages，但不覆盖所有 OpenAI 端点。费用按 token 计，支持给 API token 设消费上限；Flash 的缓存输入标价为每百万 token €0.025，均未含增值税。&lt;/p&gt;
+&lt;p&gt;Hetzner 称推理运行在自有欧洲数据中心，不保留提示词和回答，也不拿它们训练，但提示缓存会把部分输入短暂保存在内存里；计费和请求日志不含请求内容。模型名单、价格和留存说明均来自厂商，本页没有给出应用在其生产流量下的延迟或可用性实测。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-527-points--评论-174-comments--投稿者paolobarbolini--发布时间2026-12-01-165147-0800&#34;&gt;
+  HN 热度 527 points | 评论 174 comments | 投稿者：PaoloBarbolini | 发布时间：2026-12-01 16:51:47 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-527-points--%e8%af%84%e8%ae%ba-174-comments--%e6%8a%95%e7%a8%bf%e8%80%85paolobarbolini--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-01-165147-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50712416&#34;&gt;https://news.ycombinator.com/item?id=50712416&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;对已有 Hetzner 账户的欧洲公司，在欧盟内处理推理流量和沿用现有供应商都是吸引力。&lt;/li&gt;
+&lt;li&gt;有读者希望能通过 Hugging Face 或上传权重部署自己的模型。&lt;/li&gt;
+&lt;li&gt;不用预付或承诺用量就能调用 Kolibri 1，对想先试用德英双语模型的人有吸引力。&lt;/li&gt;
+&lt;li&gt;有人列出价格更低且提供 DeepSeek 的欧洲替代商，认为还要按所需模型具体比较。&lt;/li&gt;
+&lt;li&gt;有客户因 Hetzner 对象存储曾长时间中断而迁出，对新推理服务的保障仍持观望态度。&lt;/li&gt;
+&lt;li&gt;接入前还应了解型号退役政策，尤其是换掉向量模型可能意味着整库重新建索引。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;7-bob-裁掉大部分工程师后ai-也降低了竞争对手的门槛-bobs-company&#34;&gt;
+  7. Bob 裁掉大部分工程师后，AI 也降低了竞争对手的门槛 (Bob&amp;rsquo;s Company)
+  &lt;a class=&#34;anchor&#34; href=&#34;#7-bob-%e8%a3%81%e6%8e%89%e5%a4%a7%e9%83%a8%e5%88%86%e5%b7%a5%e7%a8%8b%e5%b8%88%e5%90%8eai-%e4%b9%9f%e9%99%8d%e4%bd%8e%e4%ba%86%e7%ab%9e%e4%ba%89%e5%af%b9%e6%89%8b%e7%9a%84%e9%97%a8%e6%a7%9b-bobs-company&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://lucumr.pocoo.org/2026/11/28/bob/&#34;&gt;https://lucumr.pocoo.org/2026/11/28/bob/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Ronacher 笔下的 Bob 从 1999 年起向汽车玩家和维修人员卖软件，27 年后公司有 16 名工程师，却面临收入压力。他重新用 Claude 和 Codex 写代码后，裁掉 13 名工程师，留下 3 人审查自己周末生成的大量合并请求。对 Bob 来说，这让他重新体会到亲手制作产品的乐趣；对留任工程师来说，日常工作转向审查和接手改动。&lt;/p&gt;
+&lt;p&gt;故事的反转在于，公司过去靠小市场、汽车知识、逆向工程门槛和设备访问建立优势。若模型真的能代劳其中一部分，潜在竞争者也能更容易进入。文章留下两种结局：公司可能变得更精干，也可能失去人才和客户。它是用来讨论竞争的故事，没有提供可核实的企业案例或结果。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-484-points--评论-283-comments--投稿者berislavlopac--发布时间2026-12-01-164634-0800&#34;&gt;
+  HN 热度 484 points | 评论 283 comments | 投稿者：BerislavLopac | 发布时间：2026-12-01 16:46:34 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-484-points--%e8%af%84%e8%ae%ba-283-comments--%e6%8a%95%e7%a8%bf%e8%80%85berislavlopac--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-01-164634-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50712373&#34;&gt;https://news.ycombinator.com/item?id=50712373&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;能重做利基产品的软件，只拿到了商业的一部分，分销、口碑和客户关系仍有价值。&lt;/li&gt;
+&lt;li&gt;Bob 多年积累的行业判断可能帮助他选对产品方向，让缩编后的公司维持经营。&lt;/li&gt;
+&lt;li&gt;如果三位留任工程师有能力自己用代理开发，他们未必愿意长期只替老板审查代码。&lt;/li&gt;
+&lt;li&gt;需求积压是老问题，但代理能让缺少行业背景的人在一个周末生成大量需求，把筛选工作留给工程团队。&lt;/li&gt;
+&lt;li&gt;更常见的风险可能是主管用 AI 做原型的速度来要求团队赶工，压低质量和士气。&lt;/li&gt;
+&lt;li&gt;模型会写程序，不代表它知道汽车终端用户真正需要什么功能。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;8-图解-piopencodehermes-与-openclaw-的代理运行框架-a-visual-guide-to-agent-harnesses&#34;&gt;
+  8. 图解 Pi、OpenCode、Hermes 与 OpenClaw 的代理运行框架 (A Visual Guide to Agent Harnesses)
+  &lt;a class=&#34;anchor&#34; href=&#34;#8-%e5%9b%be%e8%a7%a3-piopencodehermes-%e4%b8%8e-openclaw-%e7%9a%84%e4%bb%a3%e7%90%86%e8%bf%90%e8%a1%8c%e6%a1%86%e6%9e%b6-a-visual-guide-to-agent-harnesses&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses&#34;&gt;https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;文章先用约 600 行的教学项目 TinyAgent 示范代理循环：模型决定下一步，外层框架执行工具，再把结果写回上下文。框架还负责会话、权限、记忆和调度，因此更换外层即使不换模型，也会改变它能做的事和做事方式。&lt;/p&gt;
+&lt;p&gt;Pi 把核心做小，把更多选择交给扩展；OpenCode 用共享服务器服务不同客户端；Hermes 加入可学习的技能、记忆和多个聊天入口；OpenClaw 支持 30 多个聊天渠道，并区分个人会话和群聊上下文。作者基于明确列出的版本快照读源码，适合拿来比较设计取舍，不是用同一基准跑出的性能排名，后续版本也可能改动这些细节。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-438-points--评论-74-comments--投稿者mariuz--发布时间2026-12-01-004517-0800&#34;&gt;
+  HN 热度 438 points | 评论 74 comments | 投稿者：mariuz | 发布时间：2026-12-01 00:45:17 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-438-points--%e8%af%84%e8%ae%ba-74-comments--%e6%8a%95%e7%a8%bf%e8%80%85mariuz--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-01-004517-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50702171&#34;&gt;https://news.ycombinator.com/item?id=50702171&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;做嵌入式开发的读者想知道，模拟器和测试能覆盖多少工作，哪些行为仍得在真机验证。&lt;/li&gt;
+&lt;li&gt;Pi 的吸引力之一是可以让代理帮助扩展它自己的工具和技能，开箱功能少不等于扩展能力弱。&lt;/li&gt;
+&lt;li&gt;将记忆交给模型写入可能把误读固化，有人测试时发现较晚的纠正没有覆盖旧记录。&lt;/li&gt;
+&lt;li&gt;对有子代理的系统，有人希望只把当前任务相关的记忆发给对应子代理。&lt;/li&gt;
+&lt;li&gt;Hermes 可随配置变化很大，文章描述的那一种设置不能代表全部部署方式。&lt;/li&gt;
+&lt;li&gt;有读者希望更深入讨论怎样把各部件设计成可更换的插件，以应对框架快速变化。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;9-ben-recht-批评ai-已破解加密的传言如何失控-cryptopocalypse&#34;&gt;
+  9. Ben Recht 批评「AI 已破解加密」的传言如何失控 (Cryptopocalypse)
+  &lt;a class=&#34;anchor&#34; href=&#34;#9-ben-recht-%e6%89%b9%e8%af%84ai-%e5%b7%b2%e7%a0%b4%e8%a7%a3%e5%8a%a0%e5%af%86%e7%9a%84%e4%bc%a0%e8%a8%80%e5%a6%82%e4%bd%95%e5%a4%b1%e6%8e%a7-cryptopocalypse&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://www.argmin.net/p/cryptopocalypse&#34;&gt;https://www.argmin.net/p/cryptopocalypse&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;这是一篇评论文章。Ben Recht 梳理了从 Scott Aaronson 提到尚未公开的密码学结果，到社交媒体和报道把说法传成 2048 位 RSA 已被攻破的过程。他援引 Shor 算法作对照：早在 1990 年代就有理论结果说明足够强大的量子计算机会威胁 RSA，数学上的可解与手头设备能否做到之间仍有很大距离。&lt;/p&gt;
+&lt;p&gt;作者认为，这次公开的格问题算法在现有参数下计算成本极高，公开之前的保密及只言片语助长了恐慌。他还表达了对实用量子计算前景的强烈怀疑。这是作者对传播和技术前景的判断；CIRG 的独立评估承认理论进展，仍建议继续部署后量子密码，二者侧重点不同。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-435-points--评论-249-comments--投稿者_delirium--发布时间2026-12-01-233749-0800&#34;&gt;
+  HN 热度 435 points | 评论 249 comments | 投稿者：_delirium | 发布时间：2026-12-01 23:37:49 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-435-points--%e8%af%84%e8%ae%ba-249-comments--%e6%8a%95%e7%a8%bf%e8%80%85_delirium--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-01-233749-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50716305&#34;&gt;https://news.ycombinator.com/item?id=50716305&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者质疑给 Aaronson 贴上危言耸听的标签，认为他过往谈风险相对克制。&lt;/li&gt;
+&lt;li&gt;传言被不少个人、媒体和社区一起放大，不能把链条上的所有责任归给一人。&lt;/li&gt;
+&lt;li&gt;披露前先请密码学专家评估本身可以是审慎做法，即使事后看这一次的风险没有传得那么大。&lt;/li&gt;
+&lt;li&gt;有读者对照 Aaronson 的两篇帖子，指出他提到过分解整数的传言，也明确保留了对细节的判断。&lt;/li&gt;
+&lt;li&gt;有人认为应关注研究能力进展的速度，不能由这一回没有实际攻破就推断同类风险会长期不变。&lt;/li&gt;
+&lt;li&gt;有读者认为，批评披露方式和为长期保密数据继续做后量子迁移可以同时成立。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;10-电商客服商称黑五高峰失去-claude-opus-55-访问-anthropic-suspended-us-in-the-busiest-week-of-the-year&#34;&gt;
+  10. 电商客服商称黑五高峰失去 Claude Opus 5.5 访问 (Anthropic suspended us in the busiest week of the year)
+  &lt;a class=&#34;anchor&#34; href=&#34;#10-%e7%94%b5%e5%95%86%e5%ae%a2%e6%9c%8d%e5%95%86%e7%a7%b0%e9%bb%91%e4%ba%94%e9%ab%98%e5%b3%b0%e5%a4%b1%e5%8e%bb-claude-opus-55-%e8%ae%bf%e9%97%ae-anthropic-suspended-us-in-the-busiest-week-of-the-year&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/&#34;&gt;https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Konvo 的 Gerard 说，黑五后的订单、退货和退款咨询高峰中，Claude Opus 5.5 开始拒绝该组织的所有请求。大约一周前，推理服务商的信任与安全团队要求在 24 小时内解释疑似违反 Anthropic 使用政策的流量。作者称那是上线前的回归评测：反复跑相同的客服脚本，比较前后版本，再用模型评分；他说团队没有训练或蒸馏模型，几小时内作了说明并提出使用专门的评测密钥，此后没有收到答复。&lt;/p&gt;
+&lt;p&gt;作者引用一个普通工作日约 1,300 美元的模型开销，其中近 1,000 美元用于 Opus 5.5。他称生产请求自动回退至 OpenAI，之后团队又把受影响的部分切到仍可用的旧版 Claude。原文没有证明零数据留存线路导致停用；HN 上一名自称 Anthropic 员工的账号表示正在调查，当时尚无处理结论。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-429-points--评论-321-comments--投稿者weli--发布时间2026-12-01-234150-0800&#34;&gt;
+  HN 热度 429 points | 评论 321 comments | 投稿者：weli | 发布时间：2026-12-01 23:41:50 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-429-points--%e8%af%84%e8%ae%ba-321-comments--%e6%8a%95%e7%a8%bf%e8%80%85weli--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-01-234150-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50716345&#34;&gt;https://news.ycombinator.com/item?id=50716345&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一名自称在 Anthropic 工作的评论者回复作者，表示已开始紧急调查。&lt;/li&gt;
+&lt;li&gt;有读者追问，为什么事发时没有介入，直到团队公开发帖才有人回应。&lt;/li&gt;
+&lt;li&gt;有人更愿意从既有的云服务商合同采购同一模型，以便使用已有的支持和零留存条款。&lt;/li&gt;
+&lt;li&gt;有做过生产接入的读者指出，备用服务商之外还要监控模型的回答质量和延迟，否则异常可能最先由客户发现。&lt;/li&gt;
+&lt;li&gt;日支出超过千美元时，有读者建议至少把购置硬件和本地模型纳入备选成本测算。&lt;/li&gt;
+&lt;li&gt;有读者把团队主动提出交出源码及日志一事，视为依赖外部模型供应商时权力不对等的例子。&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+    </item>
+    
+  </channel>
+</rss>

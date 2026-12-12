@@ -1,0 +1,11 @@
+{
+  "id": "8dbb05b9510383c805632d6a",
+  "title": "sqlite-utils 4.3",
+  "summary": "Release: sqlite-utils 4.3 As is increasingly the case this month, recording an advent calendar video about migrations in sqlite-utils inspired me to add a new feature: you can now create and update migration files using the CLI . Here's an example: sqlite-utils create-table creatures.db \\ creatures id integer name text --pk id -R sqlite-utils add-column cre…",
+  "content": "<p><strong>Release:</strong> <a href=\"https://github.com/simonw/sqlite-utils/releases/tag/4.3\" target=\"_blank\" rel=\"noopener noreferrer\">sqlite-utils 4.3</a></p>\n        <p>As is increasingly the case this month, recording <a href=\"https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/\" target=\"_blank\" rel=\"noopener noreferrer\">an advent calendar video</a> about migrations in <code>sqlite-utils</code> inspired me to add a new feature: you can now create and update migration files <a href=\"https://sqlite-utils.datasette.io/en/latest/migrations.html#creating-migrations-from-the-cli\" target=\"_blank\" rel=\"noopener noreferrer\">using the CLI</a>. Here&#x27;s an example:</p>\n<pre><code>sqlite-utils create-table creatures.db \\\n  creatures id integer name text --pk id -R\nsqlite-utils add-column creatures.db \\\n  creatures weight float --record\n</code></pre>\n<p><code>-R</code> is short for <code>--record</code> - in both cases it means that instead of applying the specified change to the database that change should instead be written to a <code>migrations.py</code> file.</p>\n<p>Having constructed that file, you can apply those migrations to a database like this:</p>\n<pre><code>sqlite-utils migrate creatures.db\n</code></pre>\n    \n    \n        <p>Tags: <a href=\"https://simonwillison.net/tags/sqlite-utils\" target=\"_blank\" rel=\"noopener noreferrer\">sqlite-utils</a>, <a href=\"https://simonwillison.net/tags/schema-migrations\" target=\"_blank\" rel=\"noopener noreferrer\">schema-migrations</a>, <a href=\"https://simonwillison.net/tags/sqlite\" target=\"_blank\" rel=\"noopener noreferrer\">sqlite</a></p>",
+  "image": null,
+  "publishedAt": "2026-12-10T23:17:18Z",
+  "sourceId": "052434531db837d6",
+  "sourceTitle": "Simon Willison's Weblog",
+  "link": "https://simonwillison.net/2026/Dec/10/sqlite-utils/"
+}

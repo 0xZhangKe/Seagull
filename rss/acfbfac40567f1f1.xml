@@ -1,0 +1,2662 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>Kotlin : A concise multiplatform language developed by JetBrains | The JetBrains Blog</title>
+	<atom:link href="https://blog.jetbrains.com/kotlin/feed/" rel="self" type="application/rss+xml" />
+	<link>https://blog.jetbrains.com</link>
+	<description>Developer Tools for Professionals and Teams</description>
+	<lastBuildDate>Thu, 10 Dec 2026 11:25:09 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	
+
+<image>
+	<url>https://blog.jetbrains.com/wp-content/uploads/2026/09/icon-512.webp</url>
+	<title>Kotlin : A concise multiplatform language developed by JetBrains | The JetBrains Blog</title>
+	<link>https://blog.jetbrains.com</link>
+	<width>32</width>
+	<height>32</height>
+</image> 
+	<item>
+		<title>Messaging in Microservices: A Beginner’s Guide to Apache Kafka</title>
+		<link>https://blog.jetbrains.com/kotlin/2026/12/messaging-in-microservices-a-beginner-s-guide-to-apache-kafka/</link>
+		
+		<dc:creator><![CDATA[Alina Dolgikh]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 11:25:05 +0000</pubDate>
+		<featuredImage>https://blog.jetbrains.com/wp-content/uploads/2026/12/KT-social-BlogFeatured-1280x720-1-2.png</featuredImage>		<category><![CDATA[kotlin]]></category>
+		<category><![CDATA[apache-kafka]]></category>
+		<guid isPermaLink="false">https://blog.jetbrains.com/?post_type=kotlin&#038;p=765012</guid>
+
+					<description><![CDATA[This tutorial was written by an external contributor. Microservices are useful only when they can communicate. The usual starting point is synchronous HTTP: one service calls another, waits for a response, and continues with the result. This is easy to follow in a small application, but it also ties the caller’s response time and availability [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p><em>This tutorial was written by an external contributor.</em></p>
+
+
+    <div class="about-author ">
+        <div class="about-author__box">
+            <div class="row">
+                                                            <div class="about-author__box-img">
+                            <img style="width:100% !important; height:auto !important; max-width:100% !important;" decoding="async" src="https://blog.jetbrains.com/wp-content/uploads/2026/12/Ev-ZyXGEFl9U32WKj50569qMWYkSXF3Hcnnla5HwWiY.webp" alt="" loading="lazy">
+                        </div>
+                                        <div class="about-author__box-text">
+                                                    <h4>Kumar Harsh</h4>
+                                                <p>Kumar Harsh is an indie software developer and devrel enthusiast. He is a spirited writer who puts together content around popular web technologies like Serverless and JavaScript.</p>
+<p><a href="https://kumarharsh.me/" target="_blank" rel="noopener">Website</a></p>
+                    </div>
+                            </div>
+        </div>
+    </div>
+
+
+            <div class="newsletter">
+                                                            <article class="newsletter__post">
+                                                                                    <img style="width:100% !important; height:auto !important; max-width:100% !important;" decoding="async" class="newsletter__post-img" src="https://blog.jetbrains.com/wp-content/uploads/2026/12/cover-1.png" alt="">
+                                                                            <div class="newsletter__post-text">
+                                                            <h3>Repository with the companion code for the microservices tutorial</h3>
+                                                                                                                    <a href="https://github.com/heraldofsolace/eda-microservices-kotlin-springboot-kafka-demo/blob/starter/README.md" class="btn" target="_blank" rel="noopener">Go to GitHub</a>
+                                                    </div>
+                    </article>
+                                    </div>
+    
+
+
+<p>Microservices are useful only when they can communicate. The usual starting point is synchronous HTTP: one service calls another, waits for a response, and continues with the result. This is easy to follow in a small application, but it also ties the caller’s response time and availability to every downstream service in the request path.</p>
+
+
+
+<p>Event-driven communication changes that relationship. Instead of telling another service what to do and waiting, a service publishes a record of what happened. Interested services consume that event independently. Apache Kafka is a distributed event-streaming platform built around this model.</p>
+
+
+
+<p>In this tutorial, you will evolve a Kotlin and Spring Boot application from synchronous REST calls to an event-driven design. You will first implement a simple Apache Kafka producer and two consumers. You will then add typed events, coroutine-based publish confirmation, explicit topic configuration, retry handling, a dead-letter topic, and partition-level concurrency. The complete code is available in the<a href="https://github.com/heraldofsolace/eda-microservices-kotlin-springboot-kafka-demo/blob/starter/README.md" target="_blank" rel="noreferrer noopener"> companion GitHub repository</a>.</p>
+
+
+
+<h2 class="wp-block-heading"><strong>The Problem</strong></h2>
+
+
+
+<p>Consider an e-commerce backend that performs three tasks when a customer places an order:</p>
+
+
+
+<ol class="wp-block-list">
+<li>Record the order.</li>
+
+
+
+<li>Reserve the requested inventory.</li>
+
+
+
+<li>Notify the customer.</li>
+</ol>
+
+
+
+<p>The application separates these responsibilities into an Order Service, an Inventory Service, and a Notification Service. In the initial design, the Order Service coordinates the other two through REST calls:</p>
+
+
+
+<figure class="wp-block-image size-full"><img style="width:100% !important; height:auto !important; max-width:100% !important;" fetchpriority="high" decoding="async" src="https://blog.jetbrains.com/wp-content/uploads/2026/12/image1-1.png" alt="" class="wp-image-765031"/></figure>
+
+
+
+<p>This sequence is reasonable for a first implementation. It is also tightly coupled. Each request to the Order Service remains open while two downstream calls complete. If the Inventory Service slows down, the Order Service slows down. If the Notification Service is unavailable, order creation can fail even though the order and inventory logic are working.</p>
+
+
+
+<p>REST still provides the public API used to create and query orders, so it should not be removed from the application. Instead, the goal is to remove the synchronous chain between the three services.</p>
+
+
+
+<h3 class="wp-block-heading"><strong>Prerequisites</strong></h3>
+
+
+
+<p>You will need the following tools to follow the tutorial:</p>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://www.jetbrains.com/idea/" target="_blank" rel="noreferrer noopener">IntelliJ IDEA</a> or another Kotlin-capable IDE</li>
+
+
+
+<li>JDK 25</li>
+
+
+
+<li>Docker and Docker Compose</li>
+
+
+
+<li><code>curl</code> for sending test requests</li>
+
+
+
+<li><code>jq</code> for formatting JSON responses, which is optional</li>
+</ul>
+
+
+
+<p><br>Clone the demo repository and check out the starting branch:</p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="bash" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">git clone -b starter https://github.com/heraldofsolace/eda-microservices-kotlin-springboot-kafka-demo.git
+cd eda-microservices-kotlin-springboot-kafka-demo</pre>
+
+
+
+<p>The repository is a Gradle multi-project build with one directory for each Spring Boot service. The tutorial progresses through three branches: <code>starter</code>, <code>simple-solution</code>, and <code>improved-solution</code>.</p>
+
+
+            <div class="newsletter">
+                                                            <article class="newsletter__post">
+                                                                                    <img style="width:100% !important; height:auto !important; max-width:100% !important;" decoding="async" class="newsletter__post-img" src="https://blog.jetbrains.com/wp-content/uploads/2026/12/cover-1.png" alt="">
+                                                                            <div class="newsletter__post-text">
+                                                            <h3>Repository with the companion code for the microservices tutorial</h3>
+                                                                                                                    <a href="https://github.com/heraldofsolace/eda-microservices-kotlin-springboot-kafka-demo/blob/starter/README.md" class="btn" target="_blank" rel="noopener">Go to GitHub</a>
+                                                    </div>
+                    </article>
+                                    </div>
+    
+
+
+<h2 class="wp-block-heading"><strong>Start With Synchronous REST</strong></h2>
+
+
+
+<p>The starter branch contains the REST-based implementation. Each service owns its own in-memory data, so the example does not require a database.</p>
+
+
+
+<p>The Order Service uses Spring’s <code>RestClient</code> to communicate with the Inventory Service. </p>
+
+
+
+<p>Open: <code style="font-size: 0.8em; white-space: nowrap;">order-service/src/main/kotlin/com/example/orderservice/client/InventoryClient.kt</code>:
+</p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="kotlin" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">@Component
+class InventoryClient(
+    restClientBuilder: RestClient.Builder,
+    @Value("\${services.inventory.url}") private val inventoryUrl: String,
+) {
+    private val restClient = restClientBuilder.baseUrl(inventoryUrl).build()
+
+    fun reserveStock(productId: String, quantity: Int): ReserveStockResponse =
+        restClient
+            .post()
+            .uri("/inventory/reserve")
+            .body(ReserveStockRequest(productId, quantity))
+            .retrieve()
+            .body&lt;ReserveStockResponse>()
+            ?: error("No response from inventory service")
+}</pre>
+
+
+
+<p><code>OrderService</code> calls the Inventory Service and then the Notification Service in sequence:</p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="kotlin" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">fun createOrder(request: CreateOrderRequest): Order {
+    val order = Order(
+        customerId = request.customerId,
+        productId = request.productId,
+        quantity = request.quantity,
+    )
+
+    logger.info("Creating order ${order.id} for customer ${order.customerId}")
+
+    val reservationResult = inventoryClient.reserveStock(order.productId, order.quantity)
+
+    val finalOrder = if (reservationResult.success) {
+        logger.info(
+            "Stock reserved for order ${order.id}. " +
+                "Remaining stock: ${reservationResult.remainingStock}"
+        )
+
+        notificationClient.sendNotification(
+            customerId = order.customerId,
+            subject = "Order Confirmed",
+            message = "Your order ${order.id} for ${order.quantity}x ${order.productId} has been confirmed.",
+        )
+
+        order.copy(status = OrderStatus.CONFIRMED)
+    } else {
+        logger.warn("Insufficient stock for order ${order.id}")
+        order.copy(status = OrderStatus.FAILED)
+    }
+
+    orders[finalOrder.id] = finalOrder
+    return finalOrder
+}</pre>
+
+
+
+<p>Start the three applications in separate terminals, in this order:</p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="bash" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group=""># Terminal 1
+./gradlew :inventory-service:bootRun
+
+# Terminal 2
+./gradlew :notification-service:bootRun
+
+# Terminal 3
+./gradlew :order-service:bootRun</pre>
+
+
+
+<p>Once all three services are running, create an order:</p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="bash" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">curl -s -X POST http://localhost:8080/orders \
+  -H "Content-Type: application/json" \
+  -d '{"customerId":"CUST-001","productId":"PRODUCT-001","quantity":5}' \
+  | jq .</pre>
+
+
+
+<p>The response has a <code>CONFIRMED</code> status because the complete chain finished before the Order Service returned. This also demonstrates the coupling: the client cannot receive that response until both downstream calls complete.</p>
+
+
+
+<h2 class="wp-block-heading"><strong>Introduce Apache Kafka for Event Messaging</strong></h2>
+
+
+
+<p>Apache Kafka places a durable event log between producers and consumers. Four concepts are enough to begin:</p>
+
+
+
+<ul class="wp-block-list">
+<li>A <strong>topic</strong> is a named event log. This application uses <code>orders.created</code>.</li>
+
+
+
+<li>A <strong>producer</strong> publishes records to a topic. The Order Service is the producer.</li>
+
+
+
+<li>A <strong>consumer</strong> reads records from a topic. The Inventory and Notification Services are consumers.</li>
+
+
+
+<li>A <strong>broker</strong> stores topic partitions and serves producers and consumers.<br></li>
+</ul>
+
+
+
+<p>Switch to the simple implementation and start its single-node development broker:<br></p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="bash" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">git checkout simple-solution
+docker compose up -d kafka</pre>
+
+
+
+<p>This branch runs Apache Kafka 4.3.1 in KRaft mode. The single broker and replication factor of one are suitable for local development, not for production availability.</p>
+
+
+
+<p>The communication path now looks like this:</p>
+
+
+
+<figure class="wp-block-image size-full"><img style="width:100% !important; height:auto !important; max-width:100% !important;" decoding="async" src="https://blog.jetbrains.com/wp-content/uploads/2026/12/image2.png" alt="" class="wp-image-765066"/></figure>
+
+
+
+<h3 class="wp-block-heading"><strong>Define the Domain Event</strong></h3>
+
+
+
+<p>A domain event records something that has already happened in the business domain. It describes a fact, not an instruction for a particular consumer. Add <code>OrderCreatedEvent</code> to the Order Service:</p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="kotlin" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">data class OrderCreatedEvent(
+    val orderId: String,
+    val customerId: String,
+    val productId: String,
+    val quantity: Int,
+    val timestamp: Instant = Instant.now(),
+)</pre>
+
+
+
+<p><code>OrderCreatedEvent</code> means the Order Service accepted an order for processing. It does not mean inventory has already been reserved, so the order remains <code>PENDING</code> at this stage.</p>
+
+
+
+<h3 class="wp-block-heading"><strong>Publish the Event</strong></h3>
+
+
+
+<p>The simple branch configures a string serializer in<br>
+<code style="font-size: 0.8em; white-space: nowrap;">order-service/src/main/resources/application.yml</code>:
+</p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="yaml" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer</pre>
+
+
+
+<p><code>OrderService</code> serializes the event to JSON and sends it with the order ID as the key:</p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="kotlin" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">val event = OrderCreatedEvent(
+    orderId = order.id,
+    customerId = order.customerId,
+    productId = order.productId,
+    quantity = order.quantity,
+)
+
+val payload = objectMapper.writeValueAsString(event)
+kafkaTemplate.send(TOPIC_ORDERS_CREATED, order.id, payload)</pre>
+
+
+
+<p><code>KafkaTemplate.send()</code> is asynchronous. The service stores and returns the pending order without waiting for the Inventory or Notification Service to process the event.</p>
+
+
+
+<p>The order ID is also the record key. With a stable partition count, Apache Kafka’s default partitioning sends records with the same key to the same partition. That lets consumers preserve order for events belonging to one order. Increasing the partition count can change the mapping for future records, so partition count is an architectural choice rather than a harmless tuning parameter.</p>
+
+
+
+<h3 class="wp-block-heading"><strong>Consume the Event</strong></h3>
+
+
+
+<p>The Inventory Service consumes string payloads and converts them to <code>OrderCreatedEvent</code> instances:</p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="kotlin" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">@KafkaListener(topics = ["orders.created"])
+fun handleOrderCreated(payload: String) {
+    val event = objectMapper.readValue(payload, OrderCreatedEvent::class.java)
+    logger.info("Received OrderCreatedEvent for order ${event.orderId}")
+
+    val (success, remaining) = inventoryService.reserveStock(event.productId, event.quantity)
+
+    if (success) {
+        logger.info(
+            "Reserved ${event.quantity} units of ${event.productId} " +
+                "for order ${event.orderId}. Remaining: $remaining"
+        )
+    } else {
+        logger.warn("Could not reserve stock for order ${event.orderId}: insufficient inventory")
+    }
+}</pre>
+
+
+
+<p>The Notification Service has another listener for the same topic. Each service has a different <code>group-id</code> in its <code>application.yml</code>, so each group receives its own copy of every order event. Multiple instances inside one group would divide the group’s assigned partitions among themselves.</p>
+
+
+
+<p>At this point, the Notification Service sends an “Order Received” acknowledgement. It must not send a final confirmation because inventory processing happens independently and may fail.</p>
+
+
+
+<p>Start the three services as before and send the same <code>curl</code> request. The Order Service now returns a <code>PENDING</code> order immediately. The two consumer services process the event afterward in their own consumer groups.</p>
+
+
+
+<h2 class="wp-block-heading"><strong>How Apache Kafka Processes Records</strong></h2>
+
+
+
+<p>An Apache Kafka topic is split into partitions. Each partition is an ordered, append-only log, and each record has a sequential offset within that partition. Ordering is guaranteed within a partition, not across an entire multi-partition topic.</p>
+
+
+
+<p>A consumer group coordinates one or more consumers. At a given time, each partition is assigned to one consumer in that group. If a topic has three partitions, a group can actively process those partitions with up to three consumers. A fourth consumer in the same group remains idle until an assignment changes.</p>
+
+
+
+<p>Apache Kafka records the committed offset for each group. After a restart or rebalance, a consumer resumes from its committed position. A crash between applying a side effect and committing the offset can cause a record to be delivered again. This is why consumers must be idempotent: processing the same event more than once should produce the same final state as processing it once.</p>
+
+
+
+<p>The following diagram shows two independent groups consuming a three-partition topic:</p>
+
+
+
+<figure class="wp-block-image size-full"><img style="width:100% !important; height:auto !important; max-width:100% !important;" decoding="async" src="https://blog.jetbrains.com/wp-content/uploads/2026/12/image3.png" alt="" class="wp-image-765077"/></figure>
+
+
+
+<p>Partitions provide parallelism, but they do not make business operations correct automatically. The application still needs a strategy for duplicate delivery, schema changes, failed records, and consistency between database changes and event publication.</p>
+
+
+
+<h2 class="wp-block-heading"><strong>Recognize the Limits of the Simple Implementation</strong></h2>
+
+
+
+<p>The simple branch demonstrates the communication model, but several gaps appear as traffic and failure rates increase:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Manual serialization:</strong> The producer and consumers convert between typed events and strings themselves.</li>
+
+
+
+<li><strong>Unobserved publish failures:</strong> Ignoring the future returned by <code>send()</code> can hide timeouts, authorization problems, or serialization failures.</li>
+
+
+
+<li><strong>Duplicate processing:</strong> A redelivered event can reserve the same inventory twice unless the consumer records which order IDs it has already handled.</li>
+
+
+
+<li><strong>Consumer lag:</strong> If consumers process records more slowly than producers publish them, the difference between the latest and committed offsets grows.</li>
+
+
+
+<li><strong>Poison records:</strong> A record that repeatedly fails can block progress on its partition unless the application defines a recovery path.</li>
+</ul>
+
+
+
+<p><br>The next branch addresses serialization, publish visibility, retry handling, dead-letter records, and partition concurrency. It still leaves atomic database-and-event publication and durable consumer idempotency unsolved.</p>
+
+
+
+<h2 class="wp-block-heading"><strong>Build a Production-Minded Integration</strong></h2>
+
+
+
+<p>Switch to the final tutorial branch:</p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="bash" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">git checkout improved-solution</pre>
+
+
+
+<p>This implementation keeps Spring Boot in charge of standard Apache Kafka infrastructure. Configuration that belongs in <code>application.yml</code> stays there, while Kotlin configuration defines only the error-handling behavior that requires application code.</p>
+
+
+
+<h3 class="wp-block-heading"><strong>Use a Typed Producer</strong></h3>
+
+
+
+<p>The Order Service replaces <code>KafkaTemplate&lt;String, String&gt;</code> with <code>KafkaTemplate&lt;String, OrderCreatedEvent&gt;</code>. Spring Boot creates the template from the producer properties in <code>application.yml</code>:</p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="yaml" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        "[spring.json.add.type.headers]": false</pre>
+
+
+
+<p>Disabling Spring type headers keeps the record value as plain JSON without coupling consumers to the producer’s Kotlin package name. Each consumer will declare its own target type explicitly.</p>
+
+
+
+<p>The service can now send the event object directly. <code>send()</code> returns a <code>CompletableFuture&lt;SendResult&gt;</code>, and the most direct way to observe its outcome is a completion callback:</p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="kotlin" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">kafkaTemplate.send(TOPIC_ORDERS_CREATED, order.id, event)
+    .whenComplete { result, exception ->
+        if (exception != null) {
+            logger.error("Failed to publish OrderCreatedEvent for order ${order.id}", exception)
+        } else {
+            logger.info(
+                "Published OrderCreatedEvent for order ${order.id} " +
+                    "to partition ${result.recordMetadata.partition()} " +
+                    "at offset ${result.recordMetadata.offset()}"
+            )
+        }
+    }</pre>
+
+
+
+<p>This works, but the callback is awkward to build on. <code>createOrder()</code> returns the order before the callback runs, so the method cannot tell the client whether the event was published. Any logic that depends on the outcome has to move inside the lambda, each further asynchronous step adds another level of nesting, and failures arrive as a nullable parameter instead of through <code>try</code>/<code>catch</code>.</p>
+
+
+
+<h3 class="wp-block-heading"><strong>Await the Send Result With Coroutines</strong></h3>
+
+
+
+<p>Kotlin coroutines make the future much easier to work with. The <code>kotlinx-coroutines-core</code> library provides an <code>await()</code> extension function for <code>CompletableFuture</code>. Inside a <code>suspend</code> function, <code>await()</code> suspends the coroutine until the future completes, then returns the result or throws the failure. No thread is blocked while it waits.</p>
+
+
+
+<p>Add the coroutine libraries to <code>order-service/build.gradle.kts</code>. Spring Boot’s dependency management supplies the versions, and Spring MVC needs <code>kotlinx-coroutines-reactor</code> to run <code>suspend</code> controller methods:</p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="kotlin" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">dependencies {
+    // ...
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-reactor")
+}</pre>
+
+
+
+<p>Then turn <code>createOrder()</code> into a <code>suspend</code> function and await the send:</p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="kotlin" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">suspend fun createOrder(request: CreateOrderRequest): Order {
+    // ... build order and event as before
+
+    val result = try {
+        kafkaTemplate.send(TOPIC_ORDERS_CREATED, order.id, event).await()
+    } catch (exception: KafkaException) {
+        logger.error("Failed to publish OrderCreatedEvent for order ${order.id}", exception)
+        throw OrderPublishException(order.id, exception)
+    }
+
+    logger.info(
+        "Published OrderCreatedEvent for order ${order.id} " +
+            "to partition ${result.recordMetadata.partition()} " +
+            "at offset ${result.recordMetadata.offset()}"
+    )
+
+    orders[order.id] = order
+    return order
+}</pre>
+
+
+
+<p>The code now reads from top to bottom like ordinary sequential code. The result is a normal local value, and a failed send is handled with <code>try</code>/<code>catch</code>. The handler catches Spring’s <code>KafkaException</code> rather than <code>Exception</code> so that coroutine cancellation still propagates normally.</p>
+
+
+
+<p><code>OrderPublishException</code> is annotated with <code>@ResponseStatus</code>, so Spring MVC turns it into a <code>503 Service Unavailable</code> response:</p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="kotlin" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">@ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
+class OrderPublishException(orderId: String, cause: Throwable) :
+    RuntimeException("Could not publish OrderCreatedEvent for order $orderId", cause)
+</pre>
+
+
+
+<p>Finally, mark the controller method as <code>suspend</code> so that it can call the service:<br></p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="kotlin" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">@PostMapping
+suspend fun createOrder(@RequestBody request: CreateOrderRequest): ResponseEntity&lt;Order> {
+    val order = orderService.createOrder(request)
+    return ResponseEntity.status(HttpStatus.CREATED).body(order)
+}</pre>
+
+
+
+<p>Spring MVC runs <code>suspend</code> handler methods through its asynchronous request processing, so the servlet thread goes back to the pool while the coroutine waits for the broker. The endpoint’s behavior also improves: the client receives <code>201 Created</code> only after the broker acknowledges the record, and <code>503 Service Unavailable</code> if publishing fails, rather than a success response for an order whose event was never written. The request still does not wait for the Inventory or Notification Service. It waits only for the broker’s acknowledgement, which normally takes a few milliseconds.</p>
+
+
+
+<p>The acknowledgement that <code>await()</code> waits for depends on the producer’s <code>acks</code> setting. Current Apache Kafka clients default to <code>acks=all</code> and enable producer idempotence when no conflicting settings are present. Producer idempotence prevents duplicate records caused by the producer retrying a send within its supported guarantees. It does not make consumer side effects idempotent, and it does not make storing an order and publishing an event one atomic operation.</p>
+
+
+
+<h3 class="wp-block-heading"><strong>Declare the Topics Explicitly</strong></h3>
+
+
+
+<p>Relying on broker-side automatic topic creation makes partition counts dependent on broker defaults. <code>KafkaTopicConfig.kt</code> declares both the main topic and its dead-letter topic:</p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="kotlin" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">@Configuration
+class KafkaTopicConfig {
+    @Bean
+    fun ordersCreatedTopic(): NewTopic =
+        TopicBuilder.name("orders.created")
+            .partitions(3)
+            .replicas(1)
+            .build()
+
+    @Bean
+    fun ordersCreatedDlt(): NewTopic =
+        TopicBuilder.name("orders.created-dlt")
+            .partitions(3)
+            .replicas(1)
+            .build()
+}</pre>
+
+
+
+<p>Both topics have three partitions because <code>DeadLetterPublishingRecoverer</code> preserves the failed record’s original partition by default. The replication factor remains one only because the local broker has a single node.</p>
+
+
+
+<h3 class="wp-block-heading"><strong>Configure Consumers Centrally</strong></h3>
+
+
+
+<p>The Inventory Service defines deserialization, its consumer group, and listener concurrency in <code>application.yml</code>:</p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="yaml" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: inventory-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+      properties:
+        "[spring.json.value.default.type]": "com.example.inventoryservice.event.OrderCreatedEvent"
+        "[spring.json.trusted.packages]": "com.example.inventoryservice.event"
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        "[spring.json.add.type.headers]": false
+    listener:
+      concurrency: 3</pre>
+
+
+
+<p>The trusted package is deliberately narrow rather than a wildcard. The Notification Service uses the same structure with its own group ID and local event package.</p>
+
+
+
+<p>Because the application does not define a custom <code>KafkaListenerContainerFactory</code>, Spring Boot creates the default factory and applies <code>spring.kafka.listener.*</code> to it. This avoids creating a new factory for every event type.</p>
+
+
+
+<h3 class="wp-block-heading"><strong>Add Retry and Dead-Letter Handling</strong></h3>
+
+
+
+<p>Spring Boot automatically associates a <code>CommonErrorHandler</code> bean with its default listener factory. The consumer services define only that bean:</p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="kotlin" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">@Configuration
+class KafkaConfig {
+    @Bean
+    fun commonErrorHandler(kafkaTemplate: KafkaTemplate&lt;Any, Any>): CommonErrorHandler {
+        val recoverer = DeadLetterPublishingRecoverer(kafkaTemplate)
+        return DefaultErrorHandler(recoverer, FixedBackOff(1_000L, 3L))
+    }
+}</pre>
+
+
+
+<p><code>FixedBackOff(1_000L, 3L)</code> retries a failed record three times, one second apart, after its initial delivery. If all four attempts fail, the recoverer publishes the record to <code>orders.created-dlt</code>.</p>
+
+
+
+<p>The tutorial uses insufficient inventory to trigger this path so you can observe it. In a production order workflow, insufficient stock is usually a valid business outcome, not a transient exception worth retrying. The Inventory Service would normally publish an <code>InventoryRejected</code> event, while the retry policy would target failures that may succeed later, such as a temporary database outage.</p>
+
+
+
+<h3 class="wp-block-heading"><strong>Process Partitions Concurrently</strong></h3>
+
+
+
+<p>With three partitions and <code>listener.concurrency: 3</code>, Spring for Apache Kafka creates up to three child consumer containers. Records from different partitions can be processed in parallel, while a synchronous listener retains processing order within each assigned partition.</p>
+
+
+
+<p>The Inventory Service listener remains deliberately synchronous:</p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="kotlin" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">@KafkaListener(topics = ["orders.created"])
+fun handleOrderCreated(
+    event: OrderCreatedEvent,
+    @Header(KafkaHeaders.RECEIVED_PARTITION) partition: Int,
+    @Header(KafkaHeaders.OFFSET) offset: Long,
+) {
+    logger.info(
+        "Consuming OrderCreatedEvent for order ${event.orderId} " +
+            "[partition=$partition, offset=$offset]"
+    )
+
+    val (success, remaining) = inventoryService.reserveStock(event.productId, event.quantity)
+
+    if (success) {
+        logger.info(
+            "Reserved ${event.quantity} units of ${event.productId} " +
+                "for order ${event.orderId}. Remaining: $remaining"
+        )
+    } else {
+        logger.warn("Insufficient stock for order ${event.orderId}; throwing to trigger retry")
+        error("Insufficient stock for product ${event.productId}")
+    }
+}</pre>
+
+
+
+<p>Do not wrap this method in <code>runBlocking</code> to move its work to <code>Dispatchers.IO. runBlocking</code> waits for the coroutine to finish, so the consumer thread remains occupied and Apache Kafka gains no additional consumption concurrency.</p>
+
+
+
+<p>Spring for Apache Kafka supports Kotlin <code>suspend</code> listener functions for genuinely asynchronous work. When it detects an asynchronous return type, it switches to manual acknowledgement and enables out-of-order commits so completion can acknowledge the record later. That changes acknowledgement and ordering behavior. For this state-changing example, a synchronous listener keeps the processing, retry, and ordering model easier to see.</p>
+
+
+
+<h3 class="wp-block-heading"><strong>Test the Improved Flow</strong></h3>
+
+
+
+<p>Start the broker and all three services, then publish a valid order:</p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="bash" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">docker compose up -d kafka
+
+./gradlew :inventory-service:bootRun     # Terminal 1
+./gradlew :notification-service:bootRun  # Terminal 2
+./gradlew :order-service:bootRun          # Terminal 3
+
+curl -s -X POST http://localhost:8080/orders \
+  -H "Content-Type: application/json" \
+  -d '{"customerId":"CUST-001","productId":"PRODUCT-001","quantity":5}' \
+  | jq .</pre>
+
+
+
+<p>The response remains <code>PENDING</code>. The Order Service logs the destination partition and offset, while both consumer groups log that they processed the same order ID.</p>
+
+
+
+<p>To exercise retry and dead-letter handling, request more stock than the demo contains:</p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="bash" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">curl -s -X POST http://localhost:8080/orders \
+  -H "Content-Type: application/json" \
+  -d '{"customerId":"CUST-001","productId":"PRODUCT-001","quantity":9999}' \
+  | jq .</pre>
+
+
+
+<p>The Inventory Service performs the initial attempt and three retries. The failed JSON event then appears in <code>orders.created-dlt</code>. The Notification Service still receives the original event through its independent group and sends only an acknowledgement that processing began.</p>
+
+
+
+<h2 class="wp-block-heading"><strong>Plan the Next Production Steps</strong></h2>
+
+
+
+<p>The improved branch establishes typed events, consumer isolation, visible send results, retry recovery, dead-letter records, and partition concurrency. A complete order workflow would continue with events such as <code>InventoryReserved</code> and <code>InventoryRejected</code>, then update the order and send a final customer notification based on those outcomes.</p>
+
+
+
+<p>Production systems also need a few design decisions beyond this tutorial:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Use an outbox or another atomic publication pattern when a database update and event publication must not diverge.</li>
+
+
+
+<li>Make consumers idempotent by recording a stable event or aggregate identifier with the side effect.</li>
+
+
+
+<li>Introduce a schema format and compatibility policy before independently deployed producers and consumers evolve the event contract.</li>
+
+
+
+<li>Monitor consumer lag, failed deliveries, dead-letter volume, broker health, and publish latency.</li>
+
+
+
+<li>Define replay procedures before relying on topic retention for recovery or backfills.<br></li>
+</ul>
+
+
+
+<p>Apache Avro or Protocol Buffers with a schema registry can make contract evolution explicit. Apache Kafka Streams becomes relevant when the application needs stateful joins, aggregations, or time-windowed processing rather than independent record handlers.</p>
+
+
+
+<h2 class="wp-block-heading"><strong>Conclusion</strong></h2>
+
+
+
+<p>You started with a synchronous chain in which the Order Service depended directly on two downstream services. You then replaced that chain with an <code>OrderCreatedEvent</code>, allowing the Inventory and Notification Services to process the same event independently through separate consumer groups.</p>
+
+
+
+<p>The final implementation moved standard producer and consumer settings into Spring Boot configuration, added typed JSON records, declared topic structure explicitly, awaited publish results with coroutines instead of callbacks, and routed exhausted failures to a dead-letter topic. It also kept concurrency aligned with Apache Kafka partitions instead of presenting <code>runBlocking</code> as a throughput technique.</p>
+
+
+
+<p>Kotlin data classes provide concise event contracts, while Spring Boot and Spring for Apache Kafka manage the client and listener infrastructure. Run each branch in the <a href="https://github.com/heraldofsolace/eda-microservices-kotlin-springboot-kafka-demo" target="_blank" rel="noreferrer noopener">demo repository</a>, compare the behavior, and then extend the workflow with inventory outcome events and an idempotent state transition.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>Swift Export Goes Beta: A Swift API for Your Shared Kotlin Code</title>
+		<link>https://blog.jetbrains.com/kotlin/2026/12/swift-export-goes-beta/</link>
+		
+		<dc:creator><![CDATA[Ekaterina Petrova]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 16:00:03 +0000</pubDate>
+		<featuredImage>https://blog.jetbrains.com/wp-content/uploads/2026/12/swift-export-beta-blog-featured-2560x1440-1.png</featuredImage>		<guid isPermaLink="false">https://blog.jetbrains.com/?post_type=kotlin&#038;p=766685</guid>
+
+					<description><![CDATA[Swift export is now in Beta, starting with Kotlin 2.5.0. It turns the shared Kotlin code of a Kotlin Multiplatform project into a Swift API, with no Objective-C layer in between. For iOS developers, shared code now looks like the rest of their Swift code: try await for suspending functions, for try await for flows, [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p>Swift export is now in Beta, starting with Kotlin 2.5.0. It turns the shared Kotlin code of a Kotlin Multiplatform project into a Swift API, with no Objective-C layer in between. For iOS developers, shared code now looks like the rest of their Swift code: <code>try await</code> for suspending functions, <code>for try await</code> for flows, and an exhaustive <code>switch</code> for sealed classes. AI coding agents benefit too: the Swift API is compact and predictable, so they need less context to work with your shared code.</p>
+
+
+
+<p>Beta means that Swift export is ready for real projects, including production apps. It now covers the main ways teams use shared Kotlin code from Swift. Beta is also the stage when your feedback can still change the design, which becomes much harder after Stable. So this is a good moment to move your project to Swift export and tell us what you find. The <a href="https://kotlinlang.org/docs/native-swift-export.html" target="_blank" rel="noopener">documentation</a>, <a href="https://kotlinlang.org/docs/native-swift-export-migration-guide.html" target="_blank" rel="noopener">migration guide</a>, and <a href="https://github.com/Kotlin/swift-export-sample" target="_blank" rel="noopener">sample project</a> are ready to help you start. There is also a <a href="https://github.com/Kotlin/kotlin-agent-skills/blob/main/skills/kotlin-native-swift-export-migration/SKILL.md" target="_blank" rel="noopener">migration skill</a> for AI coding agents. It works with smaller models too, so you can try the migration for free with <a href="https://junie.jetbrains.com/docs/junie-lite.html" target="_blank" rel="noopener">Junie Lite</a>, the free tier of Junie, the JetBrains coding agent.</p>
+
+
+
+<h2 class="wp-block-heading">What shared Kotlin code looks like in Swift</h2>
+
+
+
+<p>Take a screen that loads data and shows a progress indicator, a result, or an error. The shared Kotlin code describes these states and exposes them as a flow:</p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="kotlin" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">sealed class LoadingState {
+    object Loading : LoadingState()
+    class Success(val data: String) : LoadingState()
+    class Error(val message: String) : LoadingState()
+}
+
+fun loadingStates(): Flow&lt;LoadingState> = // ...</pre>
+
+
+
+<p>In the iOS app, you collect the flow and handle every state:</p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="swift" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">import Shared
+
+for try await state in loadingStates().asAsyncSequence() {
+    switch state.sealedType() {
+    case .loading: showProgress()
+    case .success(let success): show(success.value.data)
+    case .error(let error): show(error.value.message)
+    }
+}</pre>
+
+
+
+<p>The flow keeps its element type, so <code>state</code> is a <code>LoadingState</code>. The <code>sealedType()</code> function returns a Swift enum with one case per subclass, so the <code>switch</code> needs no <code>default</code> branch, and the Swift compiler warns you when a new state is added in Kotlin. If the Swift task that runs this loop is canceled, the Kotlin coroutine is canceled too. With the Objective-C framework, the same screen needed type casts, a <code>default</code> branch, and a wrapper or a library for the flow.</p>
+
+
+
+<h2 class="wp-block-heading">What you can do in Beta</h2>
+
+
+
+<ul class="wp-block-list">
+<li>Call Kotlin functions with Swift types and optionals. For example, <code>Int?</code> becomes <code>Int32? </code>(goodbye<code>, KotlinInt 🙃)</code>, and top-level functions no longer need a file name prefix.</li>
+
+
+
+<li>Import each exported Gradle project as its own Swift module.</li>
+
+
+
+<li>Call suspending functions with <code>try await</code>, read flows as typed <code>AsyncSequence</code> values, and cancel both by canceling the Swift task.</li>
+
+
+
+<li>Switch exhaustively over sealed classes and interfaces, and use Kotlin enum classes as Swift enums.</li>
+
+
+
+<li>Implement Kotlin interfaces and subclass open Kotlin classes in Swift. This lets you define a contract in Kotlin and implement it with a Swift-only library.</li>
+
+
+
+<li>Use Foundation and UIKit types such as <code>UIViewController</code> in the shared API, including in apps that combine SwiftUI and Compose Multiplatform.</li>
+
+
+
+<li>Connect the shared code to Xcode directly, or generate a Swift package that the iOS app adds as a dependency.</li>
+</ul>
+
+
+
+<p>This also changes how AI coding agents work with shared code. With the Objective-C framework, an agent had to read one large header and guess mangled names, for example how many underscores a function name needs. With Swift export, each Gradle project is a separate, compact Swift module and declaration names are predictable, so the agent reads less and finds the right call faster.</p>
+
+
+
+<p>If you maintain a library, you can set its Swift module name and root package in the library&#8217;s own build file. This configuration is published with the library, so the projects that use it don&#8217;t have to set these options themselves.</p>
+
+
+
+<p>Swift export is developed by the JetBrains team and ships with every Kotlin release, so it stays compatible with each new language version. It is one part of our work on the iOS side of Kotlin Multiplatform. <a href="https://kotlinlang.org/docs/whatsnew25.html" target="_blank" rel="noopener">Kotlin 2.5.0</a> also brings SwiftPM import to Beta and adds support for Xcode 27.</p>
+
+
+
+<h2 class="wp-block-heading">Can I use Swift export in production?</h2>
+
+
+
+<p>Yes. Swift export in Beta is ready for production use. You may still run into issues during migration, but most of them are minor and have workarounds. Here is what to watch for.</p>
+
+
+
+<p>The main limitation is generics. Swift export erases Kotlin type parameters, so a value from your own generic type, like <code>Box&lt;T&gt;</code>, has to be cast in Swift, and some generic signatures aren&#8217;t exported. The practical solution is to expose a non-generic type or a typed wrapper from Kotlin, and an AI coding agent can generate these wrappers for you. That said, <code>Flow&lt;T&gt;</code> and read-only <code>List</code>, <code>Set</code>, and <code>Map</code> keep their element types. If the lack of support for generics  blocks your migration, vote for <a href="https://youtrack.jetbrains.com/issue/KT-90991" target="_blank" rel="noopener">KT-90991</a> and leave a comment about your case.</p>
+
+
+
+<p>A few more cases to know about:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Generic types as parents. Don&#8217;t subclass a generic Kotlin class or implement a generic Kotlin interface in Swift. This crashes at runtime today, and we are working on prohibiting it.</li>
+
+
+
+<li>Custom collection classes. A Kotlin class that implements <code>List</code>, for example <code>class Playlist : List&lt;String&gt;</code>, isn&#8217;t exported as a Swift array. In Swift, you can&#8217;t read its elements with a subscript or pass it to a function that expects <code>List&lt;String&gt;</code>. APIs that use <code>List&lt;String&gt;</code> directly work as expected. We are reworking how collections are exported.</li>
+
+
+
+<li>Enum classes in sealed hierarchies. If an <code>enum class</code> implements a sealed interface, the generated Swift code currently doesn&#8217;t compile.</li>
+
+
+
+<li>Nested types named <code>Type</code>. Swift reserves this name, so a declaration like <code>Foo.Type</code> doesn&#8217;t compile. Give the nested type a different name in Swift with the <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.native/-obj-c-name/" target="_blank" rel="noopener"><code>@ObjCName</code></a> annotation.</li>
+</ul>
+
+
+
+<p>A few other constructs, such as default argument values and mutable collections, need changes in the Kotlin API. The migration guide <a href="https://kotlinlang.org/docs/native-swift-export-migration-guide.html#adjust-unsupported-constructs" target="_blank" rel="noopener">lists them with a fix for each</a>. You can also check the <a href="https://youtrack.jetbrains.com/issues?u=1&amp;q=%23KT%20%23%7BNative.%20Swift%20Export%7D%20%23Bug%20sort%20by:%20Priority%20asc" target="_blank" rel="noopener">list of known Swift export issues</a> in YouTrack.</p>
+
+
+
+<h2 class="wp-block-heading">Set it up or migrate</h2>
+
+
+
+<p>Swift export needs Kotlin 2.5.0, Xcode 16 or later, and a deployment target of iOS 18 or later. CocoaPods integration isn&#8217;t supported, so a project that uses it needs to move to a Swift package or the direct integration first.</p>
+
+
+
+<p>There are two ways to connect Swift export to your iOS app:</p>
+
+
+
+<ul class="wp-block-list">
+<li>With the direct integration, Xcode runs Gradle as a build phase. This is the closest to the standard Kotlin Multiplatform project setup.</li>
+
+
+
+<li>With Swift package generation, a Gradle task produces a self-contained Swift package, and the iOS app adds it as a regular package dependency. iOS developers don&#8217;t need Kotlin tooling on their machines, which helps when the teams work in separate repositories. In Kotlin 2.5.0, this option isn&#8217;t available for projects that use SwiftPM import. Support is planned for Kotlin 2.5.20.</li>
+</ul>
+
+
+
+<p>The <a href="https://kotlinlang.org/docs/native-swift-export-setup.html" target="_blank" rel="noopener">setup guide</a> covers both options. The <a href="https://kotlinlang.org/docs/native-swift-export-migration-guide.html" target="_blank" rel="noopener">migration guide</a> takes an existing project from the Objective-C framework to Swift export step by step. The <a href="https://github.com/Kotlin/swift-export-sample" target="_blank" rel="noopener">sample project</a> has one screen per feature, with the Kotlin declaration and the Swift code that uses it. If you work with an AI coding agent, give it the <a href="https://github.com/Kotlin/kotlin-agent-skills/blob/main/skills/kotlin-native-swift-export-migration/SKILL.md" target="_blank" rel="noopener">migration skill</a>. It guides the agent through the migration, including the move from community libraries.</p>
+
+
+
+<h3 class="wp-block-heading">If you use a community library</h3>
+
+
+
+<p>Many teams already use community libraries to work with shared Kotlin code from Swift. We want to thank <a href="https://github.com/touchlab" target="_blank" rel="noopener">Touchlab</a>, who built SKIE, <a href="https://github.com/rickclephas" target="_blank" rel="noopener">Rick Clephas</a>, who created KMP-NativeCoroutines, and everyone who contributed to them. These libraries gave Kotlin Multiplatform teams a practical way to use coroutines and sealed classes in Swift, and they showed what was possible. Swift export now supports these scenarios out of the box. The migration guide describes the path from both libraries, and KMP-NativeCoroutines has a Swift export compatibility mode that keeps your existing call sites working while you migrate.</p>
+
+
+
+<p>For an example from a real project, read John O&#8217;Reilly&#8217;s walkthrough of <a href="https://johnoreilly.dev/posts/peopleinspace-swift-export/" target="_blank" rel="noopener">moving PeopleInSpace from SKIE to Swift export</a>. He wrote it on a pre-release build of Kotlin 2.5.0, when Swift export was still in Alpha. The changes on the Swift side were small, for example replacing <code>onEnum(of:)</code> with <code>sealedType()</code>. Most of the work went into reducing the exported Kotlin API to what Swift needs, which took the generated Swift code from around 18,000 lines to around 2,600.</p>
+
+
+
+<h2 class="wp-block-heading">Try it on your project and tell us what happened</h2>
+
+
+
+<p>Update to Kotlin 2.5.0 and move your project to Swift export. To save time, give your AI coding agent the <a href="https://github.com/Kotlin/kotlin-agent-skills/blob/main/skills/kotlin-native-swift-export-migration/SKILL.md" target="_blank" rel="noopener">migration skill</a>. It takes the agent through the whole migration, from the build setup to the Swift call sites. The skill is made to work with smaller models, so you can run it for free with <a href="https://junie.jetbrains.com/docs/junie-lite.html" target="_blank" rel="noopener">Junie Lite</a>. Then tell us about specific APIs: what worked as you expected, what needed changes, and what stopped the migration. Share it in the <a href="https://kotlinlang.slack.com/archives/C073GUW6WN9" target="_blank" rel="noopener">#swift-export</a> channel on Kotlin Slack or create an issue in <a href="https://kotl.in/issue" target="_blank" rel="noopener">YouTrack</a>. Examples from real projects are what we need now to decide what to improve before Stable.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>Kotlin Ecosystem Security Digest #1</title>
+		<link>https://blog.jetbrains.com/kotlin/2026/12/kotlin-ecosystem-security-digest-1-copy/</link>
+		
+		<dc:creator><![CDATA[Alina Dolgikh]]></dc:creator>
+		<pubDate>Fri, 04 Dec 2026 08:31:16 +0000</pubDate>
+		<featuredImage>https://blog.jetbrains.com/wp-content/uploads/2026/12/DSGN-28027-Blog-Featured-1280x720-1.png</featuredImage>		<category><![CDATA[security]]></category>
+		<guid isPermaLink="false">https://blog.jetbrains.com/?post_type=kotlin&#038;p=764927</guid>
+
+					<description><![CDATA[Welcome to the first Kotlin Ecosystem Security Digest. This issue covers security fixes in Kotlin 2.5.0, Ktor, kotlinx.serialization, and kotlinx-io. We’ve also included a critical SQL injection fix in Exposed and other earlier disclosures. Check the versions and features your projects use against the advisories below. The fixed versions show where each patch shipped. When [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p>Welcome to the first Kotlin Ecosystem Security Digest. This issue covers security fixes in Kotlin 2.5.0, Ktor, kotlinx.serialization, and kotlinx-io. We’ve also included a critical SQL injection fix in Exposed and other earlier disclosures.</p>
+
+
+
+<p>Check the versions and features your projects use against the advisories below. The fixed versions show where each patch shipped. When you update, choose the latest applicable release that includes the fixes you need.</p>
+
+
+
+<p align="center"><a class="ek-link jb-download-button" href="https://kotlinlang.org/security-newsletter/?utm_source=kotlin-blog&#038;utm_medium=referral&#038;utm_campaign=kotlin-security-digest1&#038;utm_content=signup-cta" target="_blank" rel="noopener"><i class="download-icon"></i>Subscribe to the Kotlin Security Newsletter</a></p>
+
+
+
+<h1 class="wp-block-heading">Kotlin 2.5.0</h1>
+
+
+
+<p>Kotlin 2.5.0 fixes four security issues. The advisories list versions before 2.5.0 as affected. If one of these issues applies to your build, update to 2.5.0 or later.</p>
+
+
+
+<ul class="wp-block-list">
+<li>Path traversal in Kotlin Multiplatform dependency metadata (high severity). <a href="https://www.cve.org/CVERecord?id=CVE-2026-135284" target="_blank" rel="noopener">CVE-2026-135284</a></li>
+
+
+
+<li>Possible code execution involving KAPT classpath snapshots. <a href="https://www.cve.org/CVERecord?id=CVE-2026-135282" target="_blank" rel="noopener">CVE-2026-135282</a></li>
+
+
+
+<li>Path traversal when unpacking the Kotlin/Native distribution. <a href="https://www.cve.org/CVERecord?id=CVE-2026-135283" target="_blank" rel="noopener">CVE-2026-135283</a></li>
+
+
+
+<li>Path traversal involving Kotlin/JS library package names. <a href="https://www.cve.org/CVERecord?id=CVE-2026-135285" target="_blank" rel="noopener">CVE-2026-135285</a></li>
+</ul>
+
+
+
+<p>This release also updates vulnerable third-party dependencies. See the <a href="https://github.com/JetBrains/kotlin/releases/tag/v2.5.0" target="_blank" rel="noopener">Kotlin 2.5.0 release notes</a> for the dependency list.</p>
+
+
+
+<h1 class="wp-block-heading">Ktor</h1>
+
+
+
+<h2 class="wp-block-heading">Fixes in Ktor 3.6.2</h2>
+
+
+
+<p>Ktor 3.6.2 contains seven security fixes. If you’re on an earlier 3.6 release, check the features below and update to 3.6.2 or later. Some of the fixes also shipped on the 3.5 and 3.4 lines.</p>
+
+
+
+<ul class="wp-block-list">
+<li>LDAP authentication bypass and improper JWT issuer validation. Fixed in 3.6.2, 3.5.3, and 3.4.4. <a href="https://www.cve.org/CVERecord?id=CVE-2026-142044" target="_blank" rel="noopener">CVE-2026-142044</a> and <a href="https://www.cve.org/CVERecord?id=CVE-2026-142047" target="_blank" rel="noopener">CVE-2026-142047</a></li>
+
+
+
+<li>Information disclosure involving servlet web resources. Fixed in 3.6.2 and 3.5.3. <a href="https://www.cve.org/CVERecord?id=CVE-2026-142043" target="_blank" rel="noopener">CVE-2026-142043</a></li>
+
+
+
+<li>Authentication bypass in nested authentication blocks or when several authentication providers are required. Fixed in 3.6.2. <a href="https://www.cve.org/CVERecord?id=CVE-2026-142046" target="_blank" rel="noopener">CVE-2026-142046</a> and <a href="https://www.cve.org/CVERecord?id=CVE-2026-142048" target="_blank" rel="noopener">CVE-2026-142048</a></li>
+
+
+
+<li>Information disclosure through the shared client cache and disclosure of proxy credentials in the CIO engine. Fixed in 3.6.2. <a href="https://www.cve.org/CVERecord?id=CVE-2026-142045" target="_blank" rel="noopener">CVE-2026-142045</a> and <a href="https://www.cve.org/CVERecord?id=CVE-2026-142049" target="_blank" rel="noopener">CVE-2026-142049</a></li>
+</ul>
+
+
+
+<h2 class="wp-block-heading">Fixes in Ktor 3.6.1</h2>
+
+
+
+<p>Ktor 3.6.1 fixed four issues affecting earlier versions, including a high-severity session forgery issue. The other fixes address HTTP request smuggling and denial of service in the CIO engine, and cookie injection in client cookie storage. If you’re on the 3.6 line, update to 3.6.2 or later for both sets of fixes. <a href="https://www.cve.org/CVERecord?id=CVE-2026-123317" target="_blank" rel="noopener">CVE-2026-123317</a>, <a href="https://www.cve.org/CVERecord?id=CVE-2026-123318" target="_blank" rel="noopener">CVE-2026-123318</a>, <a href="https://www.cve.org/CVERecord?id=CVE-2026-133255" target="_blank" rel="noopener">CVE-2026-133255</a>, and <a href="https://www.cve.org/CVERecord?id=CVE-2026-123319" target="_blank" rel="noopener">CVE-2026-123319</a></p>
+
+
+
+<h1 class="wp-block-heading">kotlinx.serialization and kotlinx-io</h1>
+
+
+
+<ul class="wp-block-list">
+<li><strong>kotlinx.serialization</strong> before 1.12.0 is affected by a denial-of-service issue in recursive JSON decoding. Update to 1.12.0 or later. <a href="https://www.cve.org/CVERecord?id=CVE-2026-135271" target="_blank" rel="noopener">CVE-2026-135271</a></li>
+
+
+
+<li><strong>kotlinx-io</strong> before 0.9.3 is affected by a potential information disclosure issue involving partial file writes on Node.js. Update to 0.9.3 or later. <a href="https://www.cve.org/CVERecord?id=CVE-2026-135272" target="_blank" rel="noopener">CVE-2026-135272</a></li>
+</ul>
+
+
+
+<h1 class="wp-block-heading">Earlier fixes worth checking</h1>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Exposed.</strong> Versions before 1.5.1 are affected by a critical SQL injection issue. Update to 1.5.1 or later. <a href="https://www.cve.org/CVERecord?id=CVE-2026-108474" target="_blank" rel="noopener">CVE-2026-108474</a></li>
+
+
+
+<li><strong>Kotlin build tooling.</strong> Versions before 2.4.20 are affected by a build-cache issue that could allow code execution. The fix shipped in 2.4.20. <a href="https://www.cve.org/CVERecord?id=CVE-2026-53914" target="_blank" rel="noopener">CVE-2026-53914</a></li>
+
+
+
+<li><strong>Ktor WebSockets.</strong> Versions before 3.4.1 are affected by a denial-of-service issue in WebSocket decompression. The fix shipped in 3.4.1. <a href="https://www.cve.org/CVERecord?id=CVE-2026-68762" target="_blank" rel="noopener">CVE-2026-68762</a></li>
+</ul>
+
+
+
+<p></p>
+
+
+
+<h1 class="wp-block-heading">Kotlin security resources</h1>
+
+
+
+<p>Seeing Protobuf CVEs in a dependency scan? For help checking which findings apply to your Kotlin artifacts, see the <a href="https://kotlinlang.org/docs/security.html#kotlin-security-faq-protobuf-vulnerabilities-in-kotlin-artifacts" target="_blank" rel="noopener">Kotlin security FAQ</a>.</p>
+
+
+
+<p>If you’ve found a potential vulnerability, report it privately using the <a href="https://kotlinlang.org/docs/security.html" target="_blank" rel="noopener">Kotlin security reporting guidelines</a>.</p>
+
+
+            <div class="newsletter">
+                                                            <article class="newsletter__post">
+                                                                                    <img style="width:100% !important; height:auto !important; max-width:100% !important;" decoding="async" class="newsletter__post-img" src="https://blog.jetbrains.com/wp-content/uploads/2026/12/Kotlin-Long-Term-Security-Support.png" alt="">
+                                                                            <div class="newsletter__post-text">
+                                                            <h3>Need a security patch before your next Kotlin upgrade?</h3>
+                                                        <p>Kotlin Long-Term Security Support is a paid subscription that delivers targeted security fixes for your Kotlin stack</p>
+                                                            <a href="https://kotl.in/xagz1v" class="btn" target="_blank" rel="noopener">See what&#8217;s covered</a>
+                                                    </div>
+                    </article>
+                                    </div>
+    ]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>What Spring AI Agent Means for Koog Users </title>
+		<link>https://blog.jetbrains.com/kotlin/2026/12/what-spring-ai-agent-means-for-koog-users/</link>
+		
+		<dc:creator><![CDATA[Alyona Chernyaeva]]></dc:creator>
+		<pubDate>Thu, 03 Dec 2026 09:15:39 +0000</pubDate>
+		<featuredImage>https://blog.jetbrains.com/wp-content/uploads/2026/12/KG-social-BlogFeatured-1280x720-1.png</featuredImage>		<guid isPermaLink="false">https://blog.jetbrains.com/?post_type=kotlin&#038;p=763980</guid>
+
+					<description><![CDATA[We introduced Koog in May 2025 as an open-source framework for building intelligent, autonomous AI agents on the JVM. Since then, many teams have adopted it for its type safety, graph-based workflows, and enterprise reliability.&#160; Today, we’re announcing that Koog’s core ideas will continue to live on and evolve in Spring AI Agent – a [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p>We introduced <a href="https://www.jetbrains.com/koog/" target="_blank" rel="noreferrer noopener">Koog</a> in May 2025 as an open-source framework for building intelligent, autonomous AI agents on the JVM. Since then, many teams have adopted it for its type safety, graph-based workflows, and enterprise reliability.&nbsp;</p>
+
+
+
+<p>Today, we’re announcing that Koog’s core ideas will continue to live on and evolve in <a href="https://github.com/spring-projects-experimental/spring-ai-agent" data-type="link" data-id="https://github.com/spring-projects-experimental/spring-ai-agent" target="_blank" rel="noreferrer noopener">Spring AI Agent</a> – a new framework for building AI agents in Java and Kotlin inside Spring Boot applications, developed by the Spring team in strategic collaboration with JetBrains.</p>
+
+
+
+<p>Most teams running Koog in production today use Spring. With Spring AI Agent, they can continue to model workflows as type-safe graphs, giving us confidence in it as Koog’s successor.</p>
+
+
+
+<p>Since Spring AI Agent covers the same core use cases directly inside the Spring ecosystem, Koog won’t receive new features going forward. Koog v1 remains open-source under the Apache 2.0 license and available on Maven Central. <a href="https://blog.jetbrains.com/ai/2026/05/koog-1-0-is-out-stable-core-better-interop-and-multiplatform-observability/" target="_blank" rel="noreferrer noopener">Our commitment from May 2026</a> that there will be no breaking changes in stable modules for at least one year still holds. Your existing Koog applications will continue to work, and you are not forced to migrate. However, since Koog won’t receive new features, we suggest planning your next steps in advance.</p>
+
+
+
+<p>Below, we explain what this means for your projects.</p>
+
+
+
+<h2 class="wp-block-heading"><strong>If you build with Spring&nbsp;</strong></h2>
+
+
+
+<p>You don’t need to change anything in your Koog projects today, but if you want active feature development, you will benefit from migrating once Spring AI Agent reaches its stable release in May 2027. We will publish agent skills in Q1 2027 to help you automate the transition. If you’re starting a new Spring project, <a href="https://github.com/spring-projects-experimental/spring-ai-agent" data-type="link" data-id="https://github.com/spring-projects-experimental/spring-ai-agent" target="_blank" rel="noreferrer noopener">try the experimental release</a> and share your Kotlin experience in the <em><a href="https://kotlinlang.slack.com/archives/C0CP6C0AV7E" target="_blank" rel="noreferrer noopener">#spring-ai-agent</a></em> channel on the Kotlin Slack (<a href="https://surveys.jetbrains.com/s3/kotlin-slack-sign-up" data-type="link" data-id="https://surveys.jetbrains.com/s3/kotlin-slack-sign-up" target="_blank" rel="noreferrer noopener">get an invite here</a>) to help shape Spring AI Agent’s Kotlin DSL. </p>
+
+
+
+<h3 class="wp-block-heading">What carries over and what changes <strong>&nbsp;</strong></h3>
+
+
+
+<p>Spring AI Agent is a new library, not Koog under a different name, so migrating an existing Koog application will require rewriting parts of your agent layer. Here is how the core areas compare in today’s experimental release:&nbsp;</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Architecture and infrastructure:</strong> Your mental model of typed graphs and subgraphs carries over. Spring AI Agent already has many of Koog’s capabilities, including multimodality, structured outputs, prompt and client-side caching, chat memory, MCP, and OpenTelemetry, though their APIs and configuration look different.</li>
+
+
+
+<li><strong>Kotlin experience:</strong> Today’s experimental release is written in Java and uses fluent builders, which you can use from Kotlin right away. It also comes with Kotlin extensions, which take reified type parameters in most places where the Java API needs a class, as well as a Kotlin DSL for building graph agents. We plan to add more Kotlin extensions and DSLs to make Spring AI Agent feel natural in Kotlin.</li>
+</ul>
+
+
+
+<p>The Spring AI team doesn’t aim to support every Koog feature, but it does want to hear about major use cases that aren’t covered yet. If something you rely on is missing, let the team know by opening an <a href="https://github.com/spring-projects-experimental/spring-ai-agent/issues" target="_blank" rel="noreferrer noopener">issue</a> in the Spring AI Agent repository.&nbsp;</p>
+
+
+
+<h2 class="wp-block-heading"><strong>If you build with Ktor</strong></h2>
+
+
+
+<p>If you’re starting a new Ktor project or need ongoing feature development, Ktor’s flexibility makes it easy to integrate with any library or SDK. Since Ktor is primarily used on the JVM for server-side applications, various strong alternatives to Koog are available. <a href="https://github.com/langchain4j/langchain4j" target="_blank" rel="noreferrer noopener">LangChain4j</a> can be used for simple agents, and <a href="https://github.com/langgraph4j/langgraph4j" target="_blank" rel="noreferrer noopener">LangGraph4j</a> enables graph engineering for agentic workflows on the JVM. Additionally, <a href="https://github.com/google/adk-kotlin" target="_blank" rel="noreferrer noopener">Google&#8217;s Agentic Development Kit</a> is also a strong option, though it does not offer a graph-based approach.</p>
+
+
+
+<p>Currently the Ktor team’s focus is improving the Ktor framework, especially with respect to performance and security. We’re also considering whether Ktor-specific extensions or plugins are needed to make the integrations listed above work better, and we’d welcome your feedback.<strong> </strong>Please help us decide where to put our efforts by <a href="https://surveys.jetbrains.com/s3/Tell-us-how-you-re-using-Koog" target="_blank" rel="noreferrer noopener">completing this survey</a> and sharing your AI use cases and thoughts. A more general Ktor survey will follow in Q1 2027.</p>
+
+
+
+<h2 class="wp-block-heading"><strong>If you build Kotlin Multiplatform or Android apps&nbsp;</strong></h2>
+
+
+
+<p>We know this is disappointing if you chose Koog specifically for its multiplatform or Android support. We don’t have a direct replacement yet, and few mature agent libraries run purely from shared KMP code today. Even so, if you’re starting a new project or looking for actively maintained options, you have several paths depending on your architecture:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Apps backed by a server:</strong> Run Spring AI Agent on the JVM and connect your client over HTTP or MCP (the Kotlin MCP SDK remains multiplatform).</li>
+
+
+
+<li><strong>Android-only apps:</strong> Consider <a href="https://github.com/google/adk-kotlin" target="_blank" rel="noreferrer noopener">Google’s Agent Development Kit (ADK) for Kotlin</a>, which supports both on-device and cloud models.</li>
+
+
+
+<li><strong>KMP apps via platform SDKs:</strong> While not callable directly from common Kotlin sources, tools like <a href="https://github.com/RunanywhereAI/runanywhere-sdks" target="_blank" rel="noreferrer noopener">RunAnywhere</a>, <a href="https://firebase.google.com/products/firebase-ai-logic" target="_blank" rel="noreferrer noopener">Firebase AI Logic</a>,<a href="https://github.com/google-ai-edge/LiteRT-LM" target="_blank" rel="noreferrer noopener"> Google LiteRT-LM</a>, and<a href="https://developers.google.com/ml-kit" target="_blank" rel="noreferrer noopener"> ML Kit</a> offer native integrations across Android, iOS (Swift), and web.<a href="https://developer.apple.com/documentation/foundationmodels" target="_blank" rel="noreferrer noopener"> Apple’s Foundation Models</a> offer an alternative for iOS and other Apple platforms.</li>
+
+
+
+<li><strong>On-device agents in shared KMP code:</strong> <a href="https://github.com/llamatik/Llamatik" target="_blank" rel="noreferrer noopener">Llamatik</a> is an emerging open-source KMP library built around llama.cpp that provides a shared Kotlin API for local models and on-device agent workflows.</li>
+</ul>
+
+
+
+<h2 class="wp-block-heading"><strong>Not on Spring? Tell us what you’re missing&nbsp;</strong></h2>
+
+
+
+<p>If you use Koog in a Ktor, Kotlin Multiplatform or Android app, or were planning to use it, fill out <a href="https://surveys.jetbrains.com/s3/Tell-us-how-you-re-using-Koog" target="_blank" rel="noreferrer noopener">this survey</a>. Your input will help us understand what you’re building, what’s missing from the current ecosystem, and how we should weigh our options going forward.</p>
+
+
+
+<p>If you run Koog in production and want to discuss your setup early, join the conversation in the <a href="https://kotlinlang.slack.com/archives/C08SLB97W23" data-type="link" data-id="https://kotlinlang.slack.com/archives/C08SLB97W23" target="_blank" rel="noreferrer noopener"><em>#koog-agentic-framework</em></a> channel on the Kotlin Slack (<a href="https://surveys.jetbrains.com/s3/kotlin-slack-sign-up" target="_blank" rel="noreferrer noopener">get an invite here</a>).</p>
+
+
+
+<p>Thank you for using Koog and sharing your experiences and success stories along the way. It has been genuinely rewarding to see what you’ve built, and we’ll keep you updated as we have more news about the migration agent skills, Kotlin support in Spring AI Agent, and the future of agent development in the Kotlin ecosystem.</p>
+
+
+
+<p></p>
+]]></content:encoded>
+					
+		
+		
+		                    <language>
+                        <code><![CDATA[zh-hans]]></code>
+                        <url>https://blog.jetbrains.com/zh-hans/kotlin/2026/12/what-spring-ai-agent-means-for-koog-users/</url>
+                    </language>
+                	</item>
+		<item>
+		<title>Spring AI Agent for Java and Kotlin: The Next Step in the JetBrains–Spring Partnership</title>
+		<link>https://blog.jetbrains.com/kotlin/2026/12/spring-ai-agent-for-java-and-kotlin-the-next-step-in-the-jetbrains-spring-partnership/</link>
+		
+		<dc:creator><![CDATA[Alyona Chernyaeva]]></dc:creator>
+		<pubDate>Thu, 03 Dec 2026 09:15:32 +0000</pubDate>
+		<featuredImage>https://blog.jetbrains.com/wp-content/uploads/2026/12/KT-social-BlogFeatured-1280x720-1.png</featuredImage>		<product ><![CDATA[idea]]></product>
+		<guid isPermaLink="false">https://blog.jetbrains.com/?post_type=kotlin&#038;p=763942</guid>
+
+					<description><![CDATA[Today, the Spring team, in strategic collaboration with JetBrains, released Spring AI Agent, a new experimental project for building reliable AI agents inside Spring Boot applications. It shares core design principles with – and was inspired by – Koog, JetBrains’ open-source agent framework for Java and Kotlin. The Spring team develops and maintains the core [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p>Today, the Spring team, in strategic collaboration with JetBrains, released <a href="https://github.com/spring-projects-experimental/spring-ai-agent" data-type="link" data-id="https://github.com/spring-projects-experimental/spring-ai-agent" target="_blank" rel="noreferrer noopener">Spring AI Agent</a>, a new experimental project for building reliable AI agents inside Spring Boot applications. It shares core design principles with – and was inspired by – <a href="https://www.jetbrains.com/koog/" target="_blank" rel="noopener">Koog</a>, JetBrains’ open-source agent framework for Java and Kotlin.</p>
+
+
+
+<p>The Spring team develops and maintains the core project, while JetBrains is advancing its Kotlin experience, including idiomatic Kotlin DSLs and dedicated documentation. The project is currently incubating in <a href="https://github.com/spring-projects-experimental/spring-ai-agent" data-type="link" data-id="https://github.com/spring-projects-experimental/spring-ai-agent" target="_blank" rel="noreferrer noopener">spring-projects-experimental/spring-ai-agent</a> and there are plans to merge it into <a href="https://github.com/spring-projects/spring-ai" data-type="link" data-id="https://github.com/spring-projects/spring-ai" target="_blank" rel="noreferrer noopener">Spring AI</a> as part of Spring AI 3.0, scheduled for May 2027. See the <a href="https://spring.io/blog/2026/12/03/spring-ai-agent-announcement" data-type="link" data-id="https://spring.io/blog/2026/12/03/spring-ai-agent-announcement" target="_blank" rel="noreferrer noopener">Spring AI team&#8217;s announcement</a> for the API overview and code examples in Java and Kotlin.&nbsp;</p>
+
+
+
+<p><em>“The Spring team’s collaboration with JetBrains has been a strategic opportunity for us to continue to elevate the developer experience through as many aspects of their workflow as possible. From IDE integrations, Kotlin support, and now the collaboration on Spring AI Agent work, we are excited about the opportunities that this new work presents for the Java ecosystem.”&nbsp;</em></p>
+
+
+
+<p>–  <strong>Michael Minella</strong>, Director of OSS Spring R&amp;D, Broadcom</p>
+
+
+
+<h2 class="wp-block-heading"><strong>Build reliable and testable workflows with Spring AI Agent</strong></h2>
+
+
+
+<p>Adding a single LLM call to a Spring application is straightforward, but building a reliable AI agent is much harder. An agent is a multi-step process that calls tools, manages state, and makes decisions along the way. If you leave that entire flow to the model, the result is difficult to predict and test.</p>
+
+
+
+<p>Spring AI Agent brings structure and modern JVM ergonomics to agentic development:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Predictable, testable workflows:</strong> You define the agent as an explicit, typed graph (<code data-enlighter-language="generic" class="EnlighterJSRAW">ModelGraphAgent</code> or <code data-enlighter-language="generic" class="EnlighterJSRAW">GraphAgent</code>) using a fluent builder API and Java records or Kotlin data classes. You control every step and transition, and each node can be isolated and unit-tested.&nbsp;</li>
+
+
+
+<li><strong>Modular and enterprise-ready:</strong> Subgraphs, subagents, and built-in A2A protocol support let you compose complex workflows. Built-in persistence (<code data-enlighter-language="generic" class="EnlighterJSRAW">CheckpointFeature</code>) enables long-running agents to survive crashes and pause for human-in-the-loop approvals.&nbsp;</li>
+
+
+
+<li><strong>Simple concurrency without reactive boilerplate:</strong> Instead of forcing teams into reactive pipelines, Spring AI Agent <a href="https://spring.io/blog/2026/12/01/stream-source-announcement" target="_blank" rel="noreferrer noopener">introduces</a> an imperative streaming API (<code data-enlighter-language="generic" class="EnlighterJSRAW">Source&lt;T&gt;</code>) &nbsp;backed by Virtual Threads. You consume streamed events in a plain loop out of the box. Reactive Streams adapters are available today and there are plans to add support for Kotlin Flow.&nbsp;&nbsp;</li>
+
+
+
+<li><strong>Native Spring integration:</strong> The agent lives inside your Spring Boot application and directly calls your existing services, data, and integrations.</li>
+</ul>
+
+
+
+<p><em>“Spring AI Agent is an exciting next step for our JVM developer community, advancing the principles we’ve championed with Koog: type safety, fault tolerance, and predictable execution. I believe the Spring ecosystem is the natural home for such a framework because your Spring application already holds what makes enterprise AI agents truly useful: your data, integrations, and business logic. The Spring AI team is making it easier for developers to build on that foundation and bring reliable agents into production within the stack they already know and trust.”&nbsp;</em></p>
+
+
+
+<p>– <strong>Vadim Briliantov</strong>, former Technical Lead of Koog, JetBrains</p>
+
+
+
+<h2 class="wp-block-heading"><strong>Advancing the JetBrains–Spring partnership: Kotlin for agentic systems</strong></h2>
+
+
+
+<p>In May 2025, JetBrains and the Spring team announced a <a href="https://blog.jetbrains.com/kotlin/2025/05/strategic-partnership-with-spring/" data-type="link" data-id="https://blog.jetbrains.com/kotlin/2025/05/strategic-partnership-with-spring/" target="_blank" rel="noreferrer noopener">strategic partnership</a> with the goal of making Kotlin a first-class language for Spring applications. Spring AI Agent extends that collaboration to agentic system development, offering dedicated Kotlin extensions and a DSL.&nbsp;</p>
+
+
+
+<p>Here&#8217;s what you get when you use Spring AI Agent with the Kotlin DSL:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Readable and declarative agent graphs:</strong> Agent workflows constantly pass state and tool schemas between nodes. Kotlin’s data classes and DSL syntax express complex graphs in a readable way without deeply nested builder chains. The logic stays visually clear and type-safe, allowing both JVM backend engineers and ML engineers who use Python to easily review the same agent definition.</li>
+
+
+
+<li><strong>Compile-time null safety: </strong>In Kotlin, nullability is part of the type system, so every optional part of a model response is explicit in its type. The compiler then requires your code to handle any missing value before moving to the next step. Because the compiler enforces this check rather than relying on the prompt, the check is guaranteed to happen whether a developer or a coding assistant writes the code. </li>
+</ul>
+
+
+
+<p>The Kotlin DSL is available from day one and works in any Spring Boot application. Even if your project is in Java, you can write a single agent in Kotlin: It runs alongside your existing services and calls them directly, within the same build and deployment pipeline. This hybrid setup is already common in enterprise Spring backends: 61% of Kotlin backend developers work with Spring or Spring Boot, and 70% of teams adopting Kotlin on the backend introduced it into an existing Spring project (<a href="https://kotlinlang.org/state-of-kotlin-2026" target="_blank" rel="noreferrer noopener"><em>The State of Kotlin in 2026</em></a>). Companies like <a href="https://kotlinlang.org/case-studies/#worldline-server-side" data-type="link" data-id="https://kotlinlang.org/case-studies/#worldline-server-side" target="_blank" rel="noreferrer noopener">Worldline</a> already run conversational AI platforms serving over 1 million monthly active users on Kotlin and Spring Boot.&nbsp;</p>
+
+
+
+<h2 class="wp-block-heading"><strong>If you use Koog</strong></h2>
+
+
+
+<p>For teams running Koog on the JVM with Spring, we see Spring AI Agent as a natural step forward. The concepts you’re familiar with carry over into an official Spring project maintained by the Spring team as part of Spring AI, backed by a large community and offering Kotlin support from day one. To learn more about what this means for existing Koog projects, read our <a href="https://blog.jetbrains.com/kotlin/2026/12/what-spring-ai-agent-means-for-koog-users/" target="_blank" rel="noreferrer noopener">dedicated update</a>.</p>
+
+
+
+<h2 class="wp-block-heading"><strong>Try Spring AI Agent and help shape the Kotlin experience</strong></h2>
+
+
+
+<p>Explore the repository and try building an agent that streamlines one of your existing services. You can report issues through the <a href="https://github.com/spring-projects-experimental/spring-ai-agent/issues" target="_blank" rel="noopener">project&#8217;s GitHub issue tracker</a>.</p>
+
+
+
+<p>As we expand the Kotlin DSL, we’d love to hear about the agents you’re designing and what would make the API feel most natural in Kotlin. Join the conversation in the <a href="https://kotlinlang.slack.com/archives/C0CP6C0AV7E" data-type="link" data-id="https://kotlinlang.slack.com/archives/C0CP6C0AV7E" target="_blank" rel="noreferrer noopener"><em>#spring-ai-agent</em></a> channel on the Kotlin Slack (<a href="https://surveys.jetbrains.com/s3/kotlin-slack-sign-up" data-type="link" data-id="https://surveys.jetbrains.com/s3/kotlin-slack-sign-up" target="_blank" rel="noreferrer noopener">get an invite here</a>).</p>
+
+
+
+<p><strong>Further reading:</strong></p>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://spring.io/blog/2026/12/03/spring-ai-agent-announcement" target="_blank" rel="noreferrer noopener">The Spring team&#8217;s announcement of Spring AI Agent</a></li>
+
+
+
+<li><a href="https://blog.jetbrains.com/kotlin/2026/12/what-spring-ai-agent-means-for-koog-users/" target="_blank" rel="noreferrer noopener">What Spring AI Agent means for Koog users</a></li>
+
+
+
+<li><a href="https://blog.jetbrains.com/kotlin/2025/05/strategic-partnership-with-spring/" target="_blank" rel="noreferrer noopener">Strengthening Kotlin for Backend Development: A Strategic Partnership With Spring</a></li>
+
+
+
+<li><a href="https://kotlinlang.org/state-of-kotlin-2026" target="_blank" rel="noreferrer noopener">The State of Kotlin in 2026 report: Backend Kotlin</a></li>
+</ul>
+]]></content:encoded>
+					
+		
+		
+		                    <language>
+                        <code><![CDATA[zh-hans]]></code>
+                        <url>https://blog.jetbrains.com/zh-hans/kotlin/2026/12/spring-ai-agent-for-java-and-kotlin-the-next-step-in-the-jetbrains-spring-partnership/</url>
+                    </language>
+                	</item>
+		<item>
+		<title>Kotlin 2.5.0 Released</title>
+		<link>https://blog.jetbrains.com/kotlin/2026/12/kotlin-2-5-0-released/</link>
+		
+		<dc:creator><![CDATA[Aleksandra Epanchintseva]]></dc:creator>
+		<pubDate>Wed, 02 Dec 2026 12:15:24 +0000</pubDate>
+		<featuredImage>https://blog.jetbrains.com/wp-content/uploads/2026/11/KT-releases-BlogSocialShare-1280x720-1.png</featuredImage>		<category><![CDATA[releases]]></category>
+		<guid isPermaLink="false">https://blog.jetbrains.com/?post_type=kotlin&#038;p=763024</guid>
+
+					<description><![CDATA[The Kotlin 2.5.0 release is out and Kotlin/Wasm is Stable! Here are the main highlights: For the complete list of changes, see What&#8217;s new in Kotlin 2.5.0 or the release notes on GitHub. We&#8217;ve launched the Kotlin Security Newsletter, a monthly digest of security fixes across Kotlin and its ecosystem. How to install Kotlin 2.5.0 [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p>The Kotlin 2.5.0 release is out and Kotlin/Wasm is Stable! Here are the main highlights:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Language:</strong> Stable name-based destructuring in <code>only-syntax</code> mode, unused return value checker, and improved compile-time constants.</li>
+
+
+
+<li><strong>Standard library</strong>: New experimental functions for simplifying common patterns with <code>if</code> expressions and experimental support for Unicode code points.</li>
+
+
+
+<li><strong>Kotlin/JVM:</strong> Support for Java 28.</li>
+
+
+
+<li><strong>Kotlin/Native</strong>: Swift export in Beta with a new DSL.</li>
+
+
+
+<li><strong>Kotlin Multiplatform</strong>: New publication format for multiplatform libraries.</li>
+
+
+
+<li><strong>Kotlin/JS</strong>: Support for the <code>es2020</code> target.</li>
+
+
+
+<li><strong>Kotlin compiler</strong>: More consistent inline function behavior during <code>klib</code> compilation.</li>
+</ul>
+
+
+
+<p></p>
+
+
+
+<p>For the complete list of changes, see <a href="https://kotlinlang.org/docs/whatsnew25.html" target="_blank" rel="noopener">What&#8217;s new in Kotlin 2.5.0</a> or the <a href="https://github.com/JetBrains/kotlin/releases/tag/v2.5.0" target="_blank" rel="noopener">release notes on GitHub</a>.</p>
+
+
+
+<div style="background-color: #DBF1DF; margin-bottom: 2px; padding: 5px; margin-right: 0%; text-align: left; min-height: px;">
+<p>We&#8217;ve launched the <a href=https://kotlinlang.org/security-newsletter/>Kotlin Security Newsletter</a>, a monthly digest of security fixes across Kotlin and its ecosystem.</p>
+</div>
+
+
+
+<h2 class="wp-block-heading">How to install Kotlin 2.5.0</h2>
+
+
+
+<p>The latest version of Kotlin is included in the latest versions of <a href="https://www.jetbrains.com/idea/download/" target="_blank" rel="noopener">IntelliJ IDEA</a> and <a href="https://developer.android.com/studio" target="_blank" rel="noopener">Android Studio</a>.</p>
+
+
+
+<p>To update to the new Kotlin version, make sure your IDE is updated to the latest version and <a href="https://kotlinlang.org/docs/releases.html#update-to-a-new-kotlin-version" target="_blank" rel="noopener">change the Kotlin version</a> to 2.5.0 in your build scripts.</p>
+
+
+
+<p>If you need the command-line compiler, download it from the <a href="https://github.com/JetBrains/kotlin/releases/tag/v2.5.0" target="_blank" rel="noopener">GitHub release page</a>.</p>
+
+
+
+<p><strong>If you run into any problems:</strong></p>
+
+
+
+<ul class="wp-block-list">
+<li>Find help on <a href="https://app.slack.com/client/T09229ZC6" target="_blank" rel="noopener">Slack</a> (<a href="https://surveys.jetbrains.com/s3/kotlin-slack-sign-up" target="_blank" rel="noopener">get an invite</a>).</li>
+
+
+
+<li>Report issues to our issue tracker, <a href="https://youtrack.jetbrains.com/issues/KT" target="_blank" rel="noopener">YouTrack</a>.</li>
+</ul>
+
+
+
+<div style="background-color: #f1f6fe; margin-bottom: 2px; padding: 5px; margin-right: 0%; text-align: left; min-height: px;">
+<p>Stay up to date with the latest Kotlin features! Subscribe to receive Kotlin updates by filling out the form at the bottom of this post. ⬇️</p>
+</div>
+
+
+
+<h2 class="wp-block-heading">Top issue reporters from YouTrack</h2>
+
+
+
+<p><a href="https://youtrack.jetbrains.com/issues/?q=project:%20KT,%20KTIJ%20created:%202026-05-03%20..%202026-11-02%20reporter:%20gamalik" target="_blank" rel="noopener">Andreas Malik</a> (21 issues), <a href="https://youtrack.jetbrains.com/issues/?q=project:%20KT,%20KTIJ%20created:%202026-05-03%20..%202026-11-02%20reporter:%20liutikas" target="_blank" rel="noopener">liutikas</a> (12 issues), <a href="https://youtrack.jetbrains.com/issues/?q=project:%20KT,%20KTIJ%20created:%202026-05-03%20..%202026-11-02%20reporter:%20Oliver_O" target="_blank" rel="noopener">Oliver O.</a> (12 issues), <a href="https://youtrack.jetbrains.com/issues/?q=project:%20KT,%20KTIJ%20created:%202026-05-03%20..%202026-11-02%20reporter:%20louis.cad" target="_blank" rel="noopener">Louis CAD</a> (11 issues), <a href="https://youtrack.jetbrains.com/issues/?q=project:%20KT,%20KTIJ%20created:%202026-05-03%20..%202026-11-02%20reporter:%20MukjepScarlet" target="_blank" rel="noopener">MukjepScarlet</a> (11 issues), <a href="https://youtrack.jetbrains.com/issues/?q=project:%20KT,%20KTIJ%20created:%202026-05-03%20..%202026-11-02%20reporter:%20ianbrandt" target="_blank" rel="noopener">Ian Brandt</a> (10 issues), <a href="https://youtrack.jetbrains.com/issues/?q=project:%20KT,%20KTIJ%20created:%202026-05-03%20..%202026-11-02%20reporter:%20juliamcclellan" target="_blank" rel="noopener">Julia McClellan</a> (9 issues), <a href="https://youtrack.jetbrains.com/issues/?q=project:%20KT,%20KTIJ%20created:%202026-05-03%20..%202026-11-02%20reporter:%20August829" target="_blank" rel="noopener">Yu Bao from PayPal Cyber Security Team</a> (8 issues), <a href="https://youtrack.jetbrains.com/issues/?q=project:%20KT,%20KTIJ%20created:%202026-05-03%20..%202026-11-02%20reporter:%20francesco.protopapa22" target="_blank" rel="noopener">Francesco Protopapa</a> (8 issues), <a href="https://youtrack.jetbrains.com/issues/?q=project:%20KT,%20KTIJ%20created:%202026-05-03%20..%202026-11-02%20reporter:%20rjaros" target="_blank" rel="noopener">Robert Jaros</a> (8 issues), <a href="https://youtrack.jetbrains.com/issues/?q=project:%20KT,%20KTIJ%20created:%202026-05-03%20..%202026-11-02%20reporter:%20apolo" target="_blank" rel="noopener">Pau M</a> (7 issues), <a href="https://youtrack.jetbrains.com/issues/?q=project:%20KT,%20KTIJ%20created:%202026-05-03%20..%202026-11-02%20reporter:%20jbartok" target="_blank" rel="noopener">József Bartók</a> (7 issues), <a href="https://youtrack.jetbrains.com/issues/?q=project:%20KT,%20KTIJ%20created:%202026-05-03%20..%202026-11-02%20reporter:%20troels.1" target="_blank" rel="noopener">Troels Lund</a> (7 issues), <a href="https://youtrack.jetbrains.com/issues/?q=project:%20KT,%20KTIJ%20created:%202026-05-03%20..%202026-11-02%20reporter:%20ZacSweers" target="_blank" rel="noopener">Zac Sweers</a> (7 issues), <a href="https://youtrack.jetbrains.com/issues/?q=project:%20KT,%20KTIJ%20created:%202026-05-03%20..%202026-11-02%20reporter:%20carter.jernigan" target="_blank" rel="noopener">Carter Jernigan</a> (6 issues), <a href="https://youtrack.jetbrains.com/issues/?q=project:%20KT,%20KTIJ%20created:%202026-05-03%20..%202026-11-02%20reporter:%20nagatsuka.akiya" target="_blank" rel="noopener">Dmitry Stakhov</a> (6 issues), <a href="https://youtrack.jetbrains.com/issues/?q=project:%20KT,%20KTIJ%20created:%202026-05-03%20..%202026-11-02%20reporter:%20vanniktech" target="_blank" rel="noopener">Niklas Baudy</a> (6 issues), <a href="https://youtrack.jetbrains.com/issues/?q=project:%20KT,%20KTIJ%20created:%202026-05-03%20..%202026-11-02%20reporter:%20fluxxion82" target="_blank" rel="noopener">Sterling Albury</a> (5 issues), <a href="https://youtrack.jetbrains.com/issues/?q=project:%20KT,%20KTIJ%20created:%202026-05-03%20..%202026-11-02%20reporter:%20freya022" target="_blank" rel="noopener">freya02</a> (5 issues), and <a href="https://youtrack.jetbrains.com/issues/?q=project:%20KT,%20KTIJ%20created:%202026-05-03%20..%202026-11-02%20reporter:%20mikhail.porotkin" target="_blank" rel="noopener">Mikhail Porotkin</a> (5 issues).</p>
+
+
+
+<h2 class="wp-block-heading">External contributors</h2>
+
+
+
+<p>We’d like to thank all of our contributors whose pull requests were included in this release:</p>
+
+
+
+<p><a href="https://github.com/AFH7233" target="_blank" rel="noopener">AFH7233</a>, <a href="https://github.com/anastabe" target="_blank" rel="noopener">anastabe</a>, <a href="https://github.com/autonomousapps" target="_blank" rel="noopener">autonomousapps</a>, <a href="https://github.com/bacecek" target="_blank" rel="noopener">bacecek</a>, <a href="https://github.com/christianaurichzm" target="_blank" rel="noopener">christianaurichzm</a>, <a href="https://github.com/DevSrSouza" target="_blank" rel="noopener">DevSrSouza</a>, <a href="https://github.com/dewantawsif" target="_blank" rel="noopener">dewantawsif</a>, <a href="https://github.com/findyourexit" target="_blank" rel="noopener">findyourexit</a>, <a href="https://github.com/gavr123456789" target="_blank" rel="noopener">gavr123456789</a>, <a href="https://github.com/GeorgeChernyshov" target="_blank" rel="noopener">GeorgeChernyshov</a>, <a href="https://github.com/gmjneko" target="_blank" rel="noopener">gmjneko</a>, <a href="https://github.com/GtechGovind" target="_blank" rel="noopener">GtechGovind</a>, <a href="https://github.com/gw111zz" target="_blank" rel="noopener">gw111zz</a>, <a href="https://github.com/HamidRezaLS" target="_blank" rel="noopener">HamidRezaLS</a>, <a href="https://github.com/ItsEmpa" target="_blank" rel="noopener">ItsEmpa</a>, <a href="https://github.com/kcolford" target="_blank" rel="noopener">kcolford</a>, <a href="https://github.com/linhandev" target="_blank" rel="noopener">linhandev</a>, <a href="https://github.com/lnteng" target="_blank" rel="noopener">lnteng</a>, <a href="https://github.com/loadkrnis" target="_blank" rel="noopener">loadkrnis</a>, <a href="https://github.com/marcowuethrich" target="_blank" rel="noopener">marcowuethrich</a>, <a href="https://github.com/maureenCindy" target="_blank" rel="noopener">maureenCindy</a>, <a href="https://github.com/Maxerns" target="_blank" rel="noopener">Maxerns</a>, <a href="https://github.com/minavtafreshi" target="_blank" rel="noopener">minavtafreshi</a>, <a href="https://github.com/mole828" target="_blank" rel="noopener">mole828</a>, <a href="https://github.com/monomere" target="_blank" rel="noopener">monomere</a>, <a href="https://github.com/MukjepScarlet" target="_blank" rel="noopener">MukjepScarlet</a>, <a href="https://github.com/murfel" target="_blank" rel="noopener">murfel</a>, <a href="https://github.com/napanch" target="_blank" rel="noopener">napanch</a>, <a href="https://github.com/phantom2291" target="_blank" rel="noopener">phantom2291</a>, <a href="https://github.com/Pitel" target="_blank" rel="noopener">Pitel</a>, <a href="https://github.com/reuben" target="_blank" rel="noopener">reuben</a>, <a href="https://github.com/scaventz" target="_blank" rel="noopener">scaventz</a>, <a href="https://github.com/sjrd" target="_blank" rel="noopener">sjrd</a>, <a href="https://github.com/stsspu" target="_blank" rel="noopener">stsspu</a>, <a href="https://github.com/sunnyboy33" target="_blank" rel="noopener">sunnyboy33</a>, <a href="https://github.com/tejasM17" target="_blank" rel="noopener">tejasM17</a>, <a href="https://github.com/ternbusty" target="_blank" rel="noopener">ternbusty</a>, <a href="https://github.com/tessoir" target="_blank" rel="noopener">tessoir</a>, <a href="https://github.com/ugliansky" target="_blank" rel="noopener">ugliansky</a>, <a href="https://github.com/uny" target="_blank" rel="noopener">uny</a>, <a href="https://github.com/vibingkevin" target="_blank" rel="noopener">vibingkevin</a>, <a href="https://github.com/vladd-g" target="_blank" rel="noopener">vladd-g</a>, <a href="https://github.com/wordyarc" target="_blank" rel="noopener">wordyarc</a>, <a href="https://github.com/xxfast" target="_blank" rel="noopener">xxfast</a>, <a href="https://github.com/ZacSweers" target="_blank" rel="noopener">ZacSweers</a>, and <a href="https://github.com/zoobestik" target="_blank" rel="noopener">zoobestik</a>.</p>
+
+
+
+<h2 class="wp-block-heading">Special thanks to our EAP Champions</h2>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://x.com/noraltavir">Alexander Nozik</a></li>
+
+
+
+<li><a href="https://x.com/andy_lamax">Anderson Lameck</a></li>
+
+
+
+<li><a href="https://kotlinlang.slack.com/team/U7K0W1Q67" target="_blank" rel="noopener">Asapha</a></li>
+
+
+
+<li><a href="https://github.com/BoD" target="_blank" rel="noopener">Benoit Lubek</a></li>
+
+
+
+<li><a href="https://github.com/JesusMcCloud" target="_blank" rel="noopener">Bernd Prünster</a></li>
+
+
+
+<li><a href="https://github.com/HagamosVideojuegos" target="_blank" rel="noopener">David Lopez</a></li>
+
+
+
+<li><a href="https://github.com/dayanruben" target="_blank" rel="noopener">Dayan Ruben</a></li>
+
+
+
+<li><a href="https://github.com/molikuner" target="_blank" rel="noopener">Florian Schreiber</a></li>
+
+
+
+<li><a href="https://ivan.canet.dev/" target="_blank" rel="noopener">Ivan Canet</a></li>
+
+
+
+<li><a href="https://jakewharton.com/" target="_blank" rel="noopener">Jake Wharton</a></li>
+
+
+
+<li><a href="https://www.linkedin.com/in/johannessvensson/" target="_blank" rel="noopener">Johannes Svensson</a></li>
+
+
+
+<li><a href="https://kotlinlang.slack.com/team/U03PLFM837A" target="_blank" rel="noopener">Josh Stagg</a></li>
+
+
+
+<li><a href="https://www.linkedin.com/in/lukasz-wasylkowski/" target="_blank" rel="noopener">Łukasz Wasylkowski</a></li>
+
+
+
+<li><a href="https://github.com/MohamedRejeb" target="_blank" rel="noopener">Mohamed Rejeb</a></li>
+
+
+
+<li><a href="https://github.com/Zordid" target="_blank" rel="noopener">Olaf Gottschalk</a></li>
+
+
+
+<li><a href="https://github.com/rickclephas" target="_blank" rel="noopener">Rick Clephas</a></li>
+
+
+
+<li><a href="https://github.com/rjaros" target="_blank" rel="noopener">Robert Jaros</a></li>
+
+
+
+<li><a href="https://github.com/msotho" target="_blank" rel="noopener">Sechaba Mofokeng</a></li>
+
+
+
+<li><a href="https://github.com/seregamorph" target="_blank" rel="noopener">Sergey Chernov</a></li>
+
+
+
+<li><a href="https://sterlingalbury.com/" target="_blank" rel="noopener">Sterling Albury</a></li>
+
+
+
+<li><a href="https://github.com/ychescale9" target="_blank" rel="noopener">Yang</a></li>
+
+
+
+<li><a href="https://www.linkedin.com/in/yuri-geronimus/" target="_blank" rel="noopener">Yuri Geronimus</a></li>
+
+
+
+<li><a href="https://bsky.app/profile/zacsweers.dev" target="_blank" rel="noopener">Zac Sweers</a></li>
+</ul>
+
+
+
+<h1 class="wp-block-heading">Further reading</h1>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://kotlinlang.org/docs/whatsnew25.html" target="_blank" rel="noopener">What’s new in Kotlin 2.5.0 documentation</a></li>
+
+
+
+<li><a href="https://kotlinlang.org/docs/compatibility-guide-25.html" target="_blank" rel="noopener">Kotlin 2.5.0 compatibility guide</a></li>
+
+
+
+<li><a href="https://blog.jetbrains.com/kotlin/2022/11/eap-champions/">Kotlin EAP Champions</a></li>
+</ul>
+
+
+
+<p></p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>Value classes in Kotlin 2.5.0 and beyond</title>
+		<link>https://blog.jetbrains.com/kotlin/2026/12/value-classes-in-kotlin-2-5-0-and-beyond/</link>
+		
+		<dc:creator><![CDATA[Alejandro Serrano Mena]]></dc:creator>
+		<pubDate>Wed, 02 Dec 2026 11:35:32 +0000</pubDate>
+		<featuredImage>https://blog.jetbrains.com/wp-content/uploads/2026/11/KT-social-BlogFeatured-1280x720-1-8.png</featuredImage>		<category><![CDATA[kotlin]]></category>
+		<guid isPermaLink="false">https://blog.jetbrains.com/?post_type=kotlin&#038;p=760787</guid>
+
+					<description><![CDATA[Kotlin 2.5.0 brings a long-awaited feature: full value classes! They are available in the Alpha stage, and in this blog post we’ll explain what full value classes are, how they compare to data classes, and how they connect to Project Valhalla on the JVM. Full value classes represent the next step towards ergonomic data-oriented programming [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p>Kotlin 2.5.0 brings a long-awaited feature: <strong>full value classes</strong>! They are available in the <a href="https://kotlinlang.org/docs/components-stability.html#stability-levels-explained" target="_blank" rel="noreferrer noopener">Alpha stage</a>, and in this blog post we’ll explain what full value classes are, how they compare to data classes, and how they connect to <a href="https://openjdk.org/projects/valhalla/" target="_blank" rel="noreferrer noopener">Project Valhalla</a> on the JVM.</p>
+
+
+
+<p>Full value classes represent the next step towards ergonomic data-oriented programming and immutability in Kotlin. Nowadays, entire frameworks like Jetpack Compose are built on the notion of immutable data, and once mutability is gone, a big class of concurrency bugs disappears as well. At the same time, platforms like the JVM start bringing performance improvements for immutable data.</p>
+
+
+
+<p>Full value classes are Kotlin&#8217;s answer to these trends. Our goal is to make the right thing also the most convenient thing: you write the code that is as concise as with data classes but get stronger safety guarantees and, potentially, better performance.<br></p>
+
+
+                    <div class="alert alert-warning">
+            <p><strong>Warning:</strong> Full value classes and related features are still in <a href="https://kotlinlang.org/docs/components-stability.html#stability-levels-explained" target="_blank" rel="noopener noreferrer"><strong>Alpha</strong></a>. That means they are not production-ready and breaking changes are expected. Our goal is to provide a solid ground for the community to experiment and provide feedback in realistic scenarios, before committing to the final design. Please try full value classes in your toy projects, especially if you’re using Valhalla alongside it, but maybe wait a while before deploying them.</p>
+        </div>
+    
+
+
+
+
+
+
+<h3 class="wp-block-heading">TL;DR</h3>
+
+
+
+<ul class="wp-block-list">
+<li>Full value classes are immutable classes with an unrestricted amount of primary properties.</li>
+
+
+
+<li>Full value classes are available on all platforms and JVM versions. Starting with JDK 28, Kotlin value classes can compile to JVM value classes, reaping all the performance benefits from Project Valhalla.</li>
+
+
+
+<li>Kotlin 2.5.20 and later releases will bring improved diagnostics for identity, equality, and capture of value classes.</li>
+
+
+
+<li>Value classes use name-based destructuring instead of position-based. Syntax for ergonomic updates (“a better copy”) is expected in Kotlin 2.6.0.</li>
+
+
+
+<li>Inline value classes are becoming multiplatform in Kotlin 2.5.20, under a common <code>inline</code> modifier. Unless full value classes are enabled, every value class requires the <code>inline</code> modifier or the <code>@JvmInline</code> annotation, as was already the case for the JVM.<br></li>
+</ul>
+
+
+
+<p>In this document we emphasize the distinction between full value classes and inline value classes, but in the future we shall refer to both as simply value classes.</p>
+
+
+
+<h2 class="wp-block-heading">Meet full value classes</h2>
+
+
+
+<p>From the syntax perspective, declaring a full value class looks no different than declaring a data class, except for the <code>value</code> modifier:<br></p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="kotlin" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">value class Point(val x: Double, val y: Double)
+
+value class Rectangle(val from: Point, val to: Point) {
+  init {
+    require(from.x != to.x &amp;&amp; from.y != to.y) { "This is a line!" }
+  }
+}
+</pre>
+
+
+
+<p>On the conceptual level, the main difference compared to other kinds of classes is that an instance of a value class (full or inline) is completely <strong>determined</strong> by its <strong>primary properties</strong> and nothing else. This brings an important restriction: value classes can’t have properties with backing fields outside of the primary properties. You can still add properties, they just need to be computed. For example, we can provide a <code>length</code> property to <code>Point</code> using a getter:</p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="kotlin" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">value class Point(val x: Double, val y: Double) {
+  val length: Double get() = Math.sqrt(x*x, y*y)
+}</pre>
+
+
+
+<p>We have also designed value classes to be as <strong>lean</strong> as possible. Compared to data classes, the compiler only generates code for <code>equals()</code>, <code>hashCode()</code>, and <code>toString()</code>, but not for <code>copy()</code> or <code>componentN()</code> functions.</p>
+
+
+
+<h2 class="wp-block-heading">No component and copy functions? No worries!</h2>
+
+
+
+<p>It’s true, value classes don’t have functions like <code>copy()</code> and <code>componentN()</code>. However, you can still use them just as ergonomically as data classes. We have been laying the groundwork for value classes over the previous Kotlin releases, and we’re still working on new solutions.</p>
+
+
+
+<p>Destructuring of value classes uses <a href="https://kotlinlang.org/docs/destructuring-declarations.html#name-based-destructuring" target="_blank" rel="noopener"><strong>name-based destructuring</strong></a>, which is stable in only-syntax mode from 2.5.0. Instead of using the position of primary properties, the compiler matches them by name to select the correct information.&nbsp;</p>
+
+
+
+<p>Since value classes are new to Kotlin, we enable name-based destructuring for them by default:</p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="kotlin" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">value class Rectangle(val from: Point, val to: Point) {
+  val area: Double
+    get() {
+      // name-based destructuring
+      val (x, y) = from   
+
+      // destructuring with renaming  
+      (val otherX = x, val otherY = y) = to
+      return Math.abs(x - otherX) * Math.abs(y - otherY)
+    }
+}</pre>
+
+
+
+<p>The other main operation when working with immutable data is to create a copy of existing data with some properties modified. <strong>Copy properties</strong>, our solution for ergonomic immutable data updates, are in the final design stage. The goal is to make those operations look as natural as update operations in mutable data. We plan to ship the first Alpha version in Kotlin 2.6.0.</p>
+
+
+
+<p>Given the benefits of value classes, we are working on simple migration strategies. Starting with Kotlin 2.5.20, library authors can mark an existing class with the <a href="https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0470-will-become-value.md" target="_blank" rel="noreferrer noopener"><code>@WillBecomeValue</code> annotation</a> to indicate the migration in the upcoming release. The compiler and IDE then warn you about the code that would break after migration.</p>
+
+
+
+<h2 class="wp-block-heading">What about value classes in the JVM (Valhalla)?</h2>
+
+
+
+<p>After more than a decade of work on <a href="https://openjdk.org/projects/valhalla/" target="_blank" rel="noreferrer noopener">Project Valhalla</a>, the JVM ships value classes as a preview feature in <a href="https://openjdk.org/projects/jdk/28/" target="_blank" rel="noreferrer noopener">JDK 28</a>. We designed Kotlin value classes to benefit from any performance optimizations that this and the upcoming JDK releases bring.</p>
+
+
+
+<p>However, full value classes are <strong>not limited </strong>to new JDKs. They are an integral part of the Kotlin language, and as such they’re supported on <strong>every platform</strong> where Kotlin runs, including older JDKs. That’s why there are two different compiler options related to full value classes:</p>
+
+
+
+<ul class="wp-block-list">
+<li><em><code>-Xfull-value-classes</code></em> enables the language feature.</li>
+
+
+
+<li><em><code>-Xvalhalla-value-classes</code></em> compiles Kotlin value classes into JVM value classes. JDK 28 or later is required for both compilation and execution.</li>
+</ul>
+
+
+
+<div class="wp-block-pb-accordion-item c-accordion__item js-accordion-item no-js" data-initially-open="false" data-click-to-close="true" data-auto-close="false" data-scroll="false" data-scroll-offset="0"><h3 id="at-7607870" class="c-accordion__title js-accordion-controller" role="button"><em><em>Enabling full value classes in Gradle</em></em></h3><div id="ac-7607870" class="c-accordion__content">
+<p><br><em>In order to enable these features in your project you need to add the compiler options to the <code>compilerOptions{}</code> block.</em> This is how it looks in the case of Gradle:</p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="kotlin" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">kotlin {
+  compilerOptions {
+    freeCompilerArgs.add("-Xfull-value-classes")
+  }
+}</pre>
+
+
+
+<p><em>For the Project Valhalla support, the recommended way is:</em></p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="kotlin" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">kotlin {
+  jvmToolchain {
+    languageVersion.set(JavaLanguageVersion.of(28))
+  }
+  compilerOptions {
+    freeCompilerArgs.add("-Xfull-value-classes", "-Xvalhalla-value-classes", "-Xjvm-preview")
+  }
+}
+// to execute the 'main' function
+tasks.withType&lt;JavaExec> {
+  jvmArgumentProviders.add(CommandLineArgumentProvider { listOf("--enable-preview") })
+}
+// if you also have Java files in your project
+java {
+  toolchain { languageVersion.set(JavaLanguageVersion.of(28))}
+}
+tasks.withType&lt;JavaCompile> {
+  options.compilerArgs.add("--enable-preview")
+}
+</pre>
+</div></div>
+
+
+
+<h2 class="wp-block-heading">What about other platforms?</h2>
+
+
+
+<p>Our first goal is to unlock the benefits of Valhalla, but value classes also provide optimization possibilities on other platforms. We’re investigating how to apply them in Native, JavaScript and WebAssembly. Android is a special case, since optimization of value classes depends on <a href="https://developer.android.com/topic/performance/app-optimization/enable-app-optimization" target="_blank" rel="noreferrer noopener">R8</a>.</p>
+
+
+
+<p>Value classes could also make Kotlin interop features more direct. That includes <a href="https://kotlinlang.org/docs/js-to-kotlin-interop.html" target="_blank" rel="noreferrer noopener">JavaScript</a>, <a href="https://kotlinlang.org/docs/native-swift-export.html" target="_blank" rel="noreferrer noopener">Swift Export</a>, and <a href="https://kotlinlang.org/docs/native-c-interop.html" target="_blank" rel="noreferrer noopener">C interop</a>. These improvements are on our roadmap, but aren’t delivered in Alpha.</p>
+
+
+
+<h2 class="wp-block-heading">Are <code>@JvmInline</code> value classes deprecated?</h2>
+
+
+
+<p><strong>No</strong>! In fact, we’re stabilizing them and <strong>aligning the behavior</strong> across different platforms. Starting with Kotlin 2.5.20, you can use the <code>inline</code> keyword instead of the old annotation:&nbsp;<br></p>
+
+
+
+<pre class="EnlighterJSRAW" data-enlighter-language="kotlin" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">inline value class Age(val age: Int) {
+  init { require(age >= 0) }
+}</pre>
+
+
+
+<p>For full context, you could <a href="https://kotlinlang.org/docs/inline-classes.html" target="_blank" rel="noreferrer noopener">already define value classes</a> in Kotlin. However, among other restrictions, they can have only one single property and must be marked as <code>@JvmInline</code> on the JVM. Such value classes are <strong>inlined</strong> whenever possible: at runtime they’re represented by the type of their single property.</p>
+
+
+
+<p>You might ask: “Why do you keep inlining when the runtime can optimize value classes anyway?” After an <a href="https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0468-inline-value-classes.md" target="_blank" rel="noreferrer noopener">extensive investigation</a>, it became clear that being inline is, in fact, an important characteristic. Serialization libraries, for example, treat inline classes differently. Interoperability with other platforms also needs to know exactly how instances are represented in memory.</p>
+
+
+
+<p>As a result, if full value classes aren’t enabled, it means that a value class declared in the source code must be inline. To keep full forward compatibility, the compiler now requires either <code>inline</code> or <code>@JvmInline</code> on every platform, not only on the JVM platform.</p>
+
+
+
+<h2 class="wp-block-heading">Keep value semantics safe</h2>
+
+
+
+<p>As we already mentioned, we want to make data-oriented programming easy and intuitive for Kotlin developers. But sometimes appearances can deceive, so we’re investing in better analyses to catch surprising behavior in your code early.</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Identity: </strong>Value classes <strong>don’t have an identity</strong>, they are fully described by data they wrap. This means that referential equality (<code>===</code>) and synchronization shouldn’t be used with them. In the JVM, the latter operation actually fails at runtime. The Kotlin compiler reports these mistakes before running your code.</li>
+
+
+
+<li><strong>Equality:</strong> Starting already with Kotlin 2.5.0, you can instruct the compiler to be <a href="https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0456-equals.md" target="_blank" rel="noreferrer noopener"><strong>stricter</strong> about equality</a> operations (<code>==</code> and <code>!=</code>) by using the <em><code>-Xstrict-equality-for-structural-classes</code></em>. For example, comparing&nbsp; a <code>Point</code> and a <code>Rectangle</code> produces a warning. This feature also covers data classes and enumerations, but value classes were our main motivation.</li>
+
+
+
+<li><strong>Lambda captures: </strong>Capturing value class variables is also tricky when different tasks access them concurrently. We’re working on a better analysis of <a href="https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0463-var-capture-in-escaping-lambdas.md" target="_blank" rel="noreferrer noopener">capture by lambdas</a><strong> </strong>that covers all kinds of data, with value classes being a key use case.</li>
+</ul>
+
+
+
+<h2 class="wp-block-heading">Conclusion</h2>
+
+
+
+<p>Full value classes are a great leap forward in dealing with immutable and data-oriented programming in Kotlin. The Alpha release in Kotlin 2.5.0 lays the groundwork for a set of interrelated features, including better code generation in platforms that optimize value classes (such as the JVM from JDK 28 on), and improved diagnostics for value semantics.</p>
+
+
+
+<p>The following timeline shows when each new feature mentioned in this blog post becomes available as Alpha. Further stabilization depends on community feedback.</p>
+
+
+
+<figure class="wp-block-image size-full"><img style="width:100% !important; height:auto !important; max-width:100% !important;" loading="lazy" decoding="async" src="https://blog.jetbrains.com/wp-content/uploads/2026/11/timeline3.png" alt="" class="wp-image-763399"/></figure>
+
+
+
+<p>Full value classes are a work in progress and we would like to hear from you. If you encounter any issues or want to share your feedback, let us know in <a href="https://youtrack.jetbrains.com/issues/KT" target="_blank" rel="noreferrer noopener">YouTrack</a>.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>Compose Multiplatform 1.13.0 Released</title>
+		<link>https://blog.jetbrains.com/kotlin/2026/12/compose-multiplatform-1-13-0/</link>
+		
+		<dc:creator><![CDATA[Elvira Mustafina]]></dc:creator>
+		<pubDate>Tue, 01 Dec 2026 16:35:53 +0000</pubDate>
+		<featuredImage>https://blog.jetbrains.com/wp-content/uploads/2026/12/CMP-releases-BlogFeatured-1280x720-1.png</featuredImage>		<category><![CDATA[multiplatform]]></category>
+		<category><![CDATA[releases]]></category>
+		<category><![CDATA[compose-for-desktop]]></category>
+		<category><![CDATA[compose-for-ios]]></category>
+		<category><![CDATA[compose-for-web]]></category>
+		<guid isPermaLink="false">https://blog.jetbrains.com/?post_type=kotlin&#038;p=763422</guid>
+
+					<description><![CDATA[Compose Multiplatform 1.13.0 is now available, bringing improvements to the iOS, web, and desktop development experience. Read on for the highlights: Want the complete picture? Check out What’s new in Compose Multiplatform 1.13.0 or dive into the release notes on GitHub. Get Started with Compose Multiplatform Content-based sizing in SwiftUI and UIKit Compose views embedded [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p>Compose Multiplatform 1.13.0 is now available, bringing improvements to the iOS, web, and desktop development experience. Read on for the highlights:</p>
+
+
+
+<ul class="wp-block-list">
+<li><a href="#content-based-sizing-in-swiftui-and-uikit">Content-based sizing in SwiftUI and UIKit</a></li>
+
+
+
+<li><a href="#webgl-interoperability">WebGL interoperability</a></li>
+
+
+
+<li><a href="#faster-desktop-startup-with-appcds-or-aot">Faster desktop startup with AppCDS or AOT</a></li>
+</ul>
+
+
+
+<p>Want the complete picture? Check out <a href="https://kotlinlang.org/docs/multiplatform/whats-new-compose-113.html" target="_blank" rel="noopener">What’s new in Compose Multiplatform 1.13.0</a> or dive into the <a href="https://github.com/JetBrains/compose-multiplatform/releases/tag/v1.13.0" target="_blank" rel="noopener">release notes on GitHub</a>.</p>
+
+
+
+<p align="center"><a class="ek-link jb-download-button" href="https://kotlinlang.org/docs/multiplatform/compose-multiplatform.html" target="_blank" rel="noopener"><i class="download-icon"></i>Get Started with Compose Multiplatform</a></p>
+
+
+
+<h2 class="wp-block-heading">Content-based sizing in SwiftUI and UIKit</h2>
+
+
+
+<p>Compose views embedded in SwiftUI and UIKit layouts can now report their preferred size based on available space, allowing native containers to adapt to the Compose content. You can use it for dynamic content, such as wrapping text or expanding controls, so the native layout can resize the embedded view instead of relying on fixed dimensions.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img loading="lazy" decoding="async" src="https://blog.jetbrains.com/wp-content/uploads/2026/12/content-based-sizing.png" alt="Content-based sizing for Compose Multiplatform views in SwiftUI and UIKit" class="wp-image-763446" style="width:600px; width:100% !important; height:auto !important; max-width:100% !important;"/></figure>
+
+
+
+<p>See the sizing guides for <a href="https://kotlinlang.org/docs/multiplatform/compose-swiftui-integration.html#size-compose-views-to-fit-their-content" target="_blank" rel="noopener">SwiftUI</a> and <a href="https://kotlinlang.org/docs/multiplatform/compose-uikit-integration.html#size-compose-views-to-fit-their-content" target="_blank" rel="noopener">UIKit</a>.</p>
+
+
+
+<h2 class="wp-block-heading">WebGL interoperability</h2>
+
+
+
+<p>Want to bring custom graphics, shader effects, or 3D scenes into your web app? The new experimental WebGL API lets you draw into a texture with a WebGL context shared with Compose and display the result right alongside your Compose UI – including content from JavaScript renderers such as three.js.</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img loading="lazy" decoding="async" src="https://blog.jetbrains.com/wp-content/uploads/2026/12/no-dith-2.gif" alt="WebGL interop" class="wp-image-763468" style="width:350px; width:100% !important; height:auto !important; max-width:100% !important;"/></figure>
+
+
+
+<p>Explore <a href="https://kotlinlang.org/docs/multiplatform/compose-webgl-interop.html" target="_blank" rel="noopener">WebGL interoperability</a> to learn more.</p>
+
+
+
+<h2 class="wp-block-heading">Faster desktop startup with AppCDS or AOT</h2>
+
+
+
+<p>Desktop apps can now start faster with AppCDS or ahead-of-time (AOT) caching. Depending on the selected mode, you can improve loading time on the first launch or subsequent launches, and optimize the first use of specific features.</p>
+
+
+
+<p>For example, <a href="https://kotlinlang.org/docs/multiplatform/whats-new-compose-113.html#faster-desktop-startup-with-appcds-or-aot" target="_blank" rel="noopener">benchmarks on a small demo application</a> showed that the <code>AotPrebuild</code> mode made cold starts up to 4.8× faster. Enable it with the <code>aot {}</code> block in your <code>build.gradle.kts</code> file:</p>
+
+
+
+<pre class="EnlighterJSRAW EnlighterJSRAW" data-enlighter-language="kotlin" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">import org.jetbrains.compose.desktop.application.dsl.AotMode
+
+compose.desktop {
+    application {
+        buildTypes.release.aot {
+            mode = AotMode.AotPrebuild
+        }
+    }
+}
+</pre>
+
+
+
+<p>Learn more about <a href="https://kotlinlang.org/docs/multiplatform/compose-native-distribution.html#improving-startup-time-with-appcds-and-aot" target="_blank" rel="noopener">improving startup time with AppCDS and AOT</a>.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<p>Compose Multiplatform 1.13.0 also brings updates from <a href="https://developer.android.com/blog/posts/jetpack-compose-november-2026-release" target="_blank" rel="noopener">Jetpack Compose 1.13</a>, including the move to the state-based <code>BasicTextField</code>, stable <code>FlexBox</code>, <code>Grid</code>, and <code>LazyLayoutCacheWindow</code> APIs.</p>
+
+
+
+<p>Ready to give it a try? Update your dependencies, explore the new APIs, and let us know what you think about Compose Multiplatform 1.13.0!</p>
+
+
+
+<p>For everything that didn’t make it into this post, head over to <a href="https://kotlinlang.org/docs/multiplatform/whats-new-compose-113.html" target="_blank" rel="noopener">What’s new in Compose Multiplatform 1.13.0</a> or the <a href="https://github.com/JetBrains/compose-multiplatform/releases/tag/v1.13.0" target="_blank" rel="noopener">full release notes</a>.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>Kodee’s Kotlin Roundup: Build Your Next App With One Prompt, a New Coroutines Course, and Kotlin on LinkedIn</title>
+		<link>https://blog.jetbrains.com/kotlin/2026/11/kodee-s-kotlin-roundup-build-your-next-app-with-one-prompt-a-new-coroutines-course-and-kotlin-on-linkedin/</link>
+		
+		<dc:creator><![CDATA[Kodee]]></dc:creator>
+		<pubDate>Mon, 30 Nov 2026 16:05:02 +0000</pubDate>
+		<featuredImage>https://blog.jetbrains.com/wp-content/uploads/2026/11/KT-social-BlogFeatured-1280x720-1-7.png</featuredImage>		<category><![CDATA[kotlin]]></category>
+		<category><![CDATA[kotlin-roundup]]></category>
+		<guid isPermaLink="false">https://blog.jetbrains.com/?post_type=kotlin&#038;p=762861</guid>
+
+					<description><![CDATA[Hi everyone! Got an app idea you’ve been wanting to bring to life? This month, I’ve got something exciting to show you: how to get started with a multiplatform app using just one prompt! We’ll also explore what’s new in the Kotlin Toolchain 0.14, dive into a free 4-hour Kotlin Coroutines course, and say hello [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p>Hi everyone! Got an app idea you’ve been wanting to bring to life? This month, I’ve got something exciting to show you: <a href="https://kotlinlang.org/lp/multiplatform-startups/" target="_blank" rel="noreferrer noopener">how to get started with a multiplatform app using just one prompt</a>! We’ll also explore what’s new in the Kotlin Toolchain 0.14, dive into a free 4-hour Kotlin Coroutines course, and say hello to Kotlin on LinkedIn. Plus, there are updates from Kotlin 2.5.0-RC2 and Exposed, and we’ll get ready to put our Kotlin skills to the test with Advent of Code 2026. Ready? Let’s dive in!</p>
+
+
+            <div class="newsletter">
+                            <h2>Kodee-approved spotlight</h2>
+                                                            <article class="newsletter__post">
+                                                                                    <img style="width:100% !important; height:auto !important; max-width:100% !important;" decoding="async" class="newsletter__post-img" src="https://blog.jetbrains.com/wp-content/uploads/2026/11/image-hd-1.jpg" alt="">
+                                                                            <div class="newsletter__post-text">
+                                                            <h3>From app idea to TestFlight with an AI coding agent</h3>
+                                                        <p>Sebastian Aigner starts with an app idea and a prompt. In this three-minute demo, he shows how he works with a coding agent to build a mobile app with Kotlin Multiplatform and the Kotlin Toolchain, from setting up the project to publishing the app on TestFlight.</p>
+<p><a href="https://www.youtube.com/watch?v=zsnSF5vqFr8" target="_blank" rel="noopener">Watch the demo</a></p>
+<p>Have an app idea of your own?</p>
+                                                            <a href="https://kotlinlang.org/lp/multiplatform-startups/#start" class="btn" target="_blank" rel="noopener">Explore our new Kotlin Multiplatform page for startups</a>
+                                                    </div>
+                    </article>
+                                    <article class="newsletter__post">
+                                                                                    <img style="width:100% !important; height:auto !important; max-width:100% !important;" decoding="async" class="newsletter__post-img" src="https://blog.jetbrains.com/wp-content/uploads/2026/11/KT-social-BlogFeatured-1280x720-1-2.png" alt="">
+                                                                            <div class="newsletter__post-text">
+                                                            <h3>Kotlin Toolchain 0.14: iOS publishing and AI agents</h3>
+                                                        <p>Kotlin Toolchain 0.14 brings simpler iOS publishing to TestFlight with a single command, easier agent setup with MCP configuration, AGENTS.md, and Kotlin agent skills, and faster dependency resolution – over three times faster in our team&#8217;s test. Spend less time on setup and more time building your app.</p>
+                                                            <a href="https://blog.jetbrains.com/kotlin/2026/11/kotlin-toolchain-0-14-agentic-development-and-ios-publishing/" class="btn" target="_blank">See what’s new in the Kotlin Toolchain 0.14</a>
+                                                    </div>
+                    </article>
+                                    <article class="newsletter__post">
+                                                                                    <img style="width:100% !important; height:auto !important; max-width:100% !important;" decoding="async" class="newsletter__post-img" src="https://blog.jetbrains.com/wp-content/uploads/2026/11/image-hd.jpg" alt="">
+                                                                            <div class="newsletter__post-text">
+                                                            <h3>Kotlin Coroutines: Full 4-hour course</h3>
+                                                        <p>Want to go beyond just using suspend functions? Sebastian&#8217;s new Kotlin Coroutines course is now on YouTube. It takes you from the basics to structured concurrency, cancellation, error handling, and flows, with hands-on examples along the way. Whether you’re just starting out or want a refresher, there’s plenty to learn. And yes, the full course is free!</p>
+                                                            <a href="https://youtu.be/2kkvXR-J45E" class="btn" target="_blank" rel="noopener">Watch the full Kotlin Coroutines course</a>
+                                                    </div>
+                    </article>
+                                    <article class="newsletter__post">
+                                                                                    <img style="width:100% !important; height:auto !important; max-width:100% !important;" decoding="async" class="newsletter__post-img" src="https://blog.jetbrains.com/wp-content/uploads/2026/11/KT-social-BlogFeatured-1280x720-1-6.png" alt="Advent of Code 2026">
+                                                                            <div class="newsletter__post-text">
+                                                            <h3>Advent of Code 2026: ’Tis the season to code in Kotlin</h3>
+                                                        <p>Ready for some festive coding challenges? Advent of Code is back! It’s a great opportunity to sharpen your Kotlin skills, explore new language features, and solve fun programming puzzles alongside the community. Happy coding 🎄</p>
+                                                            <a href="https://blog.jetbrains.com/kotlin/2026/11/advent-of-code-2026-in-kotlin/" class="btn" target="_blank">Join Advent of Code with Kotlin</a>
+                                                    </div>
+                    </article>
+                                    <article class="newsletter__post">
+                                                                                    <img style="width:100% !important; height:auto !important; max-width:100% !important;" decoding="async" class="newsletter__post-img" src="https://blog.jetbrains.com/wp-content/uploads/2026/11/kotlinnewlinkedin.png" alt="">
+                                                                            <div class="newsletter__post-text">
+                                                            <h3>Kotlin is on LinkedIn</h3>
+                                                        <p>It took us 15 years, but we’ve made it to LinkedIn! Kotlin now has a dedicated page for news and releases, stories from developers and companies building with Kotlin, community programs, grants, contests, and KotlinConf updates. Whether you work with mobile, backend, web, or multiplatform, come join the conversation. I’d love to see you there 💜</p>
+                                                            <a href="https://www.linkedin.com/showcase/kotlin-by-jetbrains/" class="btn" target="_blank" rel="noopener">Follow Kotlin on LinkedIn</a>
+                                                    </div>
+                    </article>
+                                    <article class="newsletter__post">
+                                                                                    <img style="width:100% !important; height:auto !important; max-width:100% !important;" decoding="async" class="newsletter__post-img" src="https://blog.jetbrains.com/wp-content/uploads/2026/11/Kotlin-Blog-featured-cover-1280-720.png" alt="">
+                                                                            <div class="newsletter__post-text">
+                                                            <h3>The Kotlin Security Newsletter is here</h3>
+                                                        <p>Wondering which Kotlin security fixes apply to your project? The Kotlin team is starting a free digest with recent fixes, affected versions, and relevant dependency updates.</p>
+                                                            <a href="https://kotl.in/security-newsletter-kodee" class="btn" target="_blank" rel="noopener">Subscribe to the Kotlin Security Newsletter</a>
+                                                    </div>
+                    </article>
+                                    <article class="newsletter__post">
+                                                                                    <img style="width:100% !important; height:auto !important; max-width:100% !important;" decoding="async" class="newsletter__post-img" src="https://blog.jetbrains.com/wp-content/uploads/2026/11/DSGN-26813-1920x1080-1.png" alt="Kotlin Benchmark 2.0">
+                                                                            <div class="newsletter__post-text">
+                                                            <h3>Kotlin Benchmark 2.0: Testing AI on real-world code</h3>
+                                                        <p>Curious how your favorite AI coding agent handles tougher Kotlin tasks? I’ve got some fresh results for you. Kotlin Benchmark 2.0 brings 100 real-world tasks from open-source and private repositories, stricter evaluation rules, and a wider variety of Kotlin challenges. You can also compare new models and see how much it costs to solve tasks. Who comes out on top this time?</p>
+                                                            <a href="https://blog.jetbrains.com/kotlin/2026/11/kotlin-benchmark-2-0-how-ai-coding-agents-handle-harder-tasks-and-closed-source-code/" class="btn">Explore the Kotlin Benchmark 2.0 results</a>
+                                                    </div>
+                    </article>
+                                    <article class="newsletter__post">
+                                                                                    <img style="width:100% !important; height:auto !important; max-width:100% !important;" decoding="async" class="newsletter__post-img" src="https://blog.jetbrains.com/wp-content/uploads/2026/11/kotlin-releases-updates.webp" alt="">
+                                                                            <div class="newsletter__post-text">
+                                                            <h3>Kotlin 2.5.0-RC2 is here</h3>
+                                                        <p>Kotlin 2.5.0 is getting closer to its stable release! The second release candidate brings stable name-based destructuring in only-syntax mode, an unused return value checker, improved compile-time constants, and Java 28 support. Other highlights include Swift export in Beta with a new DSL, experimental standard library additions, a new publication format for multiplatform libraries, and support for the ES2020 target in Kotlin/JS. Give it a try and tell us what you think.</p>
+                                                            <a href="https://kotlinlang.org/docs/whatsnew-eap.html" class="btn" target="_blank" rel="noopener">Check out Kotlin 2.5.0-RC2</a>
+                                                    </div>
+                    </article>
+                                    <article class="newsletter__post">
+                                                                                    <img style="width:100% !important; height:auto !important; max-width:100% !important;" decoding="async" class="newsletter__post-img" src="https://blog.jetbrains.com/wp-content/uploads/2026/11/EXP-Twitter_Facebook_LinkedIn-1200x675-1.png" alt="">
+                                                                            <div class="newsletter__post-text">
+                                                            <h3>Exposed has a dedicated What’s New page</h3>
+                                                        <p>There’s now one place to catch up on what’s changing in Exposed! Its first dedicated What’s New page covers version 1.6.0, including experimental R2DBC support for DAO, tableless SELECT queries, and .nonNullTransform(). If you’re moving from JDBC DAO to R2DBC DAO, there’s a <a href="https://www.jetbrains.com/help/exposed/migrating-from-jdbc-to-r2dbc-dao.html" target="_blank" rel="noopener">new migration guide</a> to help you along the way.</p>
+                                                            <a href="https://www.jetbrains.com/help/exposed/whats-new-160.html" class="btn" target="_blank" rel="noopener">Explore Exposed’s What’s New page</a>
+                                                    </div>
+                    </article>
+                                    </div>
+    
+
+
+<h2 class="wp-block-heading">Where you can learn more</h2>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://kotlinlang.org/docs/multiplatform/whats-new-compose-113.html" target="_blank" rel="noreferrer noopener">Compose Multiplatform 1.13.0-rc01: What’s new</a></li>
+
+
+
+<li><a href="https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0394-jvm-expose-boxed.md" target="_blank" rel="noreferrer noopener">Kotlin value classes: Easier Java interoperability with @JvmExposeBoxed</a></li>
+
+
+
+<li><a href="https://inkwell.genhttp.run/#/a/kronos-ultra-fast-tcp-applications-for-the-kotlin-language" target="_blank" rel="noreferrer noopener">Building high-performance servers with Kotlin coroutines and io_uring</a></li>
+
+
+
+<li><a href="https://blog.insert-koin.io/koin-skills-koin-the-right-way-with-your-agent-4fe1b49d511c" target="_blank" rel="noreferrer noopener">Koin Skills: Koin the right way with your AI agent</a></li>
+
+
+
+<li><a href="https://kotlinfoundation.org/news/grants-program-winners-26/" target="_blank" rel="noreferrer noopener">Kotlin Foundation Grants Program: Meet the 2026 winners</a></li>
+
+
+
+<li><a href="https://kotlinconf.com/contest/" target="_blank" rel="noreferrer noopener">Kotlin Multiplatform Contest: Win a trip to KotlinConf 2027</a></li>
+
+
+
+<li><a href="https://blog.jetbrains.com/kotlin/2026/11/kotlin-heroes-episode-15-anniversary-edition/" target="_blank" rel="noreferrer noopener">Kotlin Heroes: Episode 15 – Anniversary Edition</a></li>
+</ul>
+
+
+
+<h2 class="wp-block-heading"><strong>YouTube highlights</strong></h2>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://www.youtube.com/watch?v=N9oRJj7516M" target="_blank" rel="noreferrer noopener">KMP Contest Winners | KotlinConfersations 2026</a></li>
+
+
+
+<li><a href="https://www.youtube.com/watch?v=jXpGFIt7AgQ" target="_blank" rel="noreferrer noopener">Inside Airbnb&#8217;s UI Motion Architecture | KotlinConfersations</a></li>
+
+
+
+<li><a href="https://www.youtube.com/watch?v=1KC5MEM2-U4" target="_blank" rel="noreferrer noopener">Can Kotlin Handle Low-Latency Audio? | Phil Burk</a></li>
+
+
+
+<li><a href="https://www.youtube.com/watch?v=mQqwAmQBkss" target="_blank" rel="noreferrer noopener">Inside Kotlin&#8217;s Language Design | KotlinConfersations</a></li>
+
+
+
+<li><a href="https://www.youtube.com/watch?v=U0HJBXSLHLY" target="_blank" rel="noreferrer noopener">Spring WebFlux | Add Kotlin Coroutines to an Existing Java App | Hands-On Demo</a></li>
+</ul>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>Introducing the Kotlin Security Newsletter</title>
+		<link>https://blog.jetbrains.com/kotlin/2026/11/introducing-the-kotlin-security-newsletter/</link>
+		
+		<dc:creator><![CDATA[Alina Dolgikh]]></dc:creator>
+		<pubDate>Fri, 27 Nov 2026 13:56:11 +0000</pubDate>
+		<featuredImage>https://blog.jetbrains.com/wp-content/uploads/2026/11/Kotlin-Blog-featured-cover-1280-720.png</featuredImage>		<product ><![CDATA[security]]></product>
+		<category><![CDATA[kotlin]]></category>
+		<category><![CDATA[news]]></category>
+		<category><![CDATA[security]]></category>
+		<guid isPermaLink="false">https://blog.jetbrains.com/?post_type=kotlin&#038;p=761896</guid>
+
+					<description><![CDATA[Today, we&#8217;re launching the Kotlin Security Newsletter, a single place where you can track security fixes across Kotlin and its ecosystem. We&#8217;ll collect recent security fixes across the projects we cover in one digest, publish it on our blog, and send it to your inbox, so you don&#8217;t have to follow each Kotlin library or [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p>Today, we&#8217;re launching the Kotlin Security Newsletter, a single place where you can track security fixes across Kotlin and its ecosystem. We&#8217;ll collect recent security fixes across the projects we cover in one digest, publish it on our blog, and send it to your inbox, so you don&#8217;t have to follow each Kotlin library or tool update separately. We will also include broader ecosystem security news if it affects Kotlin applications.</p>
+
+
+
+<p>The newsletter covers topics relevant to Android, server-side, and Kotlin Multiplatform development. We aim to publish about once a month, when there’s something to share.</p>
+
+
+
+<p align="center"><a class="ek-link jb-download-button" href="https://kotlinlang.org/security-newsletter/?utm_source=kotlin-blog&#038;utm_medium=referral&#038;utm_campaign=kotlin-security-newsletter&#038;utm_content=signup-cta" target="_blank" rel="noopener"><i class="download-icon"></i>Subscribe to the Kotlin Security Newsletter</a></p>
+
+
+
+<h2 class="wp-block-heading">Why it matters now</h2>
+
+
+
+<p>You probably noticed more security updates than usual this year. One of the latest examples is the quarterly OpenJDK update published in October 2026. It lists <a href="https://openjdk.org/groups/vulnerability/advisories/2026-10-20" target="_blank" rel="noreferrer noopener">54 fixed vulnerabilities</a>, which is three times as many as any previous update since OpenJDK started publishing them in 2019.</p>
+
+
+
+<figure class="wp-block-image size-full"><img style="width:100% !important; height:auto !important; max-width:100% !important;" loading="lazy" decoding="async" src="https://blog.jetbrains.com/wp-content/uploads/2026/11/image-76.png" alt="" class="wp-image-761897"/></figure>
+
+
+
+<p>These days, security research is moving faster across the industry, and AI tools help researchers find issues in widely used code. Finding and fixing more issues is a good thing, but it also means more updates for your team to track, assess, and apply.</p>
+
+
+
+<p>The Kotlin team sees exactly the same trend. So far this year, we&#8217;ve published <a href="https://www.jetbrains.com/privacy-security/issues-fixed/" target="_blank" rel="noreferrer noopener">10 security fixes</a> for Kotlin, Ktor, Exposed, and the kotlinx libraries, compared with one in each of the previous two years. Most of them came from security researcher reports. Some fixes are in backend code, such as the Ktor server and Exposed. Others are in Kotlin&#8217;s build tooling and in libraries that many Android and Kotlin Multiplatform apps rely on, such as the Ktor client and kotlinx.serialization.</p>
+
+
+
+<p>Earlier this year, we introduced a security support policy for the Kotlin standard library on the JVM. Since Kotlin 2.4.0, each release line of the Kotlin standard library for the JVM gets <a href="https://blog.jetbrains.com/kotlin/2026/05/security-support-policy-for-the-kotlin-standard-library/" target="_blank" rel="noreferrer noopener">security fixes for 18 months</a>. The newsletter is the next step in that work.</p>
+
+
+
+<h2 class="wp-block-heading">What&#8217;s in each digest</h2>
+
+
+
+<p>Here’s what you’ll find in the digest:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Security fixes in Kotlin and its ecosystem.</strong> This includes Kotlin itself, the kotlinx libraries, Compose Multiplatform, Ktor, and Exposed. For each fix, you&#8217;ll see the affected and fixed versions, with a link to the details.</li>
+
+
+
+<li><strong>Security news from the wider ecosystem. </strong>We may highlight vulnerabilities that affect Kotlin applications. When we do, we’ll explain what’s affected and link to any available fixes or workarounds.</li>
+
+
+
+<li><strong>Occasional Kotlin security events.</strong> We’re planning to organize online or in-person sessions for the community. We will share invitations in the digest, including the topic and how to join.</li>
+</ul>
+
+
+
+<p>We&#8217;ll keep each digest short and focused on what you may need to act on. If a month has no new fixes, we&#8217;ll wait until there&#8217;s something to share.</p>
+
+
+
+<figure class="wp-block-image size-full"><a href="https://kotlinlang.org/security-newsletter/?utm_source=kotlin-blog&amp;utm_medium=referral&amp;utm_campaign=kotlin-security-newsletter&amp;utm_content=signup-cta" target="_blank" rel=" noreferrer noopener"><img style="width:100% !important; height:auto !important; max-width:100% !important;" loading="lazy" decoding="async" src="https://blog.jetbrains.com/wp-content/uploads/2026/11/1360-336-1.png" alt="" class="wp-image-762007"/></a></figure>
+
+
+
+<h2 class="wp-block-heading">Found a vulnerability? Tell us</h2>
+
+
+
+<p>If you find a security issue in Kotlin or one of its libraries, please follow our <a href="https://kotlinlang.org/docs/security.html" target="_blank" rel="noreferrer noopener">security reporting guidelines</a>. We always want to hear about security issues you find in Kotlin and its libraries. To report one, create a ticket in the <a href="https://youtrack.jetbrains.com/newIssue?project=KT&amp;c=Type%20Security%20Problem" target="_blank" rel="noreferrer noopener">Kotlin issue tracker</a> with the Security Problem type, which limits who can see it. You can also email security@jetbrains.com.</p>
+
+
+
+<p>Please include steps to reproduce the issue and coordinate any public disclosure with us. We also ask that you confirm AI-assisted findings manually before reporting them. The <a href="https://www.jetbrains.com/legal/docs/terms/coordinated-disclosure/" target="_blank" rel="noreferrer noopener">JetBrains Coordinated Disclosure Policy</a> explains how we handle reports and publish fixes.</p>
+
+
+
+<p>Thank you to everyone who reported security issues to us this year!</p>
+
+
+
+<p></p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>Advent of Code 2026: ’Tis the Season to Code in Kotlin</title>
+		<link>https://blog.jetbrains.com/kotlin/2026/11/advent-of-code-2026-in-kotlin/</link>
+		
+		<dc:creator><![CDATA[Ksenia Shneyveys]]></dc:creator>
+		<pubDate>Thu, 26 Nov 2026 22:35:00 +0000</pubDate>
+		<featuredImage>https://blog.jetbrains.com/wp-content/uploads/2026/11/KT-social-BlogFeatured-1280x720-1-6.png</featuredImage>		<category><![CDATA[education]]></category>
+		<category><![CDATA[news]]></category>
+		<category><![CDATA[advent-of-code]]></category>
+		<guid isPermaLink="false">https://blog.jetbrains.com/?post_type=kotlin&#038;p=761744</guid>
+
+					<description><![CDATA[December is almost here, and so is one of our favorite coding traditions! We’re excited to take part in Advent of Code once again and invite you to join us for another season of festive puzzles, clever Kotlin solutions, and friendly competition. Advent of Code is a great opportunity to learn something new and have [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p>December is almost here, and so is one of our favorite coding traditions! We’re excited to take part in Advent of Code once again and invite you to join us for another season of festive puzzles, clever Kotlin solutions, and friendly competition.</p>
+
+
+
+<p>Advent of Code is a great opportunity to learn something new and have fun along the way. Here’s what’s planned for this year:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Four days of <a href="https://youtube.com/playlist?list=PLaREJ9wqJKLI&amp;si=COOVxJdb0ZRrxxBC" target="_blank" rel="noreferrer noopener">livestreams</a> (December 1–4) with Kotlin Developer Advocate Sebastian Aigner and special guests from the Kotlin team and community, exploring different approaches to solving the puzzles.</li>
+
+
+
+<li>A welcoming community in <a href="https://slack-chats.kotlinlang.org/c/advent-of-code" target="_blank" rel="noreferrer noopener">Kotlinlang Slack</a>, where you can exchange ideas, share solutions, and help each other out.</li>
+
+
+
+<li>Kotlin leaderboards and exclusive prizes for the top performer, a randomly selected participant, and an outstanding community contributor</li>
+</ul>
+
+
+
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+<iframe loading="lazy" src="https://www.youtube.com/embed/Z2kajEnLf3k?list=PLaREJ9wqJKLI" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div></figure>
+
+
+
+<h2 class="wp-block-heading">Four days of festive coding, live</h2>
+
+
+
+<p>From December 1 to 4, join Sebastian and a different guest each day as they work through the Advent of Code puzzles in Kotlin.</p>
+
+
+
+<p>Discover new ways to use Kotlin’s features, explore alternative solutions, pick up a few tricks, and join the conversation on Slack!</p>
+
+
+
+<p>Join the <em>#advent-of-code</em> channel in <a href="https://slack-chats.kotlinlang.org/c/advent-of-code" target="_blank" rel="noreferrer noopener">Kotlinlang Slack</a>.</p>
+
+
+
+<h2 class="wp-block-heading">Join the Kotlin community and leaderboards</h2>
+
+
+
+<p>If you enjoy a bit of friendly competition, join one of our Kotlin leaderboards on adventofcode.com. Go to the <em>Leaderboard</em> section of your Advent of Code profile and enter one of the following codes:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Leaderboard 1: 2553782-ea9e5df5</li>
+
+
+
+<li>Leaderboard 2: 2553918-5c580ce9</li>
+
+
+
+<li>Leaderboard 3: 3240094-10740dfa</li>
+</ul>
+
+
+
+<p>Please join only one leaderboard to leave room for other participants.</p>
+
+
+
+<h2 class="wp-block-heading">How to win prizes</h2>
+
+
+
+<p>This year, we’ll once again be rewarding participants for their problem-solving skills, a little bit of luck, and their contributions to the Kotlin community.</p>
+
+
+
+<p>For a chance to win exclusive Kotlin prizes:</p>
+
+
+
+<ol class="wp-block-list">
+<li>Solve at least three Advent of Code 2026 puzzles in Kotlin without using AI.</li>
+
+
+
+<li>Publish your solutions on GitHub and add the <code>aoc-2026-in-kotlin</code> topic to your repository.</li>
+
+
+
+<li>Make sure we can contact you through your GitHub profile by including an email address, X handle, or Bluesky handle.</li>
+</ol>
+
+
+
+<p>To add the topic, open your GitHub repository, go to the <em>About</em> section, click the gear icon, and enter <code>aoc-2026-in-kotlin</code> in the <em>Topics</em> field.</p>
+
+
+
+<p>You don’t have to be the fastest to win a prize. We’ll also recognize randomly selected participants and community members who make Advent of Code in Kotlin a welcoming and supportive experience.</p>
+
+
+
+<h2 class="wp-block-heading">Enjoy the challenge – Solve it yourself</h2>
+
+
+
+<p>Anyone can generate a quick solution now, but there’s still something especially rewarding about figuring things out yourself.</p>
+
+
+
+<p>As the Advent of Code creator puts it:</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p><em>                If you send a friend to the gym on your behalf, would you expect to get stronger?</em></p>
+</blockquote>
+
+
+
+<h2 class="wp-block-heading">Get ready to code</h2>
+
+
+
+<p>Here are a few resources to help you get started:</p>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://github.com/kotlin-hands-on/advent-of-code-kotlin-template" target="_blank" rel="noreferrer noopener">Advent of Code Kotlin template</a>.</li>
+
+
+
+<li><a href="https://blog.jetbrains.com/kotlin/2024/11/advent-of-code-2024-in-kotlin/#template" target="_blank" rel="noreferrer noopener">Instructions on how to use the template</a>.</li>
+
+
+
+<li><a href="https://kotlinlang.org/docs/advent-of-code.html" target="_blank" rel="noreferrer noopener">Advent of Code in Kotlin solutions from previous years</a>.</li>
+</ul>
+
+
+
+<p>Happy coding, and see you on December 1!</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>Kotlin Heroes: Episode 15 – Anniversary Edition</title>
+		<link>https://blog.jetbrains.com/kotlin/2026/11/kotlin-heroes-episode-15-anniversary-edition/</link>
+		
+		<dc:creator><![CDATA[Ksenia Shneyveys]]></dc:creator>
+		<pubDate>Wed, 25 Nov 2026 17:30:19 +0000</pubDate>
+		<featuredImage>https://blog.jetbrains.com/wp-content/uploads/2026/11/Component-1-1.png</featuredImage>		<category><![CDATA[education]]></category>
+		<category><![CDATA[news]]></category>
+		<category><![CDATA[kotlin-heroes]]></category>
+		<guid isPermaLink="false">https://blog.jetbrains.com/?post_type=kotlin&#038;p=761144</guid>
+
+					<description><![CDATA[Kotlin turned 15 this year, and we’re celebrating with the 15th episode of Kotlin Heroes! 💜 Kotlin Heroes is a series of online programming contests, where participants solve algorithmic problems using Kotlin. Whether you&#8217;re new to the language or an experienced programmer, it&#8217;s a chance to practice your Kotlin skills, challenge yourself, and have some [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p>Kotlin turned 15 this year, and we’re celebrating with the <a href="https://codeforces.com/contests/2286,2282" target="_blank" rel="noreferrer noopener">15th episode of Kotlin Heroes</a>! 💜</p>
+
+
+
+<p>Kotlin Heroes is a series of online programming contests, where participants solve algorithmic problems using Kotlin. Whether you&#8217;re new to the language or an experienced programmer, it&#8217;s a chance to practice your Kotlin skills, challenge yourself, and have some fun along the way.</p>
+
+
+
+<p>Over the past 14 episodes, Kotlin Heroes has attracted nearly 190,000 registrations across practice rounds and contests. A big thank-you to everyone who&#8217;s been part of this journey!</p>
+
+
+
+<p>The next contest takes place on <strong>December 8, 2026</strong>, and the practice round will open on <strong>December 1, 2026</strong>. Join us for this anniversary edition and get a chance to win an exclusive Kotlin Heroes anniversary T-shirt!</p>
+
+
+
+<p align="center"><a class="ek-link jb-download-button" href="https://codeforces.com/contests/2286,2282" target="_blank" rel="noopener"><i class="download-icon"></i>Join Kotlin Heroes: Episode 15</a></p>
+
+
+
+<h2 class="wp-block-heading">How it works</h2>
+
+
+
+<ul class="wp-block-list">
+<li>Warm up in the practice round. Get familiar with the contest format, solve training problems, and use available hints and solutions whenever you need help.</li>
+
+
+
+<li>Compete on December 8. You&#8217;ll have 2 hours and 30 minutes to tackle problems ranging from beginner-friendly tasks to challenges for experienced competitive programmers.</li>
+
+
+
+<li>Win prizes! Top participants will receive cash prizes and exclusive anniversary T-shirts. Plus, everyone who solves at least one problem in the main contest has a chance to win a T-shirt in the raffle.</li>
+</ul>
+
+
+
+<h2 class="wp-block-heading">Why join?</h2>
+
+
+
+<p>Learning a new programming language is a valuable skill, and one of the best ways to improve is to solve problems yourself.</p>
+
+
+
+<p>With AI becoming part of everyday programming, Kotlin Heroes is an opportunity to celebrate human problem-solving, challenge yourself, and discover what you can accomplish with Kotlin!</p>
+
+
+
+<h2 class="wp-block-heading">Prizes</h2>
+
+
+
+<p>You don&#8217;t have to finish at the top of the leaderboard to win something!</p>
+
+
+
+<ul class="wp-block-list">
+<li>🥇 1st place: $512</li>
+
+
+
+<li>🥈 2nd place: $256</li>
+
+
+
+<li>🥉 3rd place: $128</li>
+
+
+
+<li>🎽 Top 50 participants: Exclusive Kotlin Heroes 15th anniversary T-shirts</li>
+
+
+
+<li>🎁 50 additional anniversary T-shirts: Raffled among participants who solve at least one problem</li>
+</ul>
+
+
+
+<h2 class="wp-block-heading">Get ready for the contest</h2>
+
+
+
+<ul class="wp-block-list">
+<li>Watch our<a href="https://www.youtube.com/playlist?list=PLlFc5cFwUnmyQA0l15nAfE1-pnu6fSvvG" target="_blank" rel="noreferrer noopener"> Kotlin in Competitive Programming playlist</a> for tips from experienced competitive programmers.</li>
+
+
+
+<li>Read the<a href="https://kotlinlang.org/docs/competitive-programming.html" target="_blank" rel="noreferrer noopener"> Kotlin competitive programming tutorial</a>.</li>
+
+
+
+<li>Explore previous Kotlin Heroes contest solutions, including<a href="https://codeforces.com/contests/2087,2088" target="_blank" rel="noreferrer noopener"> Episode 12</a>,<a href="https://codeforces.com/contests/2141,2142" target="_blank" rel="noreferrer noopener"> Episode 13</a>, and<a href="https://codeforces.com/contests/2198,2199" target="_blank" rel="noreferrer noopener"> Episode 14</a>.</li>
+</ul>
+
+
+
+<p>A note on fair play: Kotlin Heroes is about testing your own problem-solving skills. AI-assisted problem solving is restricted during the main contest, so please review the<a href="https://codeforces.com/blog/entry/133941" target="_blank" rel="noreferrer noopener"> Codeforces AI usage rules</a> before participating. Let&#8217;s keep the competition fair and enjoyable for everyone!</p>
+
+
+
+<p align="center"><a class="ek-link jb-download-button" href="https://codeforces.com/contests/2286,2282" target="_blank" rel="noopener"><i class="download-icon"></i>Register for Kotlin Heroes: Episode 15</a></p>
+
+
+
+<p>See you on December 8, and good luck!</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+	</channel>
+</rss>

@@ -1,0 +1,11 @@
+{
+  "id": "e29619b6bbeb1a9a359c3aed",
+  "title": "使用 PGPony 生成和使用后量子 OpenPGP 密钥对",
+  "summary": "免责声明：我不建议将 PGPony 作为使用和管理密钥对的唯一工具。目前有用户报告称，在导出并重新导入自己的私钥和／或公钥证书后，私钥可能会丢失；我的一位朋友也遇到了这个问题。此外，PGPony 目前尚不支持我的公钥所使用的 SLH-DSA，因此你无法使用 PGPony 验证由我的 OpenPGP 密钥生成的签名。如果你需要在手机上进行相关操作，我更推荐使用 Termux 上的 Sequoia-PGP，而不是 PGPony。如果你已经在使用 Termux，并且希望实现应用隔离，可以使用 Android 的私密空间，或者 Shelter、Insular 等应用。 本文将介绍如何使用 PGPony 生成和使用混合后量子 OpenPGP 密钥对。 生成并配置密钥对 首先，从 F-Droid 安装 PGPony。 按…",
+  "content": "<p><strong>免责声明：我不建议将 PGPony 作为使用和管理密钥对的唯一工具。目前有用户报告称，在导出并重新导入自己的私钥和／或公钥证书后，私钥可能会丢失；我的一位朋友也遇到了这个问题。此外，PGPony 目前尚不支持我的公钥所使用的 SLH-DSA，因此你无法使用 PGPony 验证由我的 OpenPGP 密钥生成的签名。如果你需要在手机上进行相关操作，我更推荐使用 Termux 上的 Sequoia-PGP，而不是 PGPony。如果你已经在使用 Termux，并且希望实现应用隔离，可以使用 Android 的私密空间，或者 Shelter、Insular 等应用。</strong></p>\n<p>本文将介绍如何使用 PGPony 生成和使用混合后量子 OpenPGP 密钥对。</p>\n<h2>生成并配置密钥对\n</h2><p>首先，从 F-Droid 安装 PGPony。</p>\n<p>按照设置向导生成新的密钥对。我建议在算法字段中选择 <strong>ML-DSA-87 v6</strong>。这将生成一个使用 ML-DSA-87 + Ed448 的混合签名密钥，以及一个使用 ML-KEM-1024 + X448 的加密子密钥。</p>\n<p><img alt=\"PGPony 设置向导\" src=\"https://rebel1725.codeberg.page/images/pic_20261204_001.png\"></p>\n<p>你可以在密钥详情页面中添加其他身份或子密钥。</p>\n<p><img alt=\"PGPony 密钥详情\" src=\"https://rebel1725.codeberg.page/images/pic_20261204_002.png\"></p>\n<h2>签署和验证文本\n</h2><p>选择 <strong>Encrypt</strong> -&gt; <strong>Sign</strong>。输入你想要签署的文本，然后点击 <strong>Sign</strong>。</p>\n<p><img alt=\"PGPony 文本签署\" src=\"https://rebel1725.codeberg.page/images/pic_20261204_003.png\"></p>\n<p>选择 <strong>Decrypt</strong> -&gt; <strong>Text</strong>。粘贴你想要验证的已签名文本，然后点击 <strong>Decrypt</strong>。PGPony 将显示用于生成该签名的密钥。</p>\n<p><img alt=\"PGPony 文本验证\" src=\"https://rebel1725.codeberg.page/images/pic_20261204_004.png\"></p>",
+  "image": "https://rebel1725.codeberg.page/images/pic_20261204_001.png",
+  "publishedAt": "2026-12-04T03:21:16Z",
+  "sourceId": "d20806ffb0ba0e55",
+  "sourceTitle": "Rebel Zhang 的博客",
+  "link": "https://rebel1725.codeberg.page/blog/zh/post/generate-and-use-a-post-quantum-openpgp-key-pair-with-pgpony/"
+}

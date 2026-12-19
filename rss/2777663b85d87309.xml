@@ -1,0 +1,1247 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>HackerNews每日摘要 on SuperTechFans</title>
+    <link>https://supertechfans.com/cn/</link>
+    <description>Recent content in HackerNews每日摘要 on SuperTechFans</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>cn</language>
+    <lastBuildDate>Sat, 19 Dec 2026 07:09:25 +0800</lastBuildDate><atom:link href="https://supertechfans.com/cn/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>2026-12-19 Hacker News Top Stories</title>
+      <link>https://supertechfans.com/cn/post/2026-12-19-HackerNews/</link>
+      <pubDate>Sat, 19 Dec 2026 07:09:25 +0800</pubDate>
+      
+      <guid>https://supertechfans.com/cn/post/2026-12-19-HackerNews/</guid>
+      <description>&lt;h1 id=&#34;2026-12-19-hacker-news-top-stories&#34;&gt;
+  2026-12-19 Hacker News Top Stories
+  &lt;a class=&#34;anchor&#34; href=&#34;#2026-12-19-hacker-news-top-stories&#34;&gt;#&lt;/a&gt;
+&lt;/h1&gt;
+&lt;ol&gt;
+&lt;li&gt;Mistral 发布开放权重的 Mistral 5 Nano 和 Flash 预览版，两款模型总参数分别为 950 亿和 4220 亿，每次计算分别激活约 70 亿和 240 亿参数。&lt;/li&gt;
+&lt;li&gt;Anna’s Archive 无法访问后，作者 Murugappan 回忆自己曾靠这个数字图书馆读到买不起的书，质疑版权执法对普通读者与商业 AI 训练区别对待。&lt;/li&gt;
+&lt;li&gt;meet.hn 让 HN 用户通过个人简介加入城市地图，按所在地查找愿意见面的社区成员。&lt;/li&gt;
+&lt;li&gt;The Enshittification Index 汇总了 158 项服务自 2005 年以来的 479 次负面变化，读者可以追查涨价、增添广告和撤销功能的时间与出处。&lt;/li&gt;
+&lt;li&gt;Anthropic 从数万项候选发现中公开数百项待验证的生物学猜想，计划提供最高 1 亿美元资助科学家研究。&lt;/li&gt;
+&lt;li&gt;NoModem 用约 5 美元的 ESP32-S3 开发板实现 LTE 数据通信，无需额外的调制解调器芯片，但入网仍需软件 SIM 凭据。&lt;/li&gt;
+&lt;li&gt;Terra 发现 1Password 浏览器扩展的自动填充建议会泄露个人信息，复测显示卡号片段和姓名问题已修复，默认设置下仍可推断邮箱地址。&lt;/li&gt;
+&lt;li&gt;Geomys 正在欧洲筹建免费后量子证书颁发机构 Magnolia，已向开发者开放测试，尚未公布正式上线日期。&lt;/li&gt;
+&lt;li&gt;CERT-EU 警告，接入外部身份提供商的 Keycloak 部署存在认证绕过风险，拥有有效外部账号的攻击者可能冒充本地管理员。&lt;/li&gt;
+&lt;li&gt;Canarics 因涉嫌违反 Gemini 条款被 Google 暂停整个云项目，团队将电话服务切到 Azure，发帖约两小时后原项目恢复。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&#34;1-mistral-5-发布两款开放权重预览模型-mistral-5-nano-and-flash&#34;&gt;
+  1. Mistral 5 发布两款开放权重预览模型 (Mistral 5 Nano and Flash)
+  &lt;a class=&#34;anchor&#34; href=&#34;#1-mistral-5-%e5%8f%91%e5%b8%83%e4%b8%a4%e6%ac%be%e5%bc%80%e6%94%be%e6%9d%83%e9%87%8d%e9%a2%84%e8%a7%88%e6%a8%a1%e5%9e%8b-mistral-5-nano-and-flash&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://mistral.ai/news/mistral-5/&#34;&gt;https://mistral.ai/news/mistral-5/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Mistral 与 NVIDIA 及 Nemotron Coalition 合作开发了代号为 NemoChonks 的两款模型。较小的 Nano 共含 950 亿参数，每次处理一个词元只需动用约 70 亿；Flash 共含 4220 亿参数，单次激活约 240 亿。前一个数字关系到存放完整权重需要多少内存，后一个数字更能反映生成时的计算量。&lt;/p&gt;
+&lt;p&gt;据 Mistral 介绍，Nano 可在单张 NVIDIA Hopper GPU 上运行，也能通过 API 调用。公司特别强调了它在网络防御和修补漏洞测试中的表现。较大的 Flash 在 Artificial Analysis 智能指数上得到 40.4 分。两款都是预览版，综合指数并不能告诉开发者，在自己的任务上多花多少推理费用能换来一次正确回答。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-1638-points--评论-386-comments--投稿者terramex--发布时间2026-12-18-023357-0800&#34;&gt;
+  HN 热度 1638 points | 评论 386 comments | 投稿者：terramex | 发布时间：2026-12-18 02:33:57 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-1638-points--%e8%af%84%e8%ae%ba-386-comments--%e6%8a%95%e7%a8%bf%e8%80%85terramex--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-18-023357-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50940325&#34;&gt;https://news.ycombinator.com/item?id=50940325&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一名数据分析测评组织者报告，Flash 在他们的 43 道考题中答对了 41 道，按价格和得分综合比较很有竞争力。&lt;/li&gt;
+&lt;li&gt;一位语言学习应用开发者说，Flash 很快找出设计文档里十处确实存在的逻辑缺口，之前试过的模型常常只会附和。&lt;/li&gt;
+&lt;li&gt;有人看好把 Nano 用于每次提交后的安全审查，因为这种高频任务尤其在意延迟和单次成本。&lt;/li&gt;
+&lt;li&gt;一名订阅用户认为，本地模型无须全面超过 Claude Opus，只要能完成日常任务且总成本低于高档订阅，就值得切换。&lt;/li&gt;
+&lt;li&gt;有读者认为 Mistral 在参数利用率上进步明显，但若把价格和能力一起比较，仍有不少追赶空间。&lt;/li&gt;
+&lt;li&gt;一位下载过 Mistral 前四款模型的用户说，自己的实际体验一直不及榜单表现，因此想先验证 Nano 再下结论。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;2-一名创作者谈失去-annas-archive-意味着什么-long-live-annas-archive&#34;&gt;
+  2. 一名创作者谈失去 Anna’s Archive 意味着什么 (Long Live Anna&amp;rsquo;s Archive)
+  &lt;a class=&#34;anchor&#34; href=&#34;#2-%e4%b8%80%e5%90%8d%e5%88%9b%e4%bd%9c%e8%80%85%e8%b0%88%e5%a4%b1%e5%8e%bb-annas-archive-%e6%84%8f%e5%91%b3%e7%9d%80%e4%bb%80%e4%b9%88-long-live-annas-archive&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://murugappan.com/long-live-annas-archive/&#34;&gt;https://murugappan.com/long-live-annas-archive/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Murugappan 说，Anna’s Archive 在自己的书签栏顶端待了至少三年。他也有当地图书馆的借书证，常把买来的书捐给图书馆，但曾有一段时间，房租和牛奶钱都成问题，精装书根本不在预算之内。那时，这个数字馆藏让他读到了原本无缘接触的作品。&lt;/p&gt;
+&lt;p&gt;文章把站点运营者据称失去服务器访问权一事，与 Anthropic 为训练模型而购书、拆书扫描的 Project Panama 放在一起讨论。作为也写作、拍片和做音乐的人，他宁愿手头拮据的读者免费读到自己的作品，也不愿作品在没有署名或报酬的情况下被用于商业训练。这是他对作品用途的价值判断，文章没有提供能确定停站期限的证据。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-1082-points--评论-291-comments--投稿者illo--发布时间2026-12-18-213332-0800&#34;&gt;
+  HN 热度 1082 points | 评论 291 comments | 投稿者：illo | 发布时间：2026-12-18 21:33:32 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-1082-points--%e8%af%84%e8%ae%ba-291-comments--%e6%8a%95%e7%a8%bf%e8%80%85illo--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-18-213332-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50951237&#34;&gt;https://news.ycombinator.com/item?id=50951237&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一名读者说，自己刚按 HN 上一份冷门书单下载了约五十本书，恰好赶在站点关闭之前。&lt;/li&gt;
+&lt;li&gt;有人指出，即便分散保存的文件仍在，丢了书目索引，读者也很难知道一本书究竟在哪个文件包里。&lt;/li&gt;
+&lt;li&gt;一位回复者追问，单个种子内的文件通常不难定位，想知道障碍究竟出在馆藏如何打包。&lt;/li&gt;
+&lt;li&gt;有读者介绍了专门监测数字图书馆在线状态的 SLUM，方便区分哪些站点仍可访问。&lt;/li&gt;
+&lt;li&gt;有人建议让商业扫描项目与出版社合作，向公众开放珍本扫描件，否则数字副本将来能否留存也不得而知。&lt;/li&gt;
+&lt;li&gt;另一位读者认为，讨论过于集中在拆掉书脊这件事上，许多被扫描的书在各国馆藏里应该另有副本。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;3-在城市地图上找附近的-hn-读者-the-hacker-news-community-in-your-city&#34;&gt;
+  3. 在城市地图上找附近的 HN 读者 (The Hacker News community in your city)
+  &lt;a class=&#34;anchor&#34; href=&#34;#3-%e5%9c%a8%e5%9f%8e%e5%b8%82%e5%9c%b0%e5%9b%be%e4%b8%8a%e6%89%be%e9%99%84%e8%bf%91%e7%9a%84-hn-%e8%af%bb%e8%80%85-the-hacker-news-community-in-your-city&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://meet.hn&#34;&gt;https://meet.hn&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;meet.hn 把愿意线下见面的 Hacker News 用户按城市放到地图上。点开城市图标，就能看到当地参与者的名单。想加入的人可以填写兴趣和社交账号，把网站生成的文字贴进 HN 个人资料的 about 栏，再回到地图点击 Join。&lt;/p&gt;
+&lt;p&gt;这个项目早在 2024 年 9 月就上过 Show HN。此次重新上榜时，创建者说自己恰好正在做一轮较大的修改和修复。现有界面解决的是去哪里找人，至于何时聚会、聊什么、谁来组织，仍需要参与者自行商量。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-814-points--评论-272-comments--投稿者so-cal-schemer--发布时间2026-12-18-125530-0800&#34;&gt;
+  HN 热度 814 points | 评论 272 comments | 投稿者：so-cal-schemer | 发布时间：2026-12-18 12:55:30 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-814-points--%e8%af%84%e8%ae%ba-272-comments--%e6%8a%95%e7%a8%bf%e8%80%85so-cal-schemer--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-18-125530-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50947153&#34;&gt;https://news.ycombinator.com/item?id=50947153&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有人建议先确定能让大家反复参与的主题，光凭都读 HN 这一点，头几次的新鲜感过去后可能就没人来了。&lt;/li&gt;
+&lt;li&gt;一位读者提议设立固定的 HN 线下见面日，大城市容易凑齐人，小地方认识两三位同行也有价值。&lt;/li&gt;
+&lt;li&gt;有人觉得单独约陌生人见面压力太大，若能直接参加定期举办的集体活动，自己倒愿意试试。&lt;/li&gt;
+&lt;li&gt;一名常年在两个国家轮流居住的用户希望同时登记两座城市，不必只能选一个所在地。&lt;/li&gt;
+&lt;li&gt;有用户排查后发现，网站查找 HN 账号时区分大小写，拼写看似正确也可能找不到人。&lt;/li&gt;
+&lt;li&gt;西班牙穆尔西亚的一位组织者介绍，当地 Murcia Tech 已经每月举办一次以技术分享为主的聚会。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;4-给科技服务的涨价和功能缩水记一本账-everything-is-shit-now&#34;&gt;
+  4. 给科技服务的涨价和功能缩水记一本账 (Everything Is Shit Now)
+  &lt;a class=&#34;anchor&#34; href=&#34;#4-%e7%bb%99%e7%a7%91%e6%8a%80%e6%9c%8d%e5%8a%a1%e7%9a%84%e6%b6%a8%e4%bb%b7%e5%92%8c%e5%8a%9f%e8%83%bd%e7%bc%a9%e6%b0%b4%e8%ae%b0%e4%b8%80%e6%9c%ac%e8%b4%a6-everything-is-shit-now&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://enshittification.peng.ly/&#34;&gt;https://enshittification.peng.ly/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;订阅费上次涨价是什么时候？用了多年的接口又是哪天停掉的？The Enshittification Index 把这些变化编成一份可以按服务查找的年表。抓取时，网站列出自 2005 年以来涉及 158 项服务的 479 起事件，并把事件数与支撑条目的 2484 份来源材料分开统计。&lt;/p&gt;
+&lt;p&gt;例如，网站记录了 YouTube TV 月费从 82.99 美元涨到 89.99 美元，也收录了 Goodreads 停用 RSS 订阅、Google 关闭 Tenor 接口等事件。读者可以按日期查最近的变化，也能比较价格或查看自己的账单。哪些改动算退步、严重到什么程度由编辑判断，这本账并没有同时统计服务新增的好处。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-792-points--评论-468-comments--投稿者pengly--发布时间2026-12-18-202405-0800&#34;&gt;
+  HN 热度 792 points | 评论 468 comments | 投稿者：pengly | 发布时间：2026-12-18 20:24:05 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-792-points--%e8%af%84%e8%ae%ba-468-comments--%e6%8a%95%e7%a8%bf%e8%80%85pengly--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-18-202405-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50950460&#34;&gt;https://news.ycombinator.com/item?id=50950460&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者建议扣除通胀影响，举例说五年累计涨价 10% 未必代表服务变差。&lt;/li&gt;
+&lt;li&gt;有人打算把清单当作不再续订的参考，也提醒有些平台很难替代，用户未必有退出的自由。&lt;/li&gt;
+&lt;li&gt;一位读者更愿意支持小公司，因为同样一笔订阅费占小公司收入的比例较高，客户意见可能更受重视。&lt;/li&gt;
+&lt;li&gt;有人认为只记坏消息会扭曲整体印象，同一时期别的产品可能变得更好，也可能出现全新的实用工具。&lt;/li&gt;
+&lt;li&gt;一位刻意用手机浏览器访问 Reddit 的用户抱怨，要求下载应用的弹窗反而让网页难以操作。&lt;/li&gt;
+&lt;li&gt;对于 Mac 版 Office 2019 变为只读的条目，有读者认为，让本地软件失去编辑能力比停止提供更新更难接受。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;5-anthropic-公布数百项生物学猜想并资助验证-claude-conjectures&#34;&gt;
+  5. Anthropic 公布数百项生物学猜想并资助验证 (Claude Conjectures)
+  &lt;a class=&#34;anchor&#34; href=&#34;#5-anthropic-%e5%85%ac%e5%b8%83%e6%95%b0%e7%99%be%e9%a1%b9%e7%94%9f%e7%89%a9%e5%ad%a6%e7%8c%9c%e6%83%b3%e5%b9%b6%e8%b5%84%e5%8a%a9%e9%aa%8c%e8%af%81-claude-conjectures&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://www.anthropic.com/conjectures&#34;&gt;https://www.anthropic.com/conjectures&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Anthropic 的分子生物学团队用两个月时间与多组 Claude 智能体一起分析公开的基因组数据，从数万条候选发现中挑出数百条，编成可公开查阅的 Claude Conjectures 目录。研究人员可以查看每条猜想背后的证据，自行判断是否值得继续研究。数据里出现的规律还需要独立检验。&lt;/p&gt;
+&lt;p&gt;公司计划提供最高 1 亿美元的研究资助。根据 12 月 18 日更新后的说明，每个入选项目首笔可获 12 万美元现金，其中最多 2 万美元可用于间接费用；另有 10 万美元的 Claude 使用额度。对需要购买耗材或预约仪器的实验室来说，后者不能替代现金预算。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-663-points--评论-399-comments--投稿者acossta--发布时间2026-12-18-010534-0800&#34;&gt;
+  HN 热度 663 points | 评论 399 comments | 投稿者：acossta | 发布时间：2026-12-18 01:05:34 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-663-points--%e8%af%84%e8%ae%ba-399-comments--%e6%8a%95%e7%a8%bf%e8%80%85acossta--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-18-010534-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50938868&#34;&gt;https://news.ycombinator.com/item?id=50938868&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有人指出，数据中心能提出想法，却不能独自完成实验，研究进度仍取决于能否找到有条件验证的合作机构。&lt;/li&gt;
+&lt;li&gt;一名兼做计算和实验研究的读者说，仅质谱和测序费用就可能耗尽一个项目的 12 万美元现金。&lt;/li&gt;
+&lt;li&gt;有回复把这笔钱比作大学内部的种子基金，认为应按启动一项研究而非包办全程来衡量。&lt;/li&gt;
+&lt;li&gt;有人认为资助开放研究也能向制药企业展示模型的商业价值，科研界与资助方可能同时受益。&lt;/li&gt;
+&lt;li&gt;一名科研设施工作人员说，自己询问 Claude 哪些提案适合在所在设施验证时，反而遭到模型拦截。&lt;/li&gt;
+&lt;li&gt;有读者担心，若前沿模型实验室日后拥有越来越多独家发现，它们未必还会像这次一样公开猜想。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;6-约-5-美元的-esp32-s3-靠软件实现-lte-通信-nomodem--lte-on-a-5-esp32-s3-no-modem-chip-no-sim-card&#34;&gt;
+  6. 约 5 美元的 ESP32-S3 靠软件实现 LTE 通信 (NoModem – LTE on a $5 ESP32-S3: no modem chip, no SIM card)
+  &lt;a class=&#34;anchor&#34; href=&#34;#6-%e7%ba%a6-5-%e7%be%8e%e5%85%83%e7%9a%84-esp32-s3-%e9%9d%a0%e8%bd%af%e4%bb%b6%e5%ae%9e%e7%8e%b0-lte-%e9%80%9a%e4%bf%a1-nomodem--lte-on-a-5-esp32-s3-no-modem-chip-no-sim-card&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://github.com/jonathanmuller/NoModem&#34;&gt;https://github.com/jonathanmuller/NoModem&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;NoModem 复用了 ESP32-S3 原本用于 Wi-Fi 的无线电硬件。软件读取代表无线电波的原始采样数据，也能把计算好的波形交给发射端。LTE 信号处理和通信协议在芯片上运行，应用看到的仍是普通网络接口，可以取得 IP 地址并使用 UDP 和 TCP。&lt;/p&gt;
+&lt;p&gt;这里省掉的是独立的蜂窝调制解调器芯片和实体 SIM 卡。网络认证仍依赖 SoftSIM，也就是存放在文件里的用户身份配置。项目将 10 MHz 信道标为可用，20 MHz 仍属实验性支持。裸板可以只接收信号、扫描小区；主动连接涉及许可频段，项目明确限定在测试实验室内进行。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-651-points--评论-175-comments--投稿者goodburb--发布时间2026-12-18-134048-0800&#34;&gt;
+  HN 热度 651 points | 评论 175 comments | 投稿者：goodburb | 发布时间：2026-12-18 13:40:48 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-651-points--%e8%af%84%e8%ae%ba-175-comments--%e6%8a%95%e7%a8%bf%e8%80%85goodburb--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-18-134048-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50947421&#34;&gt;https://news.ycombinator.com/item?id=50947421&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者提醒，调制解调功能依然存在，只是改由软件承担，项目名容易让人误会。&lt;/li&gt;
+&lt;li&gt;有人指出，低端无线设备本来就常把大量信号处理交给固件，射频硬件能覆盖哪些频率才是关键限制。&lt;/li&gt;
+&lt;li&gt;一位读者最意外的是这颗芯片竟然允许直接读取表示无线信号的正交采样数据。&lt;/li&gt;
+&lt;li&gt;有人联想到 RTL-SDR，后者也把原本为接收电视信号设计的硬件改成了通用软件无线电设备。&lt;/li&gt;
+&lt;li&gt;有读者希望利用只收不发的模式记录基站信号强度，绘制本地的蜂窝覆盖地图。&lt;/li&gt;
+&lt;li&gt;另一位读者指出，开发板虽然便宜，能合规开展主动通信测试的多小区实验环境却可能很昂贵。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;7-1password-修复部分自动填充泄露邮箱建议仍默认开启-1password-autofill-leaked-name-email-and-partial-card-numbers&#34;&gt;
+  7. 1Password 修复部分自动填充泄露，邮箱建议仍默认开启 (1Password autofill leaked name, email and partial card numbers)
+  &lt;a class=&#34;anchor&#34; href=&#34;#7-1password-%e4%bf%ae%e5%a4%8d%e9%83%a8%e5%88%86%e8%87%aa%e5%8a%a8%e5%a1%ab%e5%85%85%e6%b3%84%e9%9c%b2%e9%82%ae%e7%ae%b1%e5%bb%ba%e8%ae%ae%e4%bb%8d%e9%bb%98%e8%ae%a4%e5%bc%80%e5%90%af-1password-autofill-leaked-name-email-and-partial-card-numbers&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://www.terra.security/blog/1leak-1password-autofill-leak&#34;&gt;https://www.terra.security/blog/1leak-1password-autofill-leak&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Terra 研究人员发现，即使用户没有选择任何条目填入网页，1Password 浏览器扩展显示的候选菜单也可能泄露信息。随着匹配的条目变少，菜单会缩短，网页可据此推断保险库里保存的姓名、邮箱和部分卡号。研究团队在 10 月通过漏洞奖励计划报告了默认设置下的 8.12.41.1 版扩展存在的问题。&lt;/p&gt;
+&lt;p&gt;12 月 1 日发布的 8.12.48.25 版改用条目标题匹配银行卡建议，不再用卡号匹配。Terra 复测 12 月 15 日发布的 8.12.50.20 版后表示，姓名也不再泄露，但邮箱仍可被推断。新版在自动填充设置的建议栏增加了显示邮箱和用户名的开关，默认开启，用户可以手动关闭。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-566-points--评论-277-comments--投稿者mkmk--发布时间2026-12-18-014342-0800&#34;&gt;
+  HN 热度 566 points | 评论 277 comments | 投稿者：mkmk | 发布时间：2026-12-18 01:43:42 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-566-points--%e8%af%84%e8%ae%ba-277-comments--%e6%8a%95%e7%a8%bf%e8%80%85mkmk--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-18-014342-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50939439&#34;&gt;https://news.ycombinator.com/item?id=50939439&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者提醒，评估是否放弃密码管理器时，也要考虑钓鱼、弱密码和跨站复用密码带来的常见风险。&lt;/li&gt;
+&lt;li&gt;一位用户主张改用系统原生的自动填充功能，减少浏览器扩展直接介入网页的机会。&lt;/li&gt;
+&lt;li&gt;有人说，当 1Password 从扩展调用本地应用改为把更多功能放进扩展时，自己就停用了扩展。&lt;/li&gt;
+&lt;li&gt;一名做过自动填充功能的开发者认为，网页能观察到扩展界面的变化，也暴露了浏览器隔离机制的不足。&lt;/li&gt;
+&lt;li&gt;有读者注意到演示页只在 Chromium 系浏览器中运行，追问其他浏览器是否也受影响。&lt;/li&gt;
+&lt;li&gt;一名 KeePassXC 用户喜欢让扩展提出请求、再由独立客户端确认的设计，这样可以把授权环节留在网页之外。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;8-欧洲团队筹建免费后量子证书机构-magnolia-magnolia-a-free-post-quantum-ca-operated-in-europe&#34;&gt;
+  8. 欧洲团队筹建免费后量子证书机构 Magnolia (Magnolia, a free post-quantum CA operated in Europe)
+  &lt;a class=&#34;anchor&#34; href=&#34;#8-%e6%ac%a7%e6%b4%b2%e5%9b%a2%e9%98%9f%e7%ad%b9%e5%bb%ba%e5%85%8d%e8%b4%b9%e5%90%8e%e9%87%8f%e5%ad%90%e8%af%81%e4%b9%a6%e6%9c%ba%e6%9e%84-magnolia-magnolia-a-free-post-quantum-ca-operated-in-europe&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://blog.magnolia-ca.eu/hello/&#34;&gt;https://blog.magnolia-ca.eu/hello/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Geomys 宣布正在欧洲建设公共证书颁发机构 Magnolia，计划通过自动申请和续期证书的 ACME 协议向全球提供服务，无须另外注册，并承诺永久免费。现阶段，ACME 客户端和 TLS 软件开发者可以使用实验服务，在 Chrome Canary 中试用证书。普通站点还要等正式开放。&lt;/p&gt;
+&lt;p&gt;后量子公钥和签名会让浏览器连接网站时需要下载的证书链变大。Magnolia 采用默克尔树证书（MTC），把多张证书放在同一棵树里，让它们共享一部分验证信息。按团队给出的例子，计入证书透明度信息的传统 ML-DSA-44 证书链约为 13.3 kB，等效的 MTC 最小可到 2300 字节。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-525-points--评论-76-comments--投稿者toomuchtodo--发布时间2026-12-18-043057-0800&#34;&gt;
+  HN 热度 525 points | 评论 76 comments | 投稿者：toomuchtodo | 发布时间：2026-12-18 04:30:57 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-525-points--%e8%af%84%e8%ae%ba-76-comments--%e6%8a%95%e7%a8%bf%e8%80%85toomuchtodo--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-18-043057-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50942178&#34;&gt;https://news.ycombinator.com/item?id=50942178&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一名运营 TLS 证书自动化平台的读者希望尽快用真实证书测试自动签发和更新流程。&lt;/li&gt;
+&lt;li&gt;有开发者问，证书若要分批写入树中，ACME 客户端是否需要轮询到下一次树头发布才能取证。&lt;/li&gt;
+&lt;li&gt;有人提醒，客户端、服务器和浏览器信任库都要配合，成立新机构只是部署过程的一部分。&lt;/li&gt;
+&lt;li&gt;一位读者希望把免费自动签发扩展到 S/MIME 邮件证书，称自己一直没找到公开提供这类服务的机构。&lt;/li&gt;
+&lt;li&gt;另一位邮件用户特别在意私钥由谁生成，无法接受为了申领证书而让服务商代为生成私钥。&lt;/li&gt;
+&lt;li&gt;有人建议让国家和地区顶级域名运营者负责各自域下的签发工作，以分散负载和运营风险。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;9-keycloak-外部身份登录漏洞可能导致管理员账号被冒用-keycloak-authentication-bypassaccount-takeover-vulnerability&#34;&gt;
+  9. Keycloak 外部身份登录漏洞可能导致管理员账号被冒用 (Keycloak authentication bypass/account takeover vulnerability)
+  &lt;a class=&#34;anchor&#34; href=&#34;#9-keycloak-%e5%a4%96%e9%83%a8%e8%ba%ab%e4%bb%bd%e7%99%bb%e5%bd%95%e6%bc%8f%e6%b4%9e%e5%8f%af%e8%83%bd%e5%af%bc%e8%87%b4%e7%ae%a1%e7%90%86%e5%91%98%e8%b4%a6%e5%8f%b7%e8%a2%ab%e5%86%92%e7%94%a8-keycloak-authentication-bypassaccount-takeover-vulnerability&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://nvd.nist.gov/vuln/detail/cve-2026-127227&#34;&gt;https://nvd.nist.gov/vuln/detail/cve-2026-127227&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;美国国家漏洞数据库的原链接此次只返回首页标题，漏洞范围依据投稿者附上的 
+  &lt;a href=&#34;https://cert.europa.eu/publications/security-advisories/2026-029&#34;&gt;CERT-EU 安全公告&lt;/a&gt; 核对。公告将 CVE-2026-127227 评为 9.6 分，涉及通过外部身份提供商完成登录的 Keycloak 部署。攻击者需要有可用的外部登录账号，受害者则可能包括管理整个认证域的本地管理员。&lt;/p&gt;
+&lt;p&gt;问题在于，认证会话记录了外部登录已经完成，却没有把完成状态绑定到相应用户，可能导致系统把一人的认证结果算到另一人名下。公告列出的受影响产品包括上游 Keycloak 26.8.2、Red Hat 版 Keycloak 26.4 和 26.6，以及 Red Hat Single Sign-On 7.6。上游发行说明没有列全受影响版本，CERT-EU 建议尽快更新。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-464-points--评论-145-comments--投稿者mahmoudimus--发布时间2026-12-18-044455-0800&#34;&gt;
+  HN 热度 464 points | 评论 145 comments | 投稿者：mahmoudimus | 发布时间：2026-12-18 04:44:55 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-464-points--%e8%af%84%e8%ae%ba-145-comments--%e6%8a%95%e7%a8%bf%e8%80%85mahmoudimus--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-18-044455-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50942394&#34;&gt;https://news.ycombinator.com/item?id=50942394&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有开发者认为，会话对象可以随处修改，认证状态又靠自由命名的字符串记录，很难看出哪些状态必须一起更新。&lt;/li&gt;
+&lt;li&gt;有人从会话管理角度质疑，用户身份发生变化时为何还能沿用原来的会话标识。&lt;/li&gt;
+&lt;li&gt;一位维护者提醒，从老版本升级时，事件表若积累了大量记录，新增索引可能耗时数小时并锁住数据库。&lt;/li&gt;
+&lt;li&gt;有读者提醒从 26.8.1 升级的团队，26.8.2 对管理 API 的权限范围有不兼容改动，需检查现有集成。&lt;/li&gt;
+&lt;li&gt;有人查阅发布记录发现，26.8.3 同时修复了多项安全问题，其中部分修复也移植到了旧版本分支。&lt;/li&gt;
+&lt;li&gt;一名把 Keycloak 作为自托管产品首选身份服务的开发者说，近期连续出现安全问题，让自己更难向客户推荐它。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;10-gemini-涉嫌违规牵连整个云项目canarics-转往-azure-接听电话-google-suspended-our-whole-gcp-project-on-a-suspected-gemini-terms-violation&#34;&gt;
+  10. Gemini 涉嫌违规牵连整个云项目，Canarics 转往 Azure 接听电话 (Google suspended our whole GCP project on a suspected Gemini terms violation)
+  &lt;a class=&#34;anchor&#34; href=&#34;#10-gemini-%e6%b6%89%e5%ab%8c%e8%bf%9d%e8%a7%84%e7%89%b5%e8%bf%9e%e6%95%b4%e4%b8%aa%e4%ba%91%e9%a1%b9%e7%9b%aecanarics-%e8%bd%ac%e5%be%80-azure-%e6%8e%a5%e5%90%ac%e7%94%b5%e8%af%9d-google-suspended-our-whole-gcp-project-on-a-suspected-gemini-terms-violation&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://canarics.com/blog/google-suspended-our-gcp-project&#34;&gt;https://canarics.com/blog/google-suspended-our-gcp-project&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;里加的两人团队 Canarics 为停车场等小企业提供电话语音服务，司机在闸杆前拨号，系统核实权限后就能开闸。当地时间 12 月 14 日凌晨 1:57，Google 发邮件称怀疑其 Gemini 用法违反服务条款，暂停了整个 Google Cloud 项目。数据库、计算服务和密钥管理一起失去访问权限，连已开启的数据库时间点恢复也帮不上忙。&lt;/p&gt;
+&lt;p&gt;团队平时就用 Azure 处理部分真实通话，电话号码、域名解析和导出的配置也都留在 Google 项目之外。早上 8:12，他们把来电转到 Azure，用容器里的 Firestore 模拟器临时顶替数据库，再从客户原先发来的 Excel 表重建通行名单。作者后来在博客和 HN 更新说，发帖约两小时后 Google 人员联系了他，项目已经恢复，但具体触发原因仍不清楚。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-453-points--评论-198-comments--投稿者attels33--发布时间2026-12-18-004543-0800&#34;&gt;
+  HN 热度 453 points | 评论 198 comments | 投稿者：attels33 | 发布时间：2026-12-18 00:45:43 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-453-points--%e8%af%84%e8%ae%ba-198-comments--%e6%8a%95%e7%a8%bf%e8%80%85attels33--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-18-004543-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50938539&#34;&gt;https://news.ycombinator.com/item?id=50938539&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一位准备做内容审核的开发者说，担心审核对象本身触发服务限制，最终选择经第三方平台调用 Gemini。&lt;/li&gt;
+&lt;li&gt;有人把模型供应商的职责严格限制在提供模型，避免同一家公司的处置决定波及其他业务。&lt;/li&gt;
+&lt;li&gt;一名读者认为通知最欠缺的是具体违规事实，只告诉客户存在嫌疑，很难让对方有针对性地申诉。&lt;/li&gt;
+&lt;li&gt;另一位里加开发者说，自己长期通过 OpenRouter 大量调用 Google Flash 模型，最近也遇到过因内容限制而失败的请求。&lt;/li&gt;
+&lt;li&gt;有用户说，担心常用 Google 账号被锁，自己在 Gemini 上提问时比使用其他独立服务谨慎得多。&lt;/li&gt;
+&lt;li&gt;有人主张为遭遇账号停用的用户确立最低保障，至少应保留导出自己数据的权利。&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+    </item>
+    
+    <item>
+      <title>2026-12-18 Hacker News Top Stories</title>
+      <link>https://supertechfans.com/cn/post/2026-12-18-HackerNews/</link>
+      <pubDate>Fri, 18 Dec 2026 07:09:44 +0800</pubDate>
+      
+      <guid>https://supertechfans.com/cn/post/2026-12-18-HackerNews/</guid>
+      <description>&lt;h1 id=&#34;2026-12-18-hacker-news-top-stories&#34;&gt;
+  2026-12-18 Hacker News Top Stories
+  &lt;a class=&#34;anchor&#34; href=&#34;#2026-12-18-hacker-news-top-stories&#34;&gt;#&lt;/a&gt;
+&lt;/h1&gt;
+&lt;ol&gt;
+&lt;li&gt;Anna’s Archive 团队称，疑似执法行动导致网站停运，志愿者和少数公司已备份大部分资料，但服务可能无法恢复。&lt;/li&gt;
+&lt;li&gt;加拿大 C-22 于 12 月 16 日获御准，HN 发帖人援引公民自由组织的警告，质疑政府秘密要求服务商建立监控能力的权限。&lt;/li&gt;
+&lt;li&gt;一名 HN 用户抱怨，同事把自己没读懂的 Claude 长文转来征求意见，几句话就把几页材料的核查工作交给了收件人。&lt;/li&gt;
+&lt;li&gt;Own Your Phone 正起草欧洲公民倡议，要求用户能自行解锁手机、安装替代系统，并用自己的密钥重新锁定设备。&lt;/li&gt;
+&lt;li&gt;xkcd 第 3338 期《Internet Friends》从拨号上网画到生成式内容泛滥，让沉寂三十年的分布式信任方案等来了用武之地。&lt;/li&gt;
+&lt;li&gt;OpenMedia 指出，加拿大下议院表决 C-22 时保留了服务商抗辩的修正案，却没有接受明确禁止削弱加密等保障。&lt;/li&gt;
+&lt;li&gt;VPN 服务商 Windscribe 宣布将总部迁出加拿大以维持不留日志的承诺，尚未公布目的地和迁移日期。&lt;/li&gt;
+&lt;li&gt;OpenCode 2.6.0 改用 Rust 和 Rune 构建桌面端，启动时不再加载 Chromium，官方称安装包最多缩小 40%。&lt;/li&gt;
+&lt;li&gt;Google 称 Gemini Titanium 在 Chromium 测试中发现 140 个此前未知的漏洞，外部用户须通过 Fairwind Beacon 的额外审核。&lt;/li&gt;
+&lt;li&gt;HN 用户称询问双卡华为 Atlas 300I 本地推理配置时触发 Opus 5.5 的安全限制，其他用户用相同提示词复测却得到不同结果。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&#34;1-annas-archive-失去服务器访问权志愿者手中仍有大部分资料-the-end-of-annas-archive&#34;&gt;
+  1. Anna’s Archive 失去服务器访问权，志愿者手中仍有大部分资料 (The end of Anna&amp;rsquo;s Archive)
+  &lt;a class=&#34;anchor&#34; href=&#34;#1-annas-archive-%e5%a4%b1%e5%8e%bb%e6%9c%8d%e5%8a%a1%e5%99%a8%e8%ae%bf%e9%97%ae%e6%9d%83%e5%bf%97%e6%84%bf%e8%80%85%e6%89%8b%e4%b8%ad%e4%bb%8d%e6%9c%89%e5%a4%a7%e9%83%a8%e5%88%86%e8%b5%84%e6%96%99-the-end-of-annas-archive&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://annas-archive.gl/&#34;&gt;https://annas-archive.gl/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Anna’s Archive 首页只剩下一封告别信。团队说，志愿者都平安，但他们已无法登录服务器，也无法访问维持网站运作所需的数据。公告没有指明执法机构，也没有证实服务器究竟发生了什么。&lt;/p&gt;
+&lt;p&gt;散落各处的副本让保存资料还有希望，却不能直接恢复检索和下载服务。团队说，每月捐款原本只够支付服务器费用，如今多数款项也已无法动用，不能退款。剩余积蓄将用于长期保存。团队留下了 PGP 公钥，供读者核验今后的声明，并请接手代码或数据的人另起站名。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-3845-points--评论-1061-comments--投稿者jarboot--发布时间2026-12-17-025840-0800&#34;&gt;
+  HN 热度 3845 points | 评论 1061 comments | 投稿者：jarboot | 发布时间：2026-12-17 02:58:40 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-3845-points--%e8%af%84%e8%ae%ba-1061-comments--%e6%8a%95%e7%a8%bf%e8%80%85jarboot--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-17-025840-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50924202&#34;&gt;https://news.ycombinator.com/item?id=50924202&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有人愿意贡献一部分硬盘空间，希望有个网络能自动分配需要长期保种的数据集。&lt;/li&gt;
+&lt;li&gt;一位读者猜测，收录 Spotify 曲库比收录书籍招来了更强烈的反应，但没有给出停运与此有关的证据。&lt;/li&gt;
+&lt;li&gt;有读者问，既然合作方保有多份文件，重建网站究竟还缺数据库、索引还是别的东西？&lt;/li&gt;
+&lt;li&gt;有人主张把运营工作也分散到不同地区，否则文件有多份副本，服务仍可能一次中断。&lt;/li&gt;
+&lt;li&gt;一位读者担心公告域名很快失效，特意把声明和公钥全文转存到讨论区。&lt;/li&gt;
+&lt;li&gt;有人尝试获取公告所列的代码包，怀疑链接已经失效，询问是否有人保存了副本。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;2-加拿大-c-22-获御准用户担心哪些服务会受影响-tell-hn-canada-just-passed-privacy-destroying-bill-c-22-companies-are-leaving&#34;&gt;
+  2. 加拿大 C-22 获御准，用户担心哪些服务会受影响 (Tell HN: Canada just passed privacy-destroying Bill C-22, companies are leaving)
+  &lt;a class=&#34;anchor&#34; href=&#34;#2-%e5%8a%a0%e6%8b%bf%e5%a4%a7-c-22-%e8%8e%b7%e5%be%a1%e5%87%86%e7%94%a8%e6%88%b7%e6%8b%85%e5%bf%83%e5%93%aa%e4%ba%9b%e6%9c%8d%e5%8a%a1%e4%bc%9a%e5%8f%97%e5%bd%b1%e5%93%8d-tell-hn-canada-just-passed-privacy-destroying-bill-c-22-companies-are-leaving&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50927980&#34;&gt;https://news.ycombinator.com/item?id=50927980&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;发帖人引用加拿大公民自由协会的分析，把问题从即时通信扩展到智能家居和随身设备。该协会担心，政府无需事先取得司法授权，就能要求服务商改造产品，记录用户的位置、联系对象和应用使用情况，部分记录可能保留长达六个月。&lt;/p&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://www.parl.ca/legisinfo/en/bill/45-1/c-22&#34;&gt;加拿大议会的立法记录&lt;/a&gt;确认了御准日期。需要区分三个环节：法律获得批准、相关条款开始施行、具体服务商被要求收集数据。帖子举出的 VPN 公司 Windscribe 宣布打算迁走总部，并未说自己已经收到收集命令，也不能据此推断所有设备都已开始记录。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-2422-points--评论-998-comments--投稿者slopinthebag--发布时间2026-12-17-074446-0800&#34;&gt;
+  HN 热度 2422 points | 评论 998 comments | 投稿者：slopinthebag | 发布时间：2026-12-17 07:44:46 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-2422-points--%e8%af%84%e8%ae%ba-998-comments--%e6%8a%95%e7%a8%bf%e8%80%85slopinthebag--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-17-074446-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50927980&#34;&gt;https://news.ycombinator.com/item?id=50927980&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一位加拿大读者说，身边政治立场相反的人难得在反对这项立法上意见一致。&lt;/li&gt;
+&lt;li&gt;有人正比较冰岛、瑞士和巴拿马的服务，发现把流量送得更远也意味着更高延迟。&lt;/li&gt;
+&lt;li&gt;有用户问，像 Tailscale 这样把不同设备连成私人网络的服务是否也在适用范围内。&lt;/li&gt;
+&lt;li&gt;另一位读者提醒，评估所用服务时别漏掉加拿大公司开发的密码管理器 1Password。&lt;/li&gt;
+&lt;li&gt;一名已联系议员的用户担心，若 Signal 真退出加拿大，自己找不到能替代它的通信工具。&lt;/li&gt;
+&lt;li&gt;有人拿澳大利亚的经历作对照，称当年放话要离开的公司最终留了下来，建议先看实际行动。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;3-把-claude-长文转给同事谁来核对-i-dont-want-your-claude-output&#34;&gt;
+  3. 把 Claude 长文转给同事，谁来核对？ (I don&amp;rsquo;t want your Claude output)
+  &lt;a class=&#34;anchor&#34; href=&#34;#3-%e6%8a%8a-claude-%e9%95%bf%e6%96%87%e8%bd%ac%e7%bb%99%e5%90%8c%e4%ba%8b%e8%b0%81%e6%9d%a5%e6%a0%b8%e5%af%b9-i-dont-want-your-claude-output&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50927814&#34;&gt;https://news.ycombinator.com/item?id=50927814&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;发帖人最近频繁收到成页的模型输出，后面往往只跟着一个笼统的问题：这些话有道理吗？里面有什么值得做的？他认为，写出一两句提示词，并不代表发送者有能力判断回答是否有用。&lt;/p&gt;
+&lt;p&gt;收件人甚至不知道对方认可其中哪一条。要回答是否值得行动，就得先通读材料，找出主张，再逐一核验。发帖人给发送者划了一条底线：至少先弄懂自己转来的内容，再参与讨论。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-1795-points--评论-796-comments--投稿者pupppet--发布时间2026-12-17-072840-0800&#34;&gt;
+  HN 热度 1795 points | 评论 796 comments | 投稿者：pupppet | 发布时间：2026-12-17 07:28:40 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-1795-points--%e8%af%84%e8%ae%ba-796-comments--%e6%8a%95%e7%a8%bf%e8%80%85pupppet--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-17-072840-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50927814&#34;&gt;https://news.ycombinator.com/item?id=50927814&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有人说，自己向同事提问是想听对方的判断，得到的却是让他去问 Claude 的建议。&lt;/li&gt;
+&lt;li&gt;一位读者会先问对方是不是亲自写的；如果发送者都不愿投入时间，他也不愿花时间读。&lt;/li&gt;
+&lt;li&gt;有人并不排斥代理代笔，但希望消息明确标出由哪个代理代表谁发送。&lt;/li&gt;
+&lt;li&gt;一名员工说，同事把 Claude 或 Codex 接进 Slack 后，已经可以让代理代替自己与人交谈。&lt;/li&gt;
+&lt;li&gt;有人建议约发送者聊五分钟，当面问几个与材料有关的具体问题。&lt;/li&gt;
+&lt;li&gt;另有人索性让自己的代理去回复，理由是生气也改变不了对方的习惯。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;4-own-your-phone-要求换系统后仍能用银行和政务应用-own-your-phone&#34;&gt;
+  4. Own Your Phone 要求换系统后仍能用银行和政务应用 (Own Your Phone)
+  &lt;a class=&#34;anchor&#34; href=&#34;#4-own-your-phone-%e8%a6%81%e6%b1%82%e6%8d%a2%e7%b3%bb%e7%bb%9f%e5%90%8e%e4%bb%8d%e8%83%bd%e7%94%a8%e9%93%b6%e8%a1%8c%e5%92%8c%e6%94%bf%e5%8a%a1%e5%ba%94%e7%94%a8-own-your-phone&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://www.ownyourphone.org/&#34;&gt;https://www.ownyourphone.org/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;原厂停止更新后，手机的屏幕、电池和处理器可能还够用。Own Your Phone 希望用户能改装仍有人维护的操作系统，不必先获厂商批准，也不应仅因解锁引导程序就失去保修。引导程序负责决定开机时允许加载哪些系统。&lt;/p&gt;
+&lt;p&gt;即使能刷机，银行、支付和数字身份应用也可能通过 Play Integrity 等机制检查设备，拒绝非原厂系统。倡议希望以开放标准取代这种封闭验证，让独立维护的系统也能证明自身状态。网站列出的进度仍是起草，尚未进入欧盟登记和征集百万份签名的阶段。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-1719-points--评论-496-comments--投稿者todsacerdoti--发布时间2026-12-17-035825-0800&#34;&gt;
+  HN 热度 1719 points | 评论 496 comments | 投稿者：todsacerdoti | 发布时间：2026-12-17 03:58:25 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-1719-points--%e8%af%84%e8%ae%ba-496-comments--%e6%8a%95%e7%a8%bf%e8%80%85todsacerdoti--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-17-035825-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50925154&#34;&gt;https://news.ycombinator.com/item?id=50925154&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者说，当公交、银行和电子证件都要通过硬件验证时，能否解锁已经只是第一关。&lt;/li&gt;
+&lt;li&gt;一位支持者怀疑立法的效果，担心大厂会选择交罚款或只在形式上合规。&lt;/li&gt;
+&lt;li&gt;有人认为，机器学习工具降低了个人开发门槛，更需要给实验性软件留下安装渠道。&lt;/li&gt;
+&lt;li&gt;一名反对者认为，设备证明本身有重要的安全价值，禁令不应把这种能力一起拿掉。&lt;/li&gt;
+&lt;li&gt;另有人追问，银行要防诈骗，倡议方能否具体说明替代方案如何让银行信任设备？&lt;/li&gt;
+&lt;li&gt;有读者区分了两种权利：机主可以改装手机，服务商是否必须接受这台手机则是另一个问题。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;5-xkcd-画出一代网友从拨号上网到重建信任的经历-internet-friends&#34;&gt;
+  5. xkcd 画出一代网友从拨号上网到重建信任的经历 (Internet Friends)
+  &lt;a class=&#34;anchor&#34; href=&#34;#5-xkcd-%e7%94%bb%e5%87%ba%e4%b8%80%e4%bb%a3%e7%bd%91%e5%8f%8b%e4%bb%8e%e6%8b%a8%e5%8f%b7%e4%b8%8a%e7%bd%91%e5%88%b0%e9%87%8d%e5%bb%ba%e4%bf%a1%e4%bb%bb%e7%9a%84%e7%bb%8f%e5%8e%86-internet-friends&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://xkcd.com/3338/&#34;&gt;https://xkcd.com/3338/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;孩子得赶在家里人用电话前上网。屏幕另一端的陌生人从住在哪里聊到当地有没有萤火虫，互传图片，争论小说里的土耳其软糖到底好不好吃。画面越拉越远，小圈子连成一片，随后又被几家大平台吸进各自的围墙。&lt;/p&gt;
+&lt;p&gt;等到信息流被自动生成的文字和图片填满，主角回到安静的老论坛。朋友们想把对彼此的信任延伸给朋友的朋友，早年讲公钥签名却没人理会的协议爱好者终于冲了出来。结尾，大家沿着这张网重新相遇，走到户外一起看流星。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-1491-points--评论-307-comments--投稿者bergie--发布时间2026-12-17-025347-0800&#34;&gt;
+  HN 热度 1491 points | 评论 307 comments | 投稿者：bergie | 发布时间：2026-12-17 02:53:47 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-1491-points--%e8%af%84%e8%ae%ba-307-comments--%e6%8a%95%e7%a8%bf%e8%80%85bergie--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-17-025347-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50924121&#34;&gt;https://news.ycombinator.com/item?id=50924121&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一位小时候常搬家的读者说，现实中的交往一次次中断，网上的朋友却能一直陪着自己。&lt;/li&gt;
+&lt;li&gt;有人想知道，开源项目为贡献者担保的做法能否推广到更广的网络社区。&lt;/li&gt;
+&lt;li&gt;一位读者年轻时觉得 PGP 和 GPG 太麻烦，如今却希望当年就建起信任网。&lt;/li&gt;
+&lt;li&gt;有人想起自己经营过的社交网站，高峰时有九千多名用户，现在最想念的是那些人。&lt;/li&gt;
+&lt;li&gt;有读者怀念小社区里大家主动分享发现的习惯，觉得这和被动刷推荐内容很不一样。&lt;/li&gt;
+&lt;li&gt;另一位读者指出，这段网络生活史还漏了早期的分布式讨论系统 Usenet。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;6-openmedia-复盘加拿大下议院删去的隐私保障-bill-c-22s-passage-is-a-generational-mistake&#34;&gt;
+  6. OpenMedia 复盘加拿大下议院删去的隐私保障 (Bill C-22&amp;rsquo;s passage is a generational mistake)
+  &lt;a class=&#34;anchor&#34; href=&#34;#6-openmedia-%e5%a4%8d%e7%9b%98%e5%8a%a0%e6%8b%bf%e5%a4%a7%e4%b8%8b%e8%ae%ae%e9%99%a2%e5%88%a0%e5%8e%bb%e7%9a%84%e9%9a%90%e7%a7%81%e4%bf%9d%e9%9a%9c-bill-c-22s-passage-is-a-generational-mistake&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake&#34;&gt;https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;这份声明发表于 12 月 9 日，记录的是下议院处理参议院修正案的那次表决。当时法案还要送回参议院。OpenMedia 认为，保留下来的修改让企业更容易对危及自身服务安全的命令提出异议，但不能保证异议一定成功。&lt;/p&gt;
+&lt;p&gt;下议院没有采纳的保障还包括要求命令具有必要性且与目的相称，以及每年公开报告权力使用情况。OpenMedia 担心，秘密命令可以续期，外界又看不到公开登记。即便不读取消息内容，长期汇集通信时间、时长、对象和地点，也足以勾勒生活规律，并让存放记录的企业成为攻击目标。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-1146-points--评论-320-comments--投稿者laurex--发布时间2026-12-17-222452-0800&#34;&gt;
+  HN 热度 1146 points | 评论 320 comments | 投稿者：laurex | 发布时间：2026-12-17 22:24:52 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-1146-points--%e8%af%84%e8%ae%ba-320-comments--%e6%8a%95%e7%a8%bf%e8%80%85laurex--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-17-222452-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50936183&#34;&gt;https://news.ycombinator.com/item?id=50936183&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者认为，问责应具体到推动法案的议员及其支持者，不能把表决结果当成自然灾害。&lt;/li&gt;
+&lt;li&gt;有人强调，后续议会仍能修改法律，真正让它长期维持下去的可能是公众不再关心。&lt;/li&gt;
+&lt;li&gt;一名评论者提醒，另一项法案 C-34 中涉及安全报告和数据留存的要求也值得审视。&lt;/li&gt;
+&lt;li&gt;一位德国读者说，当地已有类似制度，自己并不认同由此就能推断社会失去自由。&lt;/li&gt;
+&lt;li&gt;有人把反复提交同类提案比作反复测试防线，反对者得每次都成功，支持者只需赢一次。&lt;/li&gt;
+&lt;li&gt;另有人担心，隐私减少尤其会影响借助互联网组织起来表达异议的人。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;7-windscribe-计划迁出加拿大尚未公布新总部-windscribe-is-leaving-canada&#34;&gt;
+  7. Windscribe 计划迁出加拿大，尚未公布新总部 (Windscribe Is Leaving Canada)
+  &lt;a class=&#34;anchor&#34; href=&#34;#7-windscribe-%e8%ae%a1%e5%88%92%e8%bf%81%e5%87%ba%e5%8a%a0%e6%8b%bf%e5%a4%a7%e5%b0%9a%e6%9c%aa%e5%85%ac%e5%b8%83%e6%96%b0%e6%80%bb%e9%83%a8-windscribe-is-leaving-canada&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://windscribe.com/blog/windscribe-is-leaving-canada/&#34;&gt;https://windscribe.com/blog/windscribe-is-leaving-canada/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Windscribe 在 12 月 16 日的公告中说，自 2018 年以来，公司收到 671 次执法机构的数据请求，每次都因没有保存相关日志而无从提供。对它而言，C-22 带来的变化是政府今后可能要求它开始收集过去根本不保存的记录，并禁止它告知客户。&lt;/p&gt;
+&lt;p&gt;公司称，影响其业务的条款尚未开始施行，届时还需有针对它的命令或适用的新规才会产生收集义务。它决定提前搬迁，预计用户仍能照常使用服务。公告说的是总部迁址，没有宣布停止服务加拿大用户，也没有披露当地服务器的去留。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-846-points--评论-177-comments--投稿者sdko--发布时间2026-12-17-060548-0800&#34;&gt;
+  HN 热度 846 points | 评论 177 comments | 投稿者：sdko | 发布时间：2026-12-17 06:05:48 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-846-points--%e8%af%84%e8%ae%ba-177-comments--%e6%8a%95%e7%a8%bf%e8%80%85sdko--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-17-060548-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50926931&#34;&gt;https://news.ycombinator.com/item?id=50926931&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一位长期用户想看看，曾在表决前发出警告的 Meta 和 Signal 接下来会采取什么行动。&lt;/li&gt;
+&lt;li&gt;有人问，即使公司注册地改变，加拿大机房收到命令后，当地出口节点是否也得撤走？&lt;/li&gt;
+&lt;li&gt;一名读者回忆，澳大利亚改动加密和隐私规则后，许多扬言退出的公司并未兑现。&lt;/li&gt;
+&lt;li&gt;有人支持保护通信隐私，却不同意公告对未成年人社交媒体禁令的批评，认为两者应分开讨论。&lt;/li&gt;
+&lt;li&gt;有读者认为，目的地尚未公开，外界就无从判断新司法辖区究竟提供了哪些保障。&lt;/li&gt;
+&lt;li&gt;另一位读者最在意保密要求，因为服务商即便改变了记录行为，也可能无法通知用户。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;8-opencode-260-用-rust-和-rune-替换桌面端-electron-goodbye-electron-native-desktop-and-web-on-rune&#34;&gt;
+  8. OpenCode 2.6.0 用 Rust 和 Rune 替换桌面端 Electron (Goodbye Electron: Native desktop and web on Rune)
+  &lt;a class=&#34;anchor&#34; href=&#34;#8-opencode-260-%e7%94%a8-rust-%e5%92%8c-rune-%e6%9b%bf%e6%8d%a2%e6%a1%8c%e9%9d%a2%e7%ab%af-electron-goodbye-electron-native-desktop-and-web-on-rune&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://opencode.ai/changelog/v2.6.0&#34;&gt;https://opencode.ai/changelog/v2.6.0&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;OpenCode 在 12 月 17 日发布的更新说明中说，新桌面端能自动迁移 2.5.1 版本的用户，浏览器里也能使用同一套应用。团队给出的 Windows 任务管理器低值是 CPU 侧内存 40 MB、GPU 侧内存 90 MB，没有说明这组低值对应多大的项目或多长的会话。&lt;/p&gt;
+&lt;p&gt;发布说明还宣称速度最高提升到原来的 100 倍，但没有列出对应操作、硬件和测量方法，不能当成整套应用的平均提速。对扩展开发者来说，更具体的变化是实验性的图形界面插件：用普通 JavaScript 文件和一份清单即可定义插件，用户批准权限后加载，开发时支持热重载。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-744-points--评论-424-comments--投稿者wondersky--发布时间2026-12-17-230106-0800&#34;&gt;
+  HN 热度 744 points | 评论 424 comments | 投稿者：wondersky | 发布时间：2026-12-17 23:01:06 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-744-points--%e8%af%84%e8%ae%ba-424-comments--%e6%8a%95%e7%a8%bf%e8%80%85wondersky--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-17-230106-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50936753&#34;&gt;https://news.ycombinator.com/item?id=50936753&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有人问，OpenCode 用户中有多少主要使用终端界面，实际能感受到桌面改版的人有多少？&lt;/li&gt;
+&lt;li&gt;一位读者认为，AI 辅助编程可能削弱了动态语言在编写速度上的传统优势。&lt;/li&gt;
+&lt;li&gt;有人一直看好 Canvas 和 WebAssembly 的组合，认为网页应用也会逐渐转向这种绘制方式。&lt;/li&gt;
+&lt;li&gt;一名开发者已用预发布版 Rune 编写内部工具，认为这种项目可以接受框架尚未稳定的维护成本。&lt;/li&gt;
+&lt;li&gt;另一位开发者正反向迁移，把日常开发从 Rust 换到 TypeScript 和 Neutralino，只在部分项目保留 Rust。&lt;/li&gt;
+&lt;li&gt;有读者希望团队在公布运行速度之外，也给出新代码的编译耗时。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;9-google-限量开放安全模型-gemini-titanium-gemini-titanium&#34;&gt;
+  9. Google 限量开放安全模型 Gemini Titanium (Gemini Titanium)
+  &lt;a class=&#34;anchor&#34; href=&#34;#9-google-%e9%99%90%e9%87%8f%e5%bc%80%e6%94%be%e5%ae%89%e5%85%a8%e6%a8%a1%e5%9e%8b-gemini-titanium-gemini-titanium&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/&#34;&gt;https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Google DeepMind 于 12 月 16 日公布这款网络防御模型。Chrome 安全团队把它接入自动查找和修补漏洞的 CodeMender，在 Chromium 的多进程 C++ 代码上测试。Google 还提到 Chrome 团队的整套工作流程年内已落地两千多项安全修复，不能把这个总数都算到 Titanium 名下。&lt;/p&gt;
+&lt;p&gt;安全运营团队另用七项基准评估告警处理能力。Google 报告，在真实客户告警基准上准确率为 85.2%，在模拟事故的根因分析上为 79.9%。两项任务和样本不同，也都不是漏洞检出率。Google 已在部分内部团队试用，外部合作方则要通过比普通 Fairwind 项目更严格的审查。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-736-points--评论-337-comments--投稿者acossta--发布时间2026-12-17-000328-0800&#34;&gt;
+  HN 热度 736 points | 评论 337 comments | 投稿者：acossta | 发布时间：2026-12-17 00:03:28 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-736-points--%e8%af%84%e8%ae%ba-337-comments--%e6%8a%95%e7%a8%bf%e8%80%85acossta--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-17-000328-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50921547&#34;&gt;https://news.ycombinator.com/item?id=50921547&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一名读者希望有能在家庭实验室使用的版本，以便自行评估。&lt;/li&gt;
+&lt;li&gt;有人指出，从已知 Chrome 缺陷出发的测试回答不了另一个问题：找到这些新漏洞前，研究人员筛掉了多少候选报告？&lt;/li&gt;
+&lt;li&gt;有读者希望 Google 公开获准参与的机构名单，方便外界审视这些机构的人权记录。&lt;/li&gt;
+&lt;li&gt;有人问，如果准入条件主要适合大型机构，初创公司是否值得投入时间跟进这类模型？&lt;/li&gt;
+&lt;li&gt;一位读者担心，模型真正开放时，同期其他产品可能早已赶上，内部成绩对当下选型帮助有限。&lt;/li&gt;
+&lt;li&gt;另有人关心自动化审查会怎样改变安全服务市场，特别是依赖源码审计和渗透测试订单的公司。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;10-咨询华为-atlas-本地推理触发-opus-55-限制复测结果不一-tell-hn-opus55-safeguards-trigger-when-asking-about-huawei-gpu-local-models&#34;&gt;
+  10. 咨询华为 Atlas 本地推理触发 Opus 5.5 限制，复测结果不一 (Tell HN: Opus5.5 safeguards trigger when asking about Huawei GPU, local models)
+  &lt;a class=&#34;anchor&#34; href=&#34;#10-%e5%92%a8%e8%af%a2%e5%8d%8e%e4%b8%ba-atlas-%e6%9c%ac%e5%9c%b0%e6%8e%a8%e7%90%86%e8%a7%a6%e5%8f%91-opus-55-%e9%99%90%e5%88%b6%e5%a4%8d%e6%b5%8b%e7%bb%93%e6%9e%9c%e4%b8%8d%e4%b8%80-tell-hn-opus55-safeguards-trigger-when-asking-about-huawei-gpu-local-models&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50933107&#34;&gt;https://news.ycombinator.com/item?id=50933107&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;发帖人想知道，两张 Atlas 300I 搭配使用时需要什么 Linux 驱动和配套硬件、运行本地模型能有多快，以及已有 Atlas 350 可选时该如何考虑。他在问题中提到的 192 GB 显存是自己的配置设想，并非实测结果。&lt;/p&gt;
+&lt;p&gt;据发帖人描述，系统以涉及前沿 AI 为由标记了请求，并将他转到 Opus 5。讨论中，有人照抄原文便能拿到报告，也有人在隐身会话中同样遭到拦截。现有记录不足以确定是产品名称、任务描述还是会话条件触发了判断，更无法证明平台一律禁止讨论本地模型。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-675-points--评论-314-comments--投稿者busssard--发布时间2026-12-17-171812-0800&#34;&gt;
+  HN 热度 675 points | 评论 314 comments | 投稿者：busssard | 发布时间：2026-12-17 17:18:12 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-675-points--%e8%af%84%e8%ae%ba-314-comments--%e6%8a%95%e7%a8%bf%e8%80%85busssard--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-17-171812-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50933107&#34;&gt;https://news.ycombinator.com/item?id=50933107&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一名用户在 Opus 5.5 隐身会话里顺利拿到调研报告，因而怀疑地区或账户历史可能影响结果。&lt;/li&gt;
+&lt;li&gt;另一名用户同样用隐身模式，原文触发了分类标记，稍改措辞后请求才通过。&lt;/li&gt;
+&lt;li&gt;有读者指出，误判最难处理的地方在于无法稳定复现，用户很难判断下一次请求会怎样。&lt;/li&gt;
+&lt;li&gt;一名用户逐字提交后得到正常回答，但回复还提到了美国商务部门对华为昇腾芯片的警告。&lt;/li&gt;
+&lt;li&gt;一位提前付了一年费用的订户说，这类体验让他后悔预付，并打算不再续订。&lt;/li&gt;
+&lt;li&gt;也有人从服务商的选择权出发，认为商业公司没有义务回答用户提出的每个问题。&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+    </item>
+    
+    <item>
+      <title>2026-12-17 Hacker News Top Stories</title>
+      <link>https://supertechfans.com/cn/post/2026-12-17-HackerNews/</link>
+      <pubDate>Thu, 17 Dec 2026 07:55:03 +0800</pubDate>
+      
+      <guid>https://supertechfans.com/cn/post/2026-12-17-HackerNews/</guid>
+      <description>&lt;h1 id=&#34;2026-12-17-hacker-news-top-stories&#34;&gt;
+  2026-12-17 Hacker News Top Stories
+  &lt;a class=&#34;anchor&#34; href=&#34;#2026-12-17-hacker-news-top-stories&#34;&gt;#&lt;/a&gt;
+&lt;/h1&gt;
+&lt;ol&gt;
+&lt;li&gt;研究者 lostfnm 称，7 月向苹果报告的 iOS 沙箱漏洞迟迟没有修复进展，原定秋季修复的提示也已消失，因而公开了研究结果。&lt;/li&gt;
+&lt;li&gt;Open Intelligence Foundation 发起联署，反对 TRACE 法案要求平台把用户身份与其获取的特定外国来源模型及衍生版本关联起来。&lt;/li&gt;
+&lt;li&gt;在首个 Alpha 版推出十年后，comma.ai 发布 openpilot 1.0，首次用一个从 1,000 万分钟人类驾驶记录中训练出的模型同时控制方向、油门和刹车。&lt;/li&gt;
+&lt;li&gt;RTINGS 在 LG G6 上发现，黑底白块测试画面几乎不抖，把黑色换成深灰后改善就消失了。后续固件已修正实际视频的抖动问题。&lt;/li&gt;
+&lt;li&gt;教了 21 年书的 Jay Wamsted 重新尝试在教室前方集中存放手机，这次他先把自己的手机放进去，再邀请学生一起做。&lt;/li&gt;
+&lt;li&gt;Google 推出多模态决策模型 Gemini Decision 2，每百万输入 token 收费 0.10 美元，输出不收费，官方报告端到端延迟为 120 至 170 毫秒。&lt;/li&gt;
+&lt;li&gt;放射科医生 Mark Bekhit 用同一批 70 例 CT 检验模型，四款前沿模型生成的完整报告中，81.4% 至 92.9% 至少有一处可能影响临床处置的重大错误。&lt;/li&gt;
+&lt;li&gt;美国 FTC 公布与 Google 的拟议和解，Google 将支付 10 亿美元，并让家长和学校为儿童选择不含 Gemini 对话的 Google 搜索网页模式。&lt;/li&gt;
+&lt;li&gt;Brian Krebs 采访安全从业者发现，近期多起入侵利用了企业久拖未改的配置和凭据问题，自动化工具缩短了从发现隐患到造成损失的时间。&lt;/li&gt;
+&lt;li&gt;Cloud Lab 用 WebGL 2 在浏览器里实时绘制体积云，用户可以改变太阳方向、飞入云层、逐步查看渲染过程，还能录制 12 秒短片。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&#34;1-研究者称等待苹果近五个月后公开-ios-沙箱漏洞-researcher-releases-ios-zero-day-after-no-response-from-apple&#34;&gt;
+  1. 研究者称等待苹果近五个月后公开 iOS 沙箱漏洞 (Researcher releases iOS zero-day after no response from Apple)
+  &lt;a class=&#34;anchor&#34; href=&#34;#1-%e7%a0%94%e7%a9%b6%e8%80%85%e7%a7%b0%e7%ad%89%e5%be%85%e8%8b%b9%e6%9e%9c%e8%bf%91%e4%ba%94%e4%b8%aa%e6%9c%88%e5%90%8e%e5%85%ac%e5%bc%80-ios-%e6%b2%99%e7%ae%b1%e6%bc%8f%e6%b4%9e-researcher-releases-ios-zero-day-after-no-response-from-apple&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://github.com/lostfnm/hotd0g&#34;&gt;https://github.com/lostfnm/hotd0g&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;lostfnm 在 GitHub 项目 Hotd0g 中写道，他于 2026 年 7 月 24 日发现并上报问题。按他的描述，漏洞会削弱 iOS 对应用所能访问文件的限制，影响部分用户数据，但钥匙串等受保护的数据不在他列出的范围内。关于受影响版本和修复状态，项目页给出的是研究者发布时的判断。&lt;/p&gt;
+&lt;p&gt;在写给苹果的附言里，作者说自己原本希望通过漏洞奖励计划解决问题。等待期间，他得知至少还有两个人独立掌握了这个问题。他担心一旦别人抢先公开，自己既拿不到奖金，也得不到发现者署名。这是他对披露决定的解释，原帖没有附上苹果对个案的答复。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-2477-points--评论-1251-comments--投稿者edent--发布时间2026-12-16-000332-0800&#34;&gt;
+  HN 热度 2477 points | 评论 1251 comments | 投稿者：edent | 发布时间：2026-12-16 00:03:32 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-2477-points--%e8%af%84%e8%ae%ba-1251-comments--%e6%8a%95%e7%a8%bf%e8%80%85edent--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-16-000332-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50906571&#34;&gt;https://news.ycombinator.com/item?id=50906571&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一位读者追问，标题里的“没有回应”和一直没有修复是否指同一件事。&lt;/li&gt;
+&lt;li&gt;有人提醒，研究者等了近五个月才选择公开。&lt;/li&gt;
+&lt;li&gt;有读者认为，仅凭标题很难判断普通用户在什么情况下会受影响。&lt;/li&gt;
+&lt;li&gt;有人担心自动生成的报告越来越多，真正严重的问题反而容易埋在队列里。&lt;/li&gt;
+&lt;li&gt;另一位读者反问，如果 AI 能帮助发现问题，厂商为何没能同样加快处理速度。&lt;/li&gt;
+&lt;li&gt;有人质疑现行奖励机制能否让最早上报的人愿意等到修复完成。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;2-open-intelligence-foundation-呼吁美国国会保护开源和开放权重模型-we-call-upon-congress-to-protect-open-source-and-open-weight-ai&#34;&gt;
+  2. Open Intelligence Foundation 呼吁美国国会保护开源和开放权重模型 (We call upon Congress to protect open source and open-weight A.I.)
+  &lt;a class=&#34;anchor&#34; href=&#34;#2-open-intelligence-foundation-%e5%91%bc%e5%90%81%e7%be%8e%e5%9b%bd%e5%9b%bd%e4%bc%9a%e4%bf%9d%e6%8a%a4%e5%bc%80%e6%ba%90%e5%92%8c%e5%bc%80%e6%94%be%e6%9d%83%e9%87%8d%e6%a8%a1%e5%9e%8b-we-call-upon-congress-to-protect-open-source-and-open-weight-ai&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://openintelligence.foundation/protect-open-models/&#34;&gt;https://openintelligence.foundation/protect-open-models/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;这封公开信把下载模型比作阅读外国论文或查阅数学教材。按基金会对 H.R. 11301 的解读，平台需要收集上传者和下载者的身份信息，并保存能够把个人与具体模型对应起来的记录。签署者担心，这会让独立研究人员在开始一项研究前就必须披露自己的兴趣和方向。&lt;/p&gt;
+&lt;p&gt;基金会要求国会否决提案的现有文本，保留研究、修改、分发和独立运行合法取得模型的自由。信中还特意把开放权重与开源并列。对希望在自有设备上运行、比较和检查模型的团队来说，能否实际拿到权重直接决定了哪些实验可以自己完成。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-1160-points--评论-393-comments--投稿者bluesky1989--发布时间2026-12-16-083657-0800&#34;&gt;
+  HN 热度 1160 points | 评论 393 comments | 投稿者：blueSky1989 | 发布时间：2026-12-16 08:36:57 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-1160-points--%e8%af%84%e8%ae%ba-393-comments--%e6%8a%95%e7%a8%bf%e8%80%85bluesky1989--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-16-083657-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50913048&#34;&gt;https://news.ycombinator.com/item?id=50913048&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有人担心，只剩少数大型实验室供应模型后，定价可能转向按客户创造的价值分成。&lt;/li&gt;
+&lt;li&gt;一位读者从商业动机出发，指出显卡厂商有理由支持更多模型在本地运行。&lt;/li&gt;
+&lt;li&gt;有人提醒，个人做安全防护也需要能自行检查和运行的模型。&lt;/li&gt;
+&lt;li&gt;一位读者回顾了 OpenAI 创立时的非营利定位，追问机构怎样长期兑现开放承诺。&lt;/li&gt;
+&lt;li&gt;有人补充介绍了 OSAI Defense 和 Fight for the Future 的相关倡议。&lt;/li&gt;
+&lt;li&gt;也有人对公开信的类比持保留意见，认为仍需讨论技术能力可能带来的风险。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;3-commaai-发布-openpilot-10转向加速和制动交给同一模型-openpilot-10&#34;&gt;
+  3. comma.ai 发布 openpilot 1.0，转向、加速和制动交给同一模型 (openpilot 1.0)
+  &lt;a class=&#34;anchor&#34; href=&#34;#3-commaai-%e5%8f%91%e5%b8%83-openpilot-10%e8%bd%ac%e5%90%91%e5%8a%a0%e9%80%9f%e5%92%8c%e5%88%b6%e5%8a%a8%e4%ba%a4%e7%bb%99%e5%90%8c%e4%b8%80%e6%a8%a1%e5%9e%8b-openpilot-10&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://blog.comma.ai/openpilot1.0/&#34;&gt;https://blog.comma.ai/openpilot1.0/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;训练时，团队给模型看行车视频，让它预测驾驶者接下来会怎样打方向和加减速。按 comma.ai 的介绍，遇到红灯停车、在车道内行驶、入弯前减速等行为都从驾驶记录中学习。过去要分开处理的横向和纵向控制，如今可以围绕同一段路况共同作出决定。&lt;/p&gt;
+&lt;p&gt;comma.ai 列出的兼容范围包括丰田、现代、福特和 Rivian 等 26 个品牌的 335 款车。系统仍要求驾驶员持续关注路面。新版还有一项独立于辅助驾驶开关的变化，即使没有启用 openpilot 的车辆控制，驾驶员监测功能仍会留意人是否睡着。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-1095-points--评论-429-comments--投稿者aghuang--发布时间2026-12-16-031436-0800&#34;&gt;
+  HN 热度 1095 points | 评论 429 comments | 投稿者：aghuang | 发布时间：2026-12-16 03:14:36 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-1095-points--%e8%af%84%e8%ae%ba-429-comments--%e6%8a%95%e7%a8%bf%e8%80%85aghuang--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-16-031436-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50909348&#34;&gt;https://news.ycombinator.com/item?id=50909348&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有人把 1,000 万分钟折算成连续约 19 年驾驶，想知道其中覆盖了多少不同路况。&lt;/li&gt;
+&lt;li&gt;一位用户说，自己换了通勤路线后常在高速上走走停停，原车巡航一停车就暂停，才开始尝试 comma。&lt;/li&gt;
+&lt;li&gt;有读者一直想试，却发现自家车型不在兼容范围内。&lt;/li&gt;
+&lt;li&gt;另一位读者贴出了厂商按车型查询支持情况的入口。&lt;/li&gt;
+&lt;li&gt;有人询问各国对加装此类驾驶辅助设备的规定有何不同。&lt;/li&gt;
+&lt;li&gt;也有人希望从详细的变更记录和公开代码里看清从 0.11 到 1.0 的跨度。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;4-rtings-发现-lg-电视能认出评测图案稍改底色就又出现抖动-rtings-discovers-tv-firmware-mentioning-their-name-used-to-cheat-during-testing-video&#34;&gt;
+  4. RTINGS 发现 LG 电视能认出评测图案，稍改底色就又出现抖动 (Rtings discovers TV firmware mentioning their name, used to cheat during testing [video])
+  &lt;a class=&#34;anchor&#34; href=&#34;#4-rtings-%e5%8f%91%e7%8e%b0-lg-%e7%94%b5%e8%a7%86%e8%83%bd%e8%ae%a4%e5%87%ba%e8%af%84%e6%b5%8b%e5%9b%be%e6%a1%88%e7%a8%8d%e6%94%b9%e5%ba%95%e8%89%b2%e5%b0%b1%e5%8f%88%e5%87%ba%e7%8e%b0%e6%8a%96%e5%8a%a8-rtings-discovers-tv-firmware-mentioning-their-name-used-to-cheat-during-testing-video&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://www.youtube.com/watch?v=1Lka-hNXP74&#34;&gt;https://www.youtube.com/watch?v=1Lka-hNXP74&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;每秒 25 帧的内容通过 60 Hz 信号播放时，各帧在屏幕上的停留时间可能不一致，平移镜头尤其容易显得一顿一顿。RTINGS 的标准测试成绩近年有所改善，读者却仍在抱怨。评测团队把标准图案换成真实片段，果然在同一台 LG G6 上看到了差异。&lt;/p&gt;
+&lt;p&gt;据视频说明及
+  &lt;a href=&#34;https://arstechnica.com/gadgets/2026/12/lg-tv-firmware-suggests-performance-tuned-for-reviews-site-not-real-life-content/&#34;&gt;《Ars Technica》&lt;/a&gt;对测试和厂商回应的整理，固件会识别与标准图案吻合的亮度分布。LG 随后请团队检查 12 月 1 日的 43.22.38 版固件。RTINGS 确认新版在真实内容上也能消除抖动。亮度和白平衡相关代码里仍出现评测站名称，但仅凭名称无法确定它们怎样影响成绩。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-993-points--评论-318-comments--投稿者zdw--发布时间2026-12-16-082659-0800&#34;&gt;
+  HN 热度 993 points | 评论 318 comments | 投稿者：zdw | 发布时间：2026-12-16 08:26:59 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-993-points--%e8%af%84%e8%ae%ba-318-comments--%e6%8a%95%e7%a8%bf%e8%80%85zdw--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-16-082659-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50912948&#34;&gt;https://news.ycombinator.com/item?id=50912948&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;不少读者想起大众汽车排放测试事件，关注设备能否识别自己正在受测。&lt;/li&gt;
+&lt;li&gt;有人问，既然能让测试画面更流畅，为什么不一直开启同样的处理。&lt;/li&gt;
+&lt;li&gt;一位读者认为，判断是否构成欺诈还得看厂商有没有拿这项分数做宣传。&lt;/li&gt;
+&lt;li&gt;也有人指出，识别错误转换过的帧率本身就是电视需要完成的工作。&lt;/li&gt;
+&lt;li&gt;讨论转到清晰度时，有人提醒，从 4K 信号中辨认原本只有 480p 的素材并不容易。&lt;/li&gt;
+&lt;li&gt;一位准备买电视的读者觉得指标已经太多，很难判断哪些分数能代表自家观看体验。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;5-一位老师解决课堂手机问题的第一步是先交出自己的手机-i-figured-out-how-to-handle-cell-phones-in-my-classroom&#34;&gt;
+  5. 一位老师解决课堂手机问题的第一步，是先交出自己的手机 (I figured out how to handle cell phones in my classroom)
+  &lt;a class=&#34;anchor&#34; href=&#34;#5-%e4%b8%80%e4%bd%8d%e8%80%81%e5%b8%88%e8%a7%a3%e5%86%b3%e8%af%be%e5%a0%82%e6%89%8b%e6%9c%ba%e9%97%ae%e9%a2%98%e7%9a%84%e7%ac%ac%e4%b8%80%e6%ad%a5%e6%98%af%e5%85%88%e4%ba%a4%e5%87%ba%e8%87%aa%e5%b7%b1%e7%9a%84%e6%89%8b%e6%9c%ba-i-figured-out-how-to-handle-cell-phones-in-my-classroom&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://jaywamsted.substack.com/p/i-dont-want-to-brag-but-i-solved&#34;&gt;https://jaywamsted.substack.com/p/i-dont-want-to-brag-but-i-solved&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Wamsted 曾经允许学生把手机反扣在桌上，或放在书包最上层。只要不影响学习，偶尔看一眼、听听音乐都可以。后来，有人上课看 Netflix、刷 TikTok，甚至和隔壁教室的朋友开 FaceTime。他也试过在墙上挂收纳袋，但催学生把手机放进去很快又变成一场争执。&lt;/p&gt;
+&lt;p&gt;据作者在 
+  &lt;a href=&#34;https://jaywamsted.medium.com/i-dont-want-to-brag-but-i-solved-cell-phones-in-the-classroom-724eea1a14ec&#34;&gt;Medium 刊登的同名文章&lt;/a&gt;及 HN 读者对后半篇的转述，新做法仍用那排收纳袋。老师先向全班解释手机如何分散注意力，再当着大家的面把自己的手机放进去。学生眼前多了一个具体示范，也能看见老师愿意和他们一起遵守约定。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-623-points--评论-490-comments--投稿者slhamlet--发布时间2026-12-16-125400-0800&#34;&gt;
+  HN 热度 623 points | 评论 490 comments | 投稿者：SLHamlet | 发布时间：2026-12-16 12:54:00 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-623-points--%e8%af%84%e8%ae%ba-490-comments--%e6%8a%95%e7%a8%bf%e8%80%85slhamlet--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-16-125400-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50915069&#34;&gt;https://news.ycombinator.com/item?id=50915069&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者建议给收纳袋配上充电线，让学生下课时能拿回电量充足的手机。&lt;/li&gt;
+&lt;li&gt;有人说本校过去全靠各班老师自行处理，效果差异很大，后来才改成全校统一规定。&lt;/li&gt;
+&lt;li&gt;一位家长说，当地学区限制上课使用手机，学生的反应出乎意料地好。&lt;/li&gt;
+&lt;li&gt;有人担心部分学生刚离开手机时的焦虑也会干扰专注。&lt;/li&gt;
+&lt;li&gt;也有人列举拍照记笔记、随手查资料等课堂用途。&lt;/li&gt;
+&lt;li&gt;一位读者认为，成年人也习惯在不合适的时候看手机，老师带头放下才是最难的一步。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;6-google-发布-gemini-decision-2一次给数百个问题打分-gemini-decision-2&#34;&gt;
+  6. Google 发布 Gemini Decision 2，一次给数百个问题打分 (Gemini Decision 2)
+  &lt;a class=&#34;anchor&#34; href=&#34;#6-google-%e5%8f%91%e5%b8%83-gemini-decision-2%e4%b8%80%e6%ac%a1%e7%bb%99%e6%95%b0%e7%99%be%e4%b8%aa%e9%97%ae%e9%a2%98%e6%89%93%e5%88%86-gemini-decision-2&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/&#34;&gt;https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;给模型一份通话录音和一张质检表，它可以逐项返回候选答案的概率。开发者预先定义是非题、选择题或评分标准，同一份材料可供数百个问题共用。输入可以是文本、图片、音频、视频或 PDF，调用方直接读取分数，省去了从一段自由回答中提取结论的步骤。&lt;/p&gt;
+&lt;p&gt;Google 称，新版在 256K 长上下文、按评分标准判断、多语言理解和多步推理上进步较大，在 Artificial Analysis Decision Index 上以 79 分并列第一。开发者可在 Google AI Studio 试用，Gemini 企业版也开放了公开预览。价格与上一代相同。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-606-points--评论-179-comments--投稿者ravenical--发布时间2026-12-16-060720-0800&#34;&gt;
+  HN 热度 606 points | 评论 179 comments | 投稿者：ravenical | 发布时间：2026-12-16 06:07:20 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-606-points--%e8%af%84%e8%ae%ba-179-comments--%e6%8a%95%e7%a8%bf%e8%80%85ravenical--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-16-060720-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50911482&#34;&gt;https://news.ycombinator.com/item?id=50911482&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;参加早期试用的读者分享了自己的测试笔记。&lt;/li&gt;
+&lt;li&gt;有人想知道，固定选项能否让低成本模型在重复判断时表现得更稳定。&lt;/li&gt;
+&lt;li&gt;一位用户说，做分段判断很方便，但需要给人解释理由时还得另想办法。&lt;/li&gt;
+&lt;li&gt;有人拿 Jev 的报价作比较，认为只做一次的简单分类对单价更敏感。&lt;/li&gt;
+&lt;li&gt;有开发者指出，部署前最花心思的是找出哪些业务问题能明确写成选项。&lt;/li&gt;
+&lt;li&gt;还有读者介绍了同类开放权重模型，供希望自行部署的团队比较。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;7-从识别单项异常到写完整-ct-报告模型的表现差多少-10-years-after-stop-training-radiologists-ai-fails-81-93-of-full-ct-reports&#34;&gt;
+  7. 从识别单项异常到写完整 CT 报告，模型的表现差多少 (10 years after &amp;ldquo;stop training radiologists&amp;rdquo;, AI fails 81-93% of full CT reports)
+  &lt;a class=&#34;anchor&#34; href=&#34;#7-%e4%bb%8e%e8%af%86%e5%88%ab%e5%8d%95%e9%a1%b9%e5%bc%82%e5%b8%b8%e5%88%b0%e5%86%99%e5%ae%8c%e6%95%b4-ct-%e6%8a%a5%e5%91%8a%e6%a8%a1%e5%9e%8b%e7%9a%84%e8%a1%a8%e7%8e%b0%e5%b7%ae%e5%a4%9a%e5%b0%91-10-years-after-stop-training-radiologists-ai-fails-81-93-of-full-ct-reports&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/&#34;&gt;https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Bekhit 建立的 RadAIBench 共收录 356 例影像，覆盖 X 光、CT 和 MRI。文章重点比较了其中 30 例非增强胸部 CT 和 40 例急诊腹部 CT。模型可以在固定清单上较好地辨认胸腔积液、心脏增大等征象，写完整报告却还得主动找出清单之外的异常，写对位置，并避免凭空添加病变。&lt;/p&gt;
+&lt;p&gt;四款前沿模型每例看到的是 48 张轴位切片拼成的 12 张图。Claude Opus 5.5 对照原放射科报告自动判分，表现最好的 GPT-6.3 Astra 有 13 份报告未发现重大错误。另测的 NVIDIA 专用模型 NV-Reason-CT 读取完整三维数据，重大错误报告占 95.7%。这些数字按整份报告计算，一处重大遗漏就足以让该份报告计入错误组。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-559-points--评论-335-comments--投稿者mbekhit--发布时间2026-12-16-190232-0800&#34;&gt;
+  HN 热度 559 points | 评论 335 comments | 投稿者：mbekhit | 发布时间：2026-12-16 19:02:32 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-559-points--%e8%af%84%e8%ae%ba-335-comments--%e6%8a%95%e7%a8%bf%e8%80%85mbekhit--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-16-190232-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50917761&#34;&gt;https://news.ycombinator.com/item?id=50917761&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一位读者追问，如果让其他放射科医生独立读片，再用同一标准评分，结果会怎样。&lt;/li&gt;
+&lt;li&gt;有人认为通用模型没有围绕这项具体任务充分训练，成绩还有改进空间。&lt;/li&gt;
+&lt;li&gt;有读者希望把医院已经部署的专用影像系统也纳入比较。&lt;/li&gt;
+&lt;li&gt;有人指出，讨论 AI 读片时，不同人心里想的可能分别是识别一种疾病和完成整份报告。&lt;/li&gt;
+&lt;li&gt;也有人认为，既然前沿模型被宣传为能处理广泛任务，直接测试它们就有意义。&lt;/li&gt;
+&lt;li&gt;一位读者设想，如果提前停止培养医生，等到系统失效时，重新建立专业队伍需要多久。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;8-google-同意支付-10-亿美元家长和学校将可关闭搜索中的-ai-对话-google-to-pay-1b-let-schools-opt-out-of-ai-mode-in-ftc-settlement&#34;&gt;
+  8. Google 同意支付 10 亿美元，家长和学校将可关闭搜索中的 AI 对话 (Google to pay $1B, let schools opt out of AI mode in FTC settlement)
+  &lt;a class=&#34;anchor&#34; href=&#34;#8-google-%e5%90%8c%e6%84%8f%e6%94%af%e4%bb%98-10-%e4%ba%bf%e7%be%8e%e5%85%83%e5%ae%b6%e9%95%bf%e5%92%8c%e5%ad%a6%e6%a0%a1%e5%b0%86%e5%8f%af%e5%85%b3%e9%97%ad%e6%90%9c%e7%b4%a2%e4%b8%ad%e7%9a%84-ai-%e5%af%b9%e8%af%9d-google-to-pay-1b-let-schools-opt-out-of-ai-mode-in-ftc-settlement&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/&#34;&gt;https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;据美国联邦贸易委员会公布的案情，Google 曾承诺家长能控制孩子是否使用 Gemini，但部分聊天和搜索功能默认开启，家长没有得到充分告知。即使关掉单独的 Gemini 聊天应用，孩子仍能通过搜索里的 AI 模式与它对话，学校和家长缺少对应的关闭选项。&lt;/p&gt;
+&lt;p&gt;拟议命令要求 Google 提供 Google Search Web 模式，让儿童保留网页搜索，同时移除其中的 Gemini 聊天服务。Google 也不得因为家长或学校选择这种模式就收取更高费用或采取其他惩罚措施。
+  &lt;a href=&#34;https://www.ftc.gov/legal-library/browse/cases-proceedings/2423011-google-gemini&#34;&gt;FTC 案件页&lt;/a&gt;将诉讼状态列为待决。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-544-points--评论-218-comments--投稿者malshe--发布时间2026-12-16-235459-0800&#34;&gt;
+  HN 热度 544 points | 评论 218 comments | 投稿者：malshe | 发布时间：2026-12-16 23:54:59 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-544-points--%e8%af%84%e8%ae%ba-218-comments--%e6%8a%95%e7%a8%bf%e8%80%85malshe--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-16-235459-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50921426&#34;&gt;https://news.ycombinator.com/item?id=50921426&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一位家长说，孩子的学校账户当天早上已经停用了 Gemini。&lt;/li&gt;
+&lt;li&gt;有读者追问，招致这么大一笔罚款的产品决策，在公司内部会怎样追责。&lt;/li&gt;
+&lt;li&gt;有人建议学校重新考虑对 Google 整套服务的依赖。&lt;/li&gt;
+&lt;li&gt;一位读者认为，学生学习阶段尤其需要保留自己思考和推导的过程。&lt;/li&gt;
+&lt;li&gt;另一位读者借计算器和书本打比方，反对把能帮学生省力的工具一概排除。&lt;/li&gt;
+&lt;li&gt;还有人指出，即使学校关闭一个入口，学生也可能转向 ChatGPT 或 Claude。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;9-brian-krebs-谈-ai-如何让企业提前偿还安全技术债-ai-attack-tools-are-making-margin-calls-on-tech-debt&#34;&gt;
+  9. Brian Krebs 谈 AI 如何让企业提前偿还安全技术债 (AI attack tools are making margin calls on tech debt)
+  &lt;a class=&#34;anchor&#34; href=&#34;#9-brian-krebs-%e8%b0%88-ai-%e5%a6%82%e4%bd%95%e8%ae%a9%e4%bc%81%e4%b8%9a%e6%8f%90%e5%89%8d%e5%81%bf%e8%bf%98%e5%ae%89%e5%85%a8%e6%8a%80%e6%9c%af%e5%80%ba-ai-attack-tools-are-making-margin-calls-on-tech-debt&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/&#34;&gt;https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Krebs 用金融市场的追加保证金通知形容这种变化。过去，一家公司可能把几项单看都不严重的问题分到不同团队，等各自排期处理。企业以为把这些问题串起来需要大量人力，因而接受了延期的风险。自动化工具改变了这笔成本账，原先赖以安排修复次序的时间假设也随之失效。&lt;/p&gt;
+&lt;p&gt;报道还提到一个调查难题。犯罪团伙和国家背景组织使用相似的自动化平台后，操作过程会变得很像。受访者说，有些团伙虽然能完成复杂入侵，却会把工作笔记留在缺乏保护的服务器上。单看一次事件中操作的复杂程度，已经很难推断背后团队的经验和资源。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-500-points--评论-288-comments--投稿者notfried--发布时间2026-12-16-112639-0800&#34;&gt;
+  HN 热度 500 points | 评论 288 comments | 投稿者：notfried | 发布时间：2026-12-16 11:26:39 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-500-points--%e8%af%84%e8%ae%ba-288-comments--%e6%8a%95%e7%a8%bf%e8%80%85notfried--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-16-112639-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50914441&#34;&gt;https://news.ycombinator.com/item?id=50914441&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一位自称曾任首席信息安全官的读者说，安全团队多年前就反复提醒管理层注意这些积压问题。&lt;/li&gt;
+&lt;li&gt;有人质疑企业仍把高强度、长时间的人工作业当成遭遇严重入侵的前提。&lt;/li&gt;
+&lt;li&gt;一位读者问，为什么防守方还没有同样普及的自动化工具。&lt;/li&gt;
+&lt;li&gt;另一位读者关注工具能否根据上一轮结果调整下一步工作。&lt;/li&gt;
+&lt;li&gt;有人担心，企业一边用 AI 加快开发，一边也在更快积累新的维护负担。&lt;/li&gt;
+&lt;li&gt;还有读者提醒，报道集中于美国企业和政府机构，其他地区也在面对相似问题。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;10-cloud-lab-在浏览器里实时渲染可以飞进去的云层-volumetric-clouds-in-webgl-2-rendered-in-real-time-in-the-browser&#34;&gt;
+  10. Cloud Lab 在浏览器里实时渲染可以飞进去的云层 (Volumetric clouds in WebGL 2, rendered in real time in the browser)
+  &lt;a class=&#34;anchor&#34; href=&#34;#10-cloud-lab-%e5%9c%a8%e6%b5%8f%e8%a7%88%e5%99%a8%e9%87%8c%e5%ae%9e%e6%97%b6%e6%b8%b2%e6%9f%93%e5%8f%af%e4%bb%a5%e9%a3%9e%e8%bf%9b%e5%8e%bb%e7%9a%84%e4%ba%91%e5%b1%82-volumetric-clouds-in-webgl-2-rendered-in-real-time-in-the-browser&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://cloud-lab-lovis.vercel.app&#34;&gt;https://cloud-lab-lovis.vercel.app&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;打开 Cloud Lab，可以先拖动镜头绕着云层看，再把太阳从一侧移到另一侧，观察云边和阴影怎样变化。切换到飞行模式后，既可以沿预设路线穿过云层，也可以自己控制方向、高度和速度。按空格暂停云的运动和自动飞行，就能固定在同一时刻比较不同设置。&lt;/p&gt;
+&lt;p&gt;检查模式把云的分布和光照拆开呈现，方向键可以逐步切换渲染阶段或预设。想保留画面时，可以隐藏控件，按当前宽高比导出 PNG，也能沿时间轴录一段短片。项目页面同时提供了源代码和 WebGL 引擎下载入口。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-434-points--评论-86-comments--投稿者ericuka--发布时间2026-12-16-181421-0800&#34;&gt;
+  HN 热度 434 points | 评论 86 comments | 投稿者：Ericuka | 发布时间：2026-12-16 18:14:21 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-434-points--%e8%af%84%e8%ae%ba-86-comments--%e6%8a%95%e7%a8%bf%e8%80%85ericuka--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-16-181421-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50917360&#34;&gt;https://news.ycombinator.com/item?id=50917360&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一位读者说，这是自己见过最出色的云层渲染之一，尤其没想到它跑在网页里。&lt;/li&gt;
+&lt;li&gt;有人指出，WebGL 缺少计算着色器，用它实现体积云比用 WebGPU 更费心思。&lt;/li&gt;
+&lt;li&gt;一位写过小型云渲染器的读者想知道，演示里的云形是完全动态生成的，还是挑选过一些好看的初始状态。&lt;/li&gt;
+&lt;li&gt;有人特别喜欢光线散射效果和逐步检查画面的功能。&lt;/li&gt;
+&lt;li&gt;另有人建议接上地形生成器，把它做成一件动态艺术装置。&lt;/li&gt;
+&lt;li&gt;有读者问，这些云的内部表示更接近体素还是神经辐射场。&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+    </item>
+    
+    <item>
+      <title>2026-12-16 Hacker News Top Stories</title>
+      <link>https://supertechfans.com/cn/post/2026-12-16-HackerNews/</link>
+      <pubDate>Wed, 16 Dec 2026 08:55:07 +0800</pubDate>
+      
+      <guid>https://supertechfans.com/cn/post/2026-12-16-HackerNews/</guid>
+      <description>&lt;h1 id=&#34;2026-12-16-hacker-news-top-stories&#34;&gt;
+  2026-12-16 Hacker News Top Stories
+  &lt;a class=&#34;anchor&#34; href=&#34;#2026-12-16-hacker-news-top-stories&#34;&gt;#&lt;/a&gt;
+&lt;/h1&gt;
+&lt;ol&gt;
+&lt;li&gt;OpenAI 推出 Skydive，让用户边说边调整 Mac 上的操作。在 OSWorld 2.1 测试中，同一模型完成一项任务的用时从约 11 分钟降至 2 分钟。&lt;/li&gt;
+&lt;li&gt;Jon Palmisc 表示，收到下架通知后，他与 Arm 取得联系，现已获准继续运营 Armv8-A 和 Armv9-A 指令集参考站。&lt;/li&gt;
+&lt;li&gt;Simon Willison 拿到 GPT-6.3 Astra 制作 30 秒动画的源码，发现它为六张图片专门写了一套 C++ 动画引擎，甚至单独模拟了眼泪。&lt;/li&gt;
+&lt;li&gt;Google 在美国、加拿大、澳大利亚和韩国逐步推出 Gemini agent，成年个人账户用户可免费在同一段对话中安排多项后台任务。&lt;/li&gt;
+&lt;li&gt;初级开发者 akapadia4 发现自己交付得更快，却常常扫过智能体的执行日志就忘了内容，于是向 HN 请教如何保留独立解决问题的能力。&lt;/li&gt;
+&lt;li&gt;OSAI Defense 呼吁美国国会议员反对 H.R. 11301 现有文本，称下载受管模型须提交身份信息，个人上传者还要出示政府签发的证件。&lt;/li&gt;
+&lt;li&gt;设计师 Ethan Marcotte 被突然亮起的麦克风图标吓了一跳，确认应用并未录音后，他写下了用户为什么越来越难信任手边的工具。&lt;/li&gt;
+&lt;li&gt;《Principles of Loop Engineering》提出，自动改代码的系统要看得见目标、能撤回改动，还要在评审队列积压时主动减速。&lt;/li&gt;
+&lt;li&gt;Bryan Cantrill 在 Oxide 的 RFD 801 中讨论技术评审，主张保留人对交付物的直接检查，并把亲手写代码注释视为第一轮自审。&lt;/li&gt;
+&lt;li&gt;Keytremor 在一人一台 M5 MacBook Air 的实验中利用机身振动推断输入，更新后字符恢复率为 91.5%，单键首选命中率为 70%。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&#34;1-openai-发布可用语音实时指挥-mac-的-skydive-skydive&#34;&gt;
+  1. OpenAI 发布可用语音实时指挥 Mac 的 Skydive (Skydive)
+  &lt;a class=&#34;anchor&#34; href=&#34;#1-openai-%e5%8f%91%e5%b8%83%e5%8f%af%e7%94%a8%e8%af%ad%e9%9f%b3%e5%ae%9e%e6%97%b6%e6%8c%87%e6%8c%a5-mac-%e7%9a%84-skydive-skydive&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://openai.com/index/meet-skydive/&#34;&gt;https://openai.com/index/meet-skydive/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;在 macOS 版 ChatGPT 里启动 Skydive 后，用户可以说出或打出要求，看着它在当前桌面上切换应用、点击和输入。做到一半发现方向不对，可以直接插话修改要求。OpenAI 首批向全球 Business Premium 用户，以及欧洲经济区、瑞士和英国以外的 Pro 用户开放。&lt;/p&gt;
+&lt;p&gt;发布页给出了两组速度数字。OpenAI 称操作速度提升超过 10 倍，但从接到任务到交付结果，还要等网页和应用响应。在 OSWorld 2.1 的桌面任务上，前后两版都用 GPT‑6.1 Terra，成功率相近，整项任务的提速约为 5 倍。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-1666-points--评论-1437-comments--投稿者amima--发布时间2026-12-15-030244-0800&#34;&gt;
+  HN 热度 1666 points | 评论 1437 comments | 投稿者：amima | 发布时间：2026-12-15 03:02:44 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-1666-points--%e8%af%84%e8%ae%ba-1437-comments--%e6%8a%95%e7%a8%bf%e8%80%85amima--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-15-030244-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50895017&#34;&gt;https://news.ycombinator.com/item?id=50895017&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者好奇，屏幕上的动作这么快，底层是否另有模型负责即时决策。&lt;/li&gt;
+&lt;li&gt;另一位读者从技术说明里找出了 GPT‑6.1 Terra 的名字。&lt;/li&gt;
+&lt;li&gt;有人觉得最受益的可能是传统企业，现有软件很难整体迁移，却已经有可操作的界面。&lt;/li&gt;
+&lt;li&gt;有读者打趣，演示里的人坐在一整面窗户旁边，却要开口问电脑天气。&lt;/li&gt;
+&lt;li&gt;有人更关注系统在发送或删除前停下来让用户介入的时机。&lt;/li&gt;
+&lt;li&gt;一位读者按各订阅档位能使用的时长估算，觉得持续用语音办公的成本仍然很高。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;2-arm-同意保留社区维护的指令集参考站-permission-received-from-arm-to-keep-running-this-site&#34;&gt;
+  2. Arm 同意保留社区维护的指令集参考站 (Permission received from Arm to keep running this site)
+  &lt;a class=&#34;anchor&#34; href=&#34;#2-arm-%e5%90%8c%e6%84%8f%e4%bf%9d%e7%95%99%e7%a4%be%e5%8c%ba%e7%bb%b4%e6%8a%a4%e7%9a%84%e6%8c%87%e4%bb%a4%e9%9b%86%e5%8f%82%e8%80%83%e7%ab%99-permission-received-from-arm-to-keep-running-this-site&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://arm.jonpalmisc.com/?date=20261214&#34;&gt;https://arm.jonpalmisc.com/?date=20261214&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Jon 在网站首页更新了此前下架通知的处理结果。社区的关注帮他联系到了 Arm 内部能处理这件事的人。他在 HN 补充说，双方通了几次电话，Arm 又在内部与法务确认了细节，最后同意网站继续开放。&lt;/p&gt;
+&lt;p&gt;这个站点把查一条指令需要走的路径缩得很短。读者在任意页面顶部输入指令或系统寄存器名称就能直接跳转，也可以分门别类浏览基础指令、SIMD、SVE、SME 以及 AArch64 和 AArch32 寄存器。搜索依赖 WebAssembly，禁用后仍可手动翻目录。首页也保留了 Arm 官方文档的入口。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-937-points--评论-113-comments--投稿者tech234a--发布时间2026-12-15-022849-0800&#34;&gt;
+  HN 热度 937 points | 评论 113 comments | 投稿者：tech234a | 发布时间：2026-12-15 02:28:49 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-937-points--%e8%af%84%e8%ae%ba-113-comments--%e6%8a%95%e7%a8%bf%e8%80%85tech234a--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-15-022849-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50894458&#34;&gt;https://news.ycombinator.com/item?id=50894458&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;站长本人在评论区感谢帮忙把下架消息传出去的读者。&lt;/li&gt;
+&lt;li&gt;有人希望听到 Arm 内部的叙述，了解最初的通知如何变成授权。&lt;/li&gt;
+&lt;li&gt;一位读者翻出上次讨论，当时已经有人建议 Arm 直接给站点许可。&lt;/li&gt;
+&lt;li&gt;有人找出互联网档案馆八月份的快照，比较早期页面的措辞。&lt;/li&gt;
+&lt;li&gt;有读者希望 Arm 顺便调查一下，为什么这么多人更愿意在这个小站查指令。&lt;/li&gt;
+&lt;li&gt;一位并不写 Arm 汇编的用户说，自己从上个月看到下架消息起就一直惦记着结果。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;3-simon-willison-拆解-gpt-63-astra-制作动画和三维模型的过程-gpt-63-astra-is-a-beast-at-video-creation-and-3d-modeling&#34;&gt;
+  3. Simon Willison 拆解 GPT-6.3 Astra 制作动画和三维模型的过程 (GPT-6.3 Astra is a beast at video creation and 3D modeling)
+  &lt;a class=&#34;anchor&#34; href=&#34;#3-simon-willison-%e6%8b%86%e8%a7%a3-gpt-63-astra-%e5%88%b6%e4%bd%9c%e5%8a%a8%e7%94%bb%e5%92%8c%e4%b8%89%e7%bb%b4%e6%a8%a1%e5%9e%8b%e7%9a%84%e8%bf%87%e7%a8%8b-gpt-63-astra-is-a-beast-at-video-creation-and-3d-modeling&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://simonwillison.net/2026/Dec/13/astra-is-a-beast/&#34;&gt;https://simonwillison.net/2026/Dec/13/astra-is-a-beast/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Willison 在 iOS 版 ChatGPT 的新会话里选用 Astra Ultra，让模型尽可能夸张地模仿网上泛滥的 AI 短片。看完小猫和鹈鹕的故事，他又向模型索取了包含构建脚本的压缩包。里面有 1,635 行 C++、660 行 Python 和 158 行 JavaScript，连字幕在哪一刻出现、哪个词换颜色都写进了程序。&lt;/p&gt;
+&lt;p&gt;另一次，他让 Codex 调用 Blender，参考网上的照片制作一段鸮鹦鹉视频。首帧的羽毛细节很漂亮，播放后脸和身体的动作却衔接不上。他打开约 130 MB 的工程文件，发现模型只做了镜头拍得到的部分。换个机位，原来画面里看不见的缺口就暴露出来了。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-899-points--评论-428-comments--投稿者bigwheels--发布时间2026-12-15-084150-0800&#34;&gt;
+  HN 热度 899 points | 评论 428 comments | 投稿者：bigwheels | 发布时间：2026-12-15 08:41:50 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-899-points--%e8%af%84%e8%ae%ba-428-comments--%e6%8a%95%e7%a8%bf%e8%80%85bigwheels--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-15-084150-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50899404&#34;&gt;https://news.ycombinator.com/item?id=50899404&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者感叹，写代码的成本低到一定程度后，专为半分钟视频写一套用完即弃的引擎也说得通了。&lt;/li&gt;
+&lt;li&gt;有人好奇 Astra 为什么偏爱 C++，猜测与游戏开发语料有关，但没有训练数据方面的证据。&lt;/li&gt;
+&lt;li&gt;一位花了大半个周末给朋友做二十分钟动画的用户认为，建模是这款模型最突出的能力。&lt;/li&gt;
+&lt;li&gt;另一位想把模型拿去实际做 3D 打印的读者却相当失望。&lt;/li&gt;
+&lt;li&gt;有人大胆预测，程序绘图将取代许多目前依靠扩散模型完成的工作。&lt;/li&gt;
+&lt;li&gt;还有读者把这种变化比作数字制作工具普及，关心制作成本下降后谁能参与创作。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;4-google-将日程邮件和后台任务放进-gemini-的连续对话-gemini-agent&#34;&gt;
+  4. Google 将日程、邮件和后台任务放进 Gemini 的连续对话 (Gemini Agent)
+  &lt;a class=&#34;anchor&#34; href=&#34;#4-google-%e5%b0%86%e6%97%a5%e7%a8%8b%e9%82%ae%e4%bb%b6%e5%92%8c%e5%90%8e%e5%8f%b0%e4%bb%bb%e5%8a%a1%e6%94%be%e8%bf%9b-gemini-%e7%9a%84%e8%bf%9e%e7%bb%ad%e5%af%b9%e8%af%9d-gemini-agent&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://gemini.google/overview/agent/&#34;&gt;https://gemini.google/overview/agent/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;用户可以在通话中把摄像头画面或屏幕展示给 Gemini，聊清楚要办的事，挂断后让它继续处理。它能从 Gmail 提取日程写入 Google 日历、起草回复、比较价格，也能结合邮件和日历主动提醒时间冲突、未付账单或紧急来信。&lt;/p&gt;
+&lt;p&gt;长期对话之外，原有的独立聊天和笔记本仍可使用。Google 列出的功能也有地区差别。美国、加拿大和澳大利亚的用户可以让它给当地商家打电话，美国用户还可以用 Google Pay 结账。移动端支持的语言数量不能直接当作首批开放的国家数量。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-623-points--评论-311-comments--投稿者asdfologist--发布时间2026-12-15-011231-0800&#34;&gt;
+  HN 热度 623 points | 评论 311 comments | 投稿者：asdfologist | 发布时间：2026-12-15 01:12:31 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-623-points--%e8%af%84%e8%ae%ba-311-comments--%e6%8a%95%e7%a8%bf%e8%80%85asdfologist--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-15-011231-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50893169&#34;&gt;https://news.ycombinator.com/item?id=50893169&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一位德国读者打开链接只看到 Gemini 普通首页，四处找不到新功能。&lt;/li&gt;
+&lt;li&gt;另一位遇到跳转的用户分享了网页存档，方便其他地区的人阅读。&lt;/li&gt;
+&lt;li&gt;一位已经试用的读者说，系统判断他关心什么的能力好得让他有点不安。&lt;/li&gt;
+&lt;li&gt;有人平时很喜欢 Gemini，却不愿意启用这项功能。&lt;/li&gt;
+&lt;li&gt;有读者追问，能否从长期对话里彻底删除某一段会话。&lt;/li&gt;
+&lt;li&gt;还有人想弄清楚它与 Gemini Spark 的关系，是产品改名还是另一个入口。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;5-ask-hn用-ai-写代码越来越快怎样才能继续长本事-ask-hn-how-do-i-stop-getting-dumber&#34;&gt;
+  5. Ask HN：用 AI 写代码越来越快，怎样才能继续长本事？ (Ask HN: How do I stop getting dumber)
+  &lt;a class=&#34;anchor&#34; href=&#34;#5-ask-hn%e7%94%a8-ai-%e5%86%99%e4%bb%a3%e7%a0%81%e8%b6%8a%e6%9d%a5%e8%b6%8a%e5%bf%ab%e6%80%8e%e6%a0%b7%e6%89%8d%e8%83%bd%e7%bb%a7%e7%bb%ad%e9%95%bf%e6%9c%ac%e4%ba%8b-ask-hn-how-do-i-stop-getting-dumber&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50906074&#34;&gt;https://news.ycombinator.com/item?id=50906074&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;新工具帮 akapadia4 提高了产量，团队对交付速度的预期也跟着提高。过去可能需要自己查资料、试错和调试的工作，如今只要把要求转交给智能体，再等它给出结果。最让他不安的是，读完一轮执行记录，自己几乎说不出学到了什么。&lt;/p&gt;
+&lt;p&gt;Simon Willison 在回帖中提到 Brad Fitzpatrick 在《Coders at Work》里谈过的经验。做 LiveJournal 时，往技术栈下层多学一点，常常能反过来帮助解决上层的问题。沿着一次具体的性能异常去追数据如何存放，就给了学习一个比读完所有生成日志更清楚的目标。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-564-points--评论-417-comments--投稿者akapadia4--发布时间2026-12-15-232614-0800&#34;&gt;
+  HN 热度 564 points | 评论 417 comments | 投稿者：akapadia4 | 发布时间：2026-12-15 23:26:14 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-564-points--%e8%af%84%e8%ae%ba-417-comments--%e6%8a%95%e7%a8%bf%e8%80%85akapadia4--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-15-232614-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50906074&#34;&gt;https://news.ycombinator.com/item?id=50906074&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有人建议每天留一小时手写个人项目，只查手册页和其他代码。&lt;/li&gt;
+&lt;li&gt;一位读者正让智能体出数学和物理练习题，打印出来自己做，顺便补多年没碰过的知识。&lt;/li&gt;
+&lt;li&gt;有人认为需要重新选择学习重点，工具变化后，并非每项过去必备的手艺都同样重要。&lt;/li&gt;
+&lt;li&gt;有读者建议参与有真实客户、需求还会不断变化的项目。&lt;/li&gt;
+&lt;li&gt;另有人指出，追求眼前最快交付和给自己保留练习机会之间确实有冲突。&lt;/li&gt;
+&lt;li&gt;一位读者把睡眠和饮食排在学习技巧之前，提醒提问者先看看自己是否休息够了。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;6-osai-defense-反对美国-trace-法案对部分开放模型设置身份核验要求-tell-congress-no-id-checks-for-open-models&#34;&gt;
+  6. OSAI Defense 反对美国 TRACE 法案对部分开放模型设置身份核验要求 (Tell Congress: No ID Checks for Open Models)
+  &lt;a class=&#34;anchor&#34; href=&#34;#6-osai-defense-%e5%8f%8d%e5%af%b9%e7%be%8e%e5%9b%bd-trace-%e6%b3%95%e6%a1%88%e5%af%b9%e9%83%a8%e5%88%86%e5%bc%80%e6%94%be%e6%a8%a1%e5%9e%8b%e8%ae%be%e7%bd%ae%e8%ba%ab%e4%bb%bd%e6%a0%b8%e9%aa%8c%e8%a6%81%e6%b1%82-tell-congress-no-id-checks-for-open-models&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://osaidefense.org/campaigns/stop-the-trace-act/&#34;&gt;https://osaidefense.org/campaigns/stop-the-trace-act/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;据 OSAI Defense 整理，众议员 Josh Gottheimer 和 John Moolenaar 于 12 月 9 日提出 TRACE 法案。按该组织对提案的解读，托管网站在提供受管模型下载前，需收集姓名、国家、所属机构以及经验证的电子邮箱和电话号码，并记录所下载的模型、时间和 IP 地址。&lt;/p&gt;
+&lt;p&gt;该组织最担心的是衍生模型的范围。若起点是来自法案所指外国相关实体的模型，美国开发者在其基础上修改的版本也可能被纳入。提案对记录用途设有限制，但小型托管站仍要承担核验和保存记录的工作。页面列出的是倡议组织反对的提案条款，尚未成为普遍生效的下载规则。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-541-points--评论-117-comments--投稿者bilsbie--发布时间2026-12-15-003217-0800&#34;&gt;
+  HN 热度 541 points | 评论 117 comments | 投稿者：bilsbie | 发布时间：2026-12-15 00:32:17 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-541-points--%e8%af%84%e8%ae%ba-117-comments--%e6%8a%95%e7%a8%bf%e8%80%85bilsbie--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-15-003217-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50892409&#34;&gt;https://news.ycombinator.com/item?id=50892409&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有人认为，依赖开放权重做产品的企业会先感受到法律适用范围不确定带来的成本。&lt;/li&gt;
+&lt;li&gt;一位读者以 Qwen3.5-0.8B 单月逾百万次下载为例，质疑文件广泛流传后还能限制到什么程度。&lt;/li&gt;
+&lt;li&gt;有人把这件事与越来越多网站要求提交面部图像的经历联系起来。&lt;/li&gt;
+&lt;li&gt;有读者认为，其他行业中使用开放模型的公司也应该参与讨论。&lt;/li&gt;
+&lt;li&gt;有人担心，普通用户写信很难抵过有充足预算的游说团体。&lt;/li&gt;
+&lt;li&gt;还有人询问电子前哨基金会是否已经就提案表态。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;7-ethan-marcotte-在自己的电脑上也找不到安心工作的地方-no-home&#34;&gt;
+  7. Ethan Marcotte 在自己的电脑上也找不到安心工作的地方 (No home)
+  &lt;a class=&#34;anchor&#34; href=&#34;#7-ethan-marcotte-%e5%9c%a8%e8%87%aa%e5%b7%b1%e7%9a%84%e7%94%b5%e8%84%91%e4%b8%8a%e4%b9%9f%e6%89%be%e4%b8%8d%e5%88%b0%e5%ae%89%e5%bf%83%e5%b7%a5%e4%bd%9c%e7%9a%84%e5%9c%b0%e6%96%b9-no-home&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://ethanmarcotte.com/wrote/no-home/&#34;&gt;https://ethanmarcotte.com/wrote/no-home/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Marcotte 正照客户反馈修改网站，设计稿上方突然弹出一个小窗口，里面的麦克风图标亮着蓝光。他不知道自己碰了什么，随即开始担心声音存在哪里、谁能听到、会不会拿去训练模型。他合上电脑，出门走了一圈。&lt;/p&gt;
+&lt;p&gt;回来后，他重新调出窗口，点下麦克风才看到 macOS 请求授权，确认先前并没有录音。他在文章里用自己画的示意图还原现场，隐去了产品名。一次误会只花几分钟就能澄清，令他疲惫的是每次软件更新后，都可能又要研究权限、隐私条款和关闭功能的办法，才能回到熟悉的工作状态。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-539-points--评论-218-comments--投稿者mikhael--发布时间2026-12-15-021513-0800&#34;&gt;
+  HN 热度 539 points | 评论 218 comments | 投稿者：mikhael | 发布时间：2026-12-15 02:15:13 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-539-points--%e8%af%84%e8%ae%ba-218-comments--%e6%8a%95%e7%a8%bf%e8%80%85mikhael--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-15-021513-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50894248&#34;&gt;https://news.ycombinator.com/item?id=50894248&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一位读者提醒，macOS 自己会显示麦克风和摄像头的使用状态，可以和应用内图标分开看。&lt;/li&gt;
+&lt;li&gt;有人觉得即使麦克风没开，应用擅自抢走输入焦点也足够令人恼火。&lt;/li&gt;
+&lt;li&gt;一位读者列出每天要关掉的弹窗，从 Cookie 提示到订阅邀请，真正的页面总得等一会儿才能看到。&lt;/li&gt;
+&lt;li&gt;有人担心作者隐去产品名后，负责这个功能的团队可能永远收不到反馈。&lt;/li&gt;
+&lt;li&gt;有读者以 Confluence 为例，怀念过去打开文档就能动手修改的工具。&lt;/li&gt;
+&lt;li&gt;也有人喜欢作者个人网站的简洁设计，觉得它恰好示范了另一种体验。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;8-如何让-ai-在反复修改软件时知道何时停手-principles-of-loop-engineering&#34;&gt;
+  8. 如何让 AI 在反复修改软件时知道何时停手 (Principles of Loop Engineering)
+  &lt;a class=&#34;anchor&#34; href=&#34;#8-%e5%a6%82%e4%bd%95%e8%ae%a9-ai-%e5%9c%a8%e5%8f%8d%e5%a4%8d%e4%bf%ae%e6%94%b9%e8%bd%af%e4%bb%b6%e6%97%b6%e7%9f%a5%e9%81%93%e4%bd%95%e6%97%b6%e5%81%9c%e6%89%8b-principles-of-loop-engineering&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://jonathannen.com/principles-of-loop-engineering/&#34;&gt;https://jonathannen.com/principles-of-loop-engineering/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;作者假设团队已经有 500 个拉取请求等着处理。这时智能体再写出一个补丁，只会让队伍更长。要让它持续工作，先得知道什么算改善、一次退步最多能承受多少，以及多久才能观察到改动的后果。反馈传得越慢，发现方向走偏时要撤回的工作就越多。&lt;/p&gt;
+&lt;p&gt;他建议把测试和评估工具放进代码仓库，让修正能留给下一轮使用。智能体也要能删掉不再需要的代码。执行任务的程序不能自行改写约束自己的规则，规则可以交给另一套流程调整。最后还要预先约定触发暂停的数值，并给人保留随时叫停的手段。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-516-points--评论-333-comments--投稿者goatley--发布时间2026-12-15-193541-0800&#34;&gt;
+  HN 热度 516 points | 评论 333 comments | 投稿者：goatley | 发布时间：2026-12-15 19:35:41 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-516-points--%e8%af%84%e8%ae%ba-333-comments--%e6%8a%95%e7%a8%bf%e8%80%85goatley--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-15-193541-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50903585&#34;&gt;https://news.ycombinator.com/item?id=50903585&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者指出，控制论早就研究过根据反馈持续调节系统的问题。&lt;/li&gt;
+&lt;li&gt;另一位读者认为，文中的比喻太多，难以看出哪些办法真能落地。&lt;/li&gt;
+&lt;li&gt;有团队正在尝试把反复测试和修正用于自动完成系统集成。&lt;/li&gt;
+&lt;li&gt;一位开发者好奇，是否只有自己平时根本不用拉取请求。&lt;/li&gt;
+&lt;li&gt;有人回应，独自维护项目时确实可以省略这一步。&lt;/li&gt;
+&lt;li&gt;另有人担心，如果发布和回滚都太容易，团队可能习惯频繁推出粗糙的改动。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;9-oxide-如何评审代码原理图和其他技术成果-technical-review-at-oxide&#34;&gt;
+  9. Oxide 如何评审代码、原理图和其他技术成果 (Technical Review at Oxide)
+  &lt;a class=&#34;anchor&#34; href=&#34;#9-oxide-%e5%a6%82%e4%bd%95%e8%af%84%e5%ae%a1%e4%bb%a3%e7%a0%81%e5%8e%9f%e7%90%86%e5%9b%be%e5%92%8c%e5%85%b6%e4%bb%96%e6%8a%80%e6%9c%af%e6%88%90%e6%9e%9c-technical-review-at-oxide&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://rfd.shared.oxide.computer/rfd/0801&#34;&gt;https://rfd.shared.oxide.computer/rfd/0801&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;在 Oxide，评审可以短到在 Slack 上回应一句话，也可以细到逐行读代码、逐处看电路原理图。内部服务、调试工具、软件原型和最终交付给客户的硬件承担的风险不同。Cantrill 因而没有给所有工作规定同一套审批步骤，而是先解释团队希望通过评审发现什么。&lt;/p&gt;
+&lt;p&gt;文档专门讨论了让大模型代写注释的代价。开发者把代码背后的理由写成连贯文字时，往往会发现自己还没想清楚的地方。若等实现完成后再让模型根据代码反推一段说明，读者可能看到流畅的文字，作者却少了一次检验自身判断的机会。这份提案仍处于讨论阶段。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-503-points--评论-173-comments--投稿者steveklabnik--发布时间2026-12-15-032533-0800&#34;&gt;
+  HN 热度 503 points | 评论 173 comments | 投稿者：steveklabnik | 发布时间：2026-12-15 03:25:33 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-503-points--%e8%af%84%e8%ae%ba-173-comments--%e6%8a%95%e7%a8%bf%e8%80%85steveklabnik--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-15-032533-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50895419&#34;&gt;https://news.ycombinator.com/item?id=50895419&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一位 Oxide 团队成员说，写这份文档的起因之一是公司内部对评审方式存在分歧。&lt;/li&gt;
+&lt;li&gt;有团队先让 Claude 判断每个拉取请求的风险，再决定要不要请人介入。&lt;/li&gt;
+&lt;li&gt;另一家公司允许 Greptile 给满分的改动跳过人工评审，但关键模块仍须代码负责人把关。&lt;/li&gt;
+&lt;li&gt;一位读者说，自己公司连评审意见和按意见修改代码都要求自动完成。&lt;/li&gt;
+&lt;li&gt;有人特别赞同手写注释的价值，认为把想法写出来本身就是一次检查。&lt;/li&gt;
+&lt;li&gt;也有人本想看到应对智能体大量产出代码的具体评审流程，读完觉得仍缺少可照做的步骤。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;10-macbook-的内置运动传感器能感受到敲键动作-macbooks-can-feel-what-you-type-read-keystrokes-from-the-built-in-motion-sensor&#34;&gt;
+  10. MacBook 的内置运动传感器能感受到敲键动作 (MacBooks can feel what you type: read keystrokes from the built-in motion sensor)
+  &lt;a class=&#34;anchor&#34; href=&#34;#10-macbook-%e7%9a%84%e5%86%85%e7%bd%ae%e8%bf%90%e5%8a%a8%e4%bc%a0%e6%84%9f%e5%99%a8%e8%83%bd%e6%84%9f%e5%8f%97%e5%88%b0%e6%95%b2%e9%94%ae%e5%8a%a8%e4%bd%9c-macbooks-can-feel-what-you-type-read-keystrokes-from-the-built-in-motion-sensor&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://github.com/ds-kimi/keytremor&#34;&gt;https://github.com/ds-kimi/keytremor&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;敲击笔记本键盘时，机身会有很轻微的振动。Keytremor 作者用自己的 M5 MacBook Air 做了 12 次短时输入实验，共记录 17,458 次带标签的按键。作者称，测试时读取内置运动传感器并没有出现系统权限提示。项目展示了这类看似跟文字无关的传感器可能带来的隐私问题。&lt;/p&gt;
+&lt;p&gt;首发时，在已知按键时刻的条件下，模型对单个键的第一猜有 68% 正确，结合上下文能恢复 87.9% 的字符。12 月 15 日更新沿用同一批记录，两项结果分别升至 70% 和 91.5%。测试用的是训练时没见过的输入片段，但打字的人、电脑都没换。换一个人或另一台机器是否还能达到相同水平，实验没有回答。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-456-points--评论-156-comments--投稿者darealdodo--发布时间2026-12-15-044321-0800&#34;&gt;
+  HN 热度 456 points | 评论 156 comments | 投稿者：daRealDodo | 发布时间：2026-12-15 04:43:21 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-456-points--%e8%af%84%e8%ae%ba-156-comments--%e6%8a%95%e7%a8%bf%e8%80%85darealdodo--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-15-044321-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50896804&#34;&gt;https://news.ycombinator.com/item?id=50896804&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者补上了项目所依据的
+  &lt;a href=&#34;https://arxiv.org/abs/2609.21569&#34;&gt;研究论文&lt;/a&gt;。&lt;/li&gt;
+&lt;li&gt;有人想起早年根据敲击声音判断按键的实验。&lt;/li&gt;
+&lt;li&gt;一位读者说自己也试过类似项目，在候选词很少且固定时效果不错。&lt;/li&gt;
+&lt;li&gt;有人好奇，笔记本最初为什么要装运动传感器。&lt;/li&gt;
+&lt;li&gt;有读者预计 macOS 今后会为这类数据增加单独的授权提示。&lt;/li&gt;
+&lt;li&gt;还有人联想到用 Wi-Fi 信号感知心跳的研究，担心普通设备无意间透露越来越多的个人信息。&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+    </item>
+    
+    <item>
+      <title>2026-12-15 Hacker News Top Stories</title>
+      <link>https://supertechfans.com/cn/post/2026-12-15-HackerNews/</link>
+      <pubDate>Tue, 15 Dec 2026 09:10:24 +0800</pubDate>
+      
+      <guid>https://supertechfans.com/cn/post/2026-12-15-HackerNews/</guid>
+      <description>&lt;h1 id=&#34;2026-12-15-hacker-news-top-stories&#34;&gt;
+  2026-12-15 Hacker News Top Stories
+  &lt;a class=&#34;anchor&#34; href=&#34;#2026-12-15-hacker-news-top-stories&#34;&gt;#&lt;/a&gt;
+&lt;/h1&gt;
+&lt;ol&gt;
+&lt;li&gt;DeepSeek 用英伟达 GPU 和昇腾 950DT 联合训练 V4.1-Flash-1214，网页、App 和 API 同步切换，调用方式和价格不变。&lt;/li&gt;
+&lt;li&gt;开源开发者 Tadhg Lewis 记录了逾 5,553 澳元未付或严重迟付的 GitHub Sponsors 赞助款，其中他自己的 750 澳元等了 131 天。&lt;/li&gt;
+&lt;li&gt;Gravity Linux 将 M4 系列 Mac 和 MacBook Neo 纳入 Alpha 支持范围，加入 Vulkan 1.4 和 USB-C 外接显示器支持，M5 MacBook Air 仍待发布。&lt;/li&gt;
+&lt;li&gt;Canonical 文档负责人 Daniele Procida 将于年底离职，计划用 2027 年一整年与纳米比亚的学校、企业和政府部门开展开源项目。&lt;/li&gt;
+&lt;li&gt;Kidscreen 援引调查称，Alpha 世代和 Z 世代年轻观众对影视中使用 AI 的净接受度从 −6% 降到 −16%，下降 10 个百分点。&lt;/li&gt;
+&lt;li&gt;HashiCorp 确认 HCP Terraform 环境发生未经授权的访问，预计美东时间 12 月 14 日晚 8 点恢复服务，租户需自行重新启用操作。&lt;/li&gt;
+&lt;li&gt;JacquesLRB 担心自动化既会减少白领岗位，又会让转行者挤进同一批工种，向 HN 读者请教如何在不确定中维持生活和工作的动力。&lt;/li&gt;
+&lt;li&gt;开发者 FaridSafi 报告，Linux 上的 Antigravity CLI 1.5.11 每秒重写整份后台任务日志，约三个半小时累计写入 287 GB。&lt;/li&gt;
+&lt;li&gt;SID Research 估算，按 2026 年的生成量折算，大模型平均每 15 天输出的 token 就相当于可被索引的公开网页所含的全部文本。&lt;/li&gt;
+&lt;li&gt;HN 用户 david927 的月度项目帖收到逾 1,200 条评论，开发者展示了全球直播地图、从零编写的 C 浏览器和能追溯删表操作的 Rust 数据库。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&#34;1-deepseek-更新-v41-flashapi-价格不变-deepseek-v41-flash-1214&#34;&gt;
+  1. DeepSeek 更新 V4.1 Flash，API 价格不变 (DeepSeek-v4.1-Flash-1214)
+  &lt;a class=&#34;anchor&#34; href=&#34;#1-deepseek-%e6%9b%b4%e6%96%b0-v41-flashapi-%e4%bb%b7%e6%a0%bc%e4%b8%8d%e5%8f%98-deepseek-v41-flash-1214&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://api-docs.deepseek.com/zh-cn/updates/&#34;&gt;https://api-docs.deepseek.com/zh-cn/updates/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;12 月 14 日，DeepSeek 将 deepseek-flash 指向 1214 版。此前接入 1017 版的开发者即使没改代码，也会用到新模型。此次更新着重改善智能体在长时间、多步骤任务中的表现，官方同时比较了完成任务的耗时与成绩。&lt;/p&gt;
+&lt;p&gt;新版在 Terminal Bench 4.1 得到 61.1 分，在 SWE-sweep 得到 13.1 分。读成绩时有两个容易漏掉的条件。编程智能体使用 Claude Code 框架，OSWorld V2.1 的 83.3 分则来自官方无网子集的 82 道题。后者限制联网，目的是防止模型直接检索答案。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-1858-points--评论-802-comments--投稿者dares2573--发布时间2026-12-14-204017-0800&#34;&gt;
+  HN 热度 1858 points | 评论 802 comments | 投稿者：dares2573 | 发布时间：2026-12-14 20:40:17 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-1858-points--%e8%af%84%e8%ae%ba-802-comments--%e6%8a%95%e7%a8%bf%e8%80%85dares2573--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-14-204017-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50889013&#34;&gt;https://news.ycombinator.com/item?id=50889013&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者贴出 Hugging Face 上的模型页面，方便想自行部署的人查看。&lt;/li&gt;
+&lt;li&gt;一位用户说，能在自己的服务器上运行，是他持续选用 DeepSeek 的原因。&lt;/li&gt;
+&lt;li&gt;有人整理了 SWE-sweep 的成绩，特别提到新版的 13.1% 和 GPT-6.2 Sol 的 11.6%。&lt;/li&gt;
+&lt;li&gt;另有读者对分数能否复现持保留态度。&lt;/li&gt;
+&lt;li&gt;有人追问训练是否采用了新的蒸馏来源，帖子里没有给出证据。&lt;/li&gt;
+&lt;li&gt;一位刚花了整个周末比较多款模型的用户感叹，自己的角色扮演测试又得加一个版本。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;2-github-sponsors-的赞助款为何迟迟不到账-github-sponsors-is-still-not-paying-thousands-of-dollars-to-open-source-devs&#34;&gt;
+  2. GitHub Sponsors 的赞助款为何迟迟不到账 (GitHub Sponsors is still not paying thousands of dollars to open source devs)
+  &lt;a class=&#34;anchor&#34; href=&#34;#2-github-sponsors-%e7%9a%84%e8%b5%9e%e5%8a%a9%e6%ac%be%e4%b8%ba%e4%bd%95%e8%bf%9f%e8%bf%9f%e4%b8%8d%e5%88%b0%e8%b4%a6-github-sponsors-is-still-not-paying-thousands-of-dollars-to-open-source-devs&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://tadhglewis.dev/github-sponsors-not-paid/&#34;&gt;https://tadhglewis.dev/github-sponsors-not-paid/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;开发者 hyperknot 一笔 1,000 美元的捐款曾被列出同额手续费。GitHub 很快处理了那起事件，Tadhg Lewis 却一直在追问另一个问题。早在 2025 年，他就报告过已收取的赞助款迟迟没有转给维护者。按他引用的条款，付款期限为 60 天，他本人多次联系支持团队才收到钱。&lt;/p&gt;
+&lt;p&gt;Lewis 从公开求助帖逐笔汇总，把仍在等待的款项和投诉后才迟迟到账的款项都算了进去。因此，5,553 澳元不能当作 GitHub 目前仍欠的余额。公开投诉也只能反映主动发声的那部分人，无法据此算出整个平台的延付率。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-1658-points--评论-258-comments--投稿者tadhglewis--发布时间2026-12-14-195231-0800&#34;&gt;
+  HN 热度 1658 points | 评论 258 comments | 投稿者：tadhglewis | 发布时间：2026-12-14 19:52:31 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-1658-points--%e8%af%84%e8%ae%ba-258-comments--%e6%8a%95%e7%a8%bf%e8%80%85tadhglewis--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-14-195231-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50888574&#34;&gt;https://news.ycombinator.com/item?id=50888574&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有维护者说，自己曾经向同行推荐过这条靠开源工作获得收入的途径。&lt;/li&gt;
+&lt;li&gt;有赞助者表示今后会绕开 GitHub，直接支持喜欢的项目。&lt;/li&gt;
+&lt;li&gt;有人认为迟付应该计息，收款人失去了这段时间使用资金的机会。&lt;/li&gt;
+&lt;li&gt;另一位读者主张加倍赔付，让平台承担拖延的成本。&lt;/li&gt;
+&lt;li&gt;有人猜测更严格的身份核验可能影响付款，但没有给出这些案例的核验记录。&lt;/li&gt;
+&lt;li&gt;有读者对比两起事件的响应速度，质疑维护者是否只有把问题闹大才能得到答复。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;3-gravity-linux-为-m4-mac-和-macbook-neo-发布-alpha-版-linux-for-m4-macs-with-vulkan-14-m5-launch-imminent-gravity-linux-release&#34;&gt;
+  3. Gravity Linux 为 M4 Mac 和 MacBook Neo 发布 Alpha 版 (Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release)
+  &lt;a class=&#34;anchor&#34; href=&#34;#3-gravity-linux-%e4%b8%ba-m4-mac-%e5%92%8c-macbook-neo-%e5%8f%91%e5%b8%83-alpha-%e7%89%88-linux-for-m4-macs-with-vulkan-14-m5-launch-imminent-gravity-linux-release&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://gravitylinux.org/blog/m4-release/&#34;&gt;https://gravitylinux.org/blog/m4-release/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Gravity Linux 在 12 月 13 日的进度报告里把安装器、桌面和驱动放到了一起。用户可以通过新的图形安装器选择不同桌面环境，接上 USB-C 显示器，并尝试运行依赖 Vulkan 1.4 的游戏。团队还重做了音频处理流程。&lt;/p&gt;
+&lt;p&gt;同属 M4 系列的机器，安装时看到的选项可能不同。核心成员还没亲手测试过的机型，要先打开安装器的开发者模式才会显示。团队称 M5 的逆向工程已完成，首个准备开放 Alpha 测试的机型是 M5 MacBook Air。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-653-points--评论-339-comments--投稿者adevwithanidea--发布时间2026-12-14-033958-0800&#34;&gt;
+  HN 热度 653 points | 评论 339 comments | 投稿者：ADevWithAnIdea | 发布时间：2026-12-14 03:39:58 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-653-points--%e8%af%84%e8%ae%ba-339-comments--%e6%8a%95%e7%a8%bf%e8%80%85adevwithanidea--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-14-033958-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50880229&#34;&gt;https://news.ycombinator.com/item?id=50880229&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有人建议把 Alpha 直接写进标题，避免读者把支持列表理解成日常使用保证。&lt;/li&gt;
+&lt;li&gt;一位读者想听听真正每天在 M4 或 M5 上使用 Linux 的人的体验。&lt;/li&gt;
+&lt;li&gt;有人把 Gravity、Aurora 和 Asahi 放在一起比较，感叹同一平台已经有多支团队并行开发。&lt;/li&gt;
+&lt;li&gt;一位 M1 Pro 用户问，旧机器从 Fedora Asahi Remix 换过去能得到什么。&lt;/li&gt;
+&lt;li&gt;有人追问数字音频驱动听起来更好究竟指什么，是均衡器还是其他处理。&lt;/li&gt;
+&lt;li&gt;还有人希望最终能在新款 Mac 上功能齐全地运行 NixOS。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;4-daniele-procida-将离开-canonical赴纳米比亚推动开源协作-im-leaving-canonical-and-planning-to-support-open-source-software-in-namibia&#34;&gt;
+  4. Daniele Procida 将离开 Canonical，赴纳米比亚推动开源协作 (I’m leaving Canonical and planning to support open source software in Namibia)
+  &lt;a class=&#34;anchor&#34; href=&#34;#4-daniele-procida-%e5%b0%86%e7%a6%bb%e5%bc%80-canonical%e8%b5%b4%e7%ba%b3%e7%b1%b3%e6%af%94%e4%ba%9a%e6%8e%a8%e5%8a%a8%e5%bc%80%e6%ba%90%e5%8d%8f%e4%bd%9c-im-leaving-canonical-and-planning-to-support-open-source-software-in-namibia&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://vurt.org/articles/leaving-canonical/&#34;&gt;https://vurt.org/articles/leaving-canonical/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Procida 在 2021 年加入 Canonical，担任工程总监兼文档负责人。他回顾这五年半时，用工程师态度的转变衡量文档团队的成果。起初，有团队知道配一名技术作者会有帮助，却没料到差别这么大。后来，工程师会为自己亲手参与文档写作而自豪。&lt;/p&gt;
+&lt;p&gt;他此前已去过纳米比亚十次。12 月 31 日离职后，他希望把过去围绕社区活动的短期往来变成持续合作，从学校和大学一直做到创业公司、专业组织和政府部门。他给计划设了可量化的目标，想知道哪些做法能在别处重复。一年之后，他仍需重新找一份有薪工作。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-596-points--评论-162-comments--投稿者lumpa--发布时间2026-12-14-073119-0800&#34;&gt;
+  HN 热度 596 points | 评论 162 comments | 投稿者：lumpa | 发布时间：2026-12-14 07:31:19 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-596-points--%e8%af%84%e8%ae%ba-162-comments--%e6%8a%95%e7%a8%bf%e8%80%85lumpa--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-14-073119-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50882876&#34;&gt;https://news.ycombinator.com/item?id=50882876&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有读者补充，Procida 也是文档写作方法 Diátaxis 的提出者。&lt;/li&gt;
+&lt;li&gt;一位读者说，文档在软件项目中往往得不到与其作用相称的关注。&lt;/li&gt;
+&lt;li&gt;有人想知道他描述的变化主要发生在内部文档，还是面向用户的材料里。&lt;/li&gt;
+&lt;li&gt;有读者原以为会看到一件让作者忍无可忍的事，读完才发现他仍很喜欢这份工作。&lt;/li&gt;
+&lt;li&gt;有人希望更多技术公司能营造这种员工离开时仍愿意回来的文化。&lt;/li&gt;
+&lt;li&gt;也有人质疑，在自动生成代码越来越容易的时候，软件教育项目应当如何定位。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;5-年轻观众对-ai-制作影视内容的接受度下降-young-viewers-are-losing-interest-in-ai-made-content&#34;&gt;
+  5. 年轻观众对 AI 制作影视内容的接受度下降 (Young viewers are losing interest in AI-made content)
+  &lt;a class=&#34;anchor&#34; href=&#34;#5-%e5%b9%b4%e8%bd%bb%e8%a7%82%e4%bc%97%e5%af%b9-ai-%e5%88%b6%e4%bd%9c%e5%bd%b1%e8%a7%86%e5%86%85%e5%ae%b9%e7%9a%84%e6%8e%a5%e5%8f%97%e5%ba%a6%e4%b8%8b%e9%99%8d-young-viewers-are-losing-interest-in-ai-made-content&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/&#34;&gt;https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;这篇 5 月刊发的报道在 12 月重新引发讨论。问卷把电影、电视和音乐分开询问。影视部分给出的是正反态度相抵后的净值。读数降至负数，说明表示不适的人占了上风，不能据此说有 16% 的人停止观看。&lt;/p&gt;
+&lt;p&gt;音乐部分又把写歌词和创作整首新歌拆开。美国 13 岁及以上听众中，分别有 29% 和 32% 对这两种用途感到不适。这里用的是全体受访听众中持负面态度的比例，无法与上面的年轻观众净值直接比较。Kidscreen 原页访问受限，以上数据据 
+  &lt;a href=&#34;https://khao.ai/news/2026-12-14/young-viewers-rapidly-losing-interest-ai-made-content&#34;&gt;KHAO 保留的报道摘录&lt;/a&gt; 整理。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-567-points--评论-788-comments--投稿者randycupertino--发布时间2026-12-14-093728-0800&#34;&gt;
+  HN 热度 567 points | 评论 788 comments | 投稿者：randycupertino | 发布时间：2026-12-14 09:37:28 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-567-points--%e8%af%84%e8%ae%ba-788-comments--%e6%8a%95%e7%a8%bf%e8%80%85randycupertino--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-14-093728-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50883914&#34;&gt;https://news.ycombinator.com/item?id=50883914&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有人质疑标题中的“失去兴趣”，因为起点就已经是负值。&lt;/li&gt;
+&lt;li&gt;一位读者认为，问人们愿不愿意看，和观察他们实际点开什么，可能得到不同答案。&lt;/li&gt;
+&lt;li&gt;有人提醒先看调查时间，受访者当时接触到的生成视频与今天的作品有差距。&lt;/li&gt;
+&lt;li&gt;有读者觉得年轻人会很快划走粗制滥造的内容，无论是谁制作的。&lt;/li&gt;
+&lt;li&gt;另一位读者举例说，家里长辈几乎每天都看 AI 生成的助眠节目。&lt;/li&gt;
+&lt;li&gt;有人提起 Milli Vanilli 假唱风波，认为观众得知作品制作方式后可能重新评价它。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;6-hcp-terraform-停服跨过周末hashicorp-公布恢复安排-hashicorp-hcp-terraform-is-still-down-after-the-weekend&#34;&gt;
+  6. HCP Terraform 停服跨过周末，HashiCorp 公布恢复安排 (HashiCorp HCP Terraform is still down after the weekend)
+  &lt;a class=&#34;anchor&#34; href=&#34;#6-hcp-terraform-%e5%81%9c%e6%9c%8d%e8%b7%a8%e8%bf%87%e5%91%a8%e6%9c%abhashicorp-%e5%85%ac%e5%b8%83%e6%81%a2%e5%a4%8d%e5%ae%89%e6%8e%92-hashicorp-hcp-terraform-is-still-down-after-the-weekend&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://status.hashicorp.com&#34;&gt;https://status.hashicorp.com&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;周一，HN 投稿者 Atreiden 仍在等待原名 Terraform Cloud 的托管服务恢复。他向其他运维团队提出了一个很实际的问题，大家是继续等，还是已经开始重建基础设施状态、迁往其他平台？状态记录把配置中的资源与云上的具体实例对应起来，仅有代码仓库很难直接接手管理。&lt;/p&gt;
+&lt;p&gt;HashiCorp 在状态页列出的目标时间折合北京时间 12 月 15 日上午 9 点。公司还表示，恢复时将让客户自行决定何时允许租户重新执行操作。对值班团队来说，平台恢复和重新放行变更是两个步骤。截稿所见公告仍将事件列为调查中，尚未确认实际恢复时间。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-547-points--评论-333-comments--投稿者atreiden--发布时间2026-12-14-205859-0800&#34;&gt;
+  HN 热度 547 points | 评论 333 comments | 投稿者：Atreiden | 发布时间：2026-12-14 20:58:59 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-547-points--%e8%af%84%e8%ae%ba-333-comments--%e6%8a%95%e7%a8%bf%e8%80%85atreiden--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-14-205859-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50889233&#34;&gt;https://news.ycombinator.com/item?id=50889233&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;投稿者按中断开始时间算，周一上午就将连续停服五天。&lt;/li&gt;
+&lt;li&gt;有读者把这几天集中停机折算到全年，指出单次事件就足以大幅拉低可用率。&lt;/li&gt;
+&lt;li&gt;有人问其他团队正在评估哪些替代服务。&lt;/li&gt;
+&lt;li&gt;一位用户说自己一周前刚迁到 Alchemy，恰好错开这次中断。&lt;/li&gt;
+&lt;li&gt;另有人推荐自托管 Atlantis，认为搭建工作量并不大。&lt;/li&gt;
+&lt;li&gt;也有读者关心恢复为什么需要这么久，询问是否涉及从备份恢复或重建环境。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;7-ask-hn怎样应对-ai-带来的职业焦虑-ask-hn-how-do-you-deal-with-ai-anxiety&#34;&gt;
+  7. Ask HN：怎样应对 AI 带来的职业焦虑？ (Ask HN: How do you deal with AI anxiety?)
+  &lt;a class=&#34;anchor&#34; href=&#34;#7-ask-hn%e6%80%8e%e6%a0%b7%e5%ba%94%e5%af%b9-ai-%e5%b8%a6%e6%9d%a5%e7%9a%84%e8%81%8c%e4%b8%9a%e7%84%a6%e8%99%91-ask-hn-how-do-you-deal-with-ai-anxiety&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50890747&#34;&gt;https://news.ycombinator.com/item?id=50890747&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;过去两年，JacquesLRB 一直在两个判断之间摇摆。他看到巨额投资和社交媒体流量都在奖励夸张宣传，同时又亲眼见到模型不断进步。每次试图用前一个判断安慰自己，后一个判断就会让他重新担心大规模失业。&lt;/p&gt;
+&lt;p&gt;连转行这条退路也让他不安。如果许多办公室职员同时转做体力工作，竞争会加剧，失去收入的家庭又会削减服务消费。他发现自己仍愿意花时间陪伴亲友，却越来越难相信今天投入精力学一门技能，将来还能靠它谋生。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-511-points--评论-640-comments--投稿者jacqueslrb--发布时间2026-12-14-225012-0800&#34;&gt;
+  HN 热度 511 points | 评论 640 comments | 投稿者：JacquesLRB | 发布时间：2026-12-14 22:50:12 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-511-points--%e8%af%84%e8%ae%ba-640-comments--%e6%8a%95%e7%a8%bf%e8%80%85jacqueslrb--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-14-225012-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50890747&#34;&gt;https://news.ycombinator.com/item?id=50890747&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一位读者说，自己总能找到新的担忧对象，因而开始关注焦虑本身。&lt;/li&gt;
+&lt;li&gt;有人选择先积累一笔储蓄，给将来的职业变化留出缓冲。&lt;/li&gt;
+&lt;li&gt;一位读者说，他见过同事因拒绝尝试新工具而失去工作。&lt;/li&gt;
+&lt;li&gt;一位接项目的开发者已经遇到客户追问，Claude 号称十五分钟能做完的事情为什么要报四天。&lt;/li&gt;
+&lt;li&gt;有人建议联系民意代表，把个人担忧带进公共决策。&lt;/li&gt;
+&lt;li&gt;也有人选择公开撰文主张暂停 AI 发展，参与争论本身让他有事可做。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;8-google-antigravity-cli-为一份-25-mb-日志写入了-287-gb-google-antigravity-cli-287-gb-written-in-35h-for-a-25-mb-background-task-log&#34;&gt;
+  8. Google Antigravity CLI 为一份 25 MB 日志写入了 287 GB (Google Antigravity CLI: 287 GB written in ~3.5h for a 25 MB background task log)
+  &lt;a class=&#34;anchor&#34; href=&#34;#8-google-antigravity-cli-%e4%b8%ba%e4%b8%80%e4%bb%bd-25-mb-%e6%97%a5%e5%bf%97%e5%86%99%e5%85%a5%e4%ba%86-287-gb-google-antigravity-cli-287-gb-written-in-35h-for-a-25-mb-background-task-log&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://github.com/google-antigravity/antigravity-cli/issues/1641&#34;&gt;https://github.com/google-antigravity/antigravity-cli/issues/1641&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;一个测试程序每秒刷新一次状态栏，运行五秒后转入后台。约一分钟后模型结束了这一轮交互，测试程序却还在运行。每秒新增的输出只有约 1 KB，负责记录输出的 agy 进程却反复把文件截断到零，再把此前的内容全部写回。&lt;/p&gt;
+&lt;p&gt;报告者每隔 5 毫秒采样一次文件大小，六秒内观察到同一个文件七次从零开始、以约 1 MB 为单位长回 25 MB。Linux 进程 I/O 计数器在十秒内增加了 252 MB。只看最后留下的日志，几乎看不出这几个小时里存储设备承担了多少写入。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-487-points--评论-204-comments--投稿者paulgdp--发布时间2026-12-14-184024-0800&#34;&gt;
+  HN 热度 487 points | 评论 204 comments | 投稿者：paulgdp | 发布时间：2026-12-14 18:40:24 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-487-points--%e8%af%84%e8%ae%ba-204-comments--%e6%8a%95%e7%a8%bf%e8%80%85paulgdp--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-14-184024-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50888073&#34;&gt;https://news.ycombinator.com/item?id=50888073&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有人问发布前有没有用性能分析工具跑过长时间任务。&lt;/li&gt;
+&lt;li&gt;一位读者指出，功能测试即使确认最后的日志内容完全正确，也可能漏掉这类问题。&lt;/li&gt;
+&lt;li&gt;有人想起 NVIDIA 驱动曾出现过类似的写入问题。&lt;/li&gt;
+&lt;li&gt;另一位读者贴出 Codex 的相关问题单，供大家比较。&lt;/li&gt;
+&lt;li&gt;有用户想确认受影响的是否只有命令行工具，IDE 是否也走同一套实现。&lt;/li&gt;
+&lt;li&gt;有人反问，既然产品能让智能体处理代码问题，能否也让它自动检查这类性能异常。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;9-sid-估算大模型每-15-天生成一个公开网页库的文本量-ai-is-writing-the-equivalent-of-the-public-internet-every-15-days&#34;&gt;
+  9. SID 估算大模型每 15 天生成一个公开网页库的文本量 (AI is writing the equivalent of the public internet every 15 days)
+  &lt;a class=&#34;anchor&#34; href=&#34;#9-sid-%e4%bc%b0%e7%ae%97%e5%a4%a7%e6%a8%a1%e5%9e%8b%e6%af%8f-15-%e5%a4%a9%e7%94%9f%e6%88%90%e4%b8%80%e4%b8%aa%e5%85%ac%e5%bc%80%e7%bd%91%e9%a1%b5%e5%ba%93%e7%9a%84%e6%96%87%e6%9c%ac%e9%87%8f-ai-is-writing-the-equivalent-of-the-public-internet-every-15-days&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://www.sid.ai/research/llm-output-vs-human-text&#34;&gt;https://www.sid.ai/research/llm-output-vs-human-text&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;SID 把一年内持续生成的模型输出，与某一时点能在公开网页上找到的文本存量放在一起比较。研究者先估算各模型服务生成了多少 token，再估算搜索引擎能索引到的网页里大约有多少文本。标题中的 15 天是把年产量平均分摊得到的结果。&lt;/p&gt;
+&lt;p&gt;研究还把私人消息、邮件、本地文档和云端文件纳入人类写作总量，估计到 2026 年 12 月，模型累计输出约为人类历来写下的数字文本的 1.7 倍。私人文件无法逐一清点，模型服务也没有统一披露口径。即便两次回答逐字相同，生成时仍各计一次，因此这个倍数衡量的是文本量，不能用来推算新增了多少知识。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-438-points--评论-289-comments--投稿者theanonymousone--发布时间2026-12-14-030606-0800&#34;&gt;
+  HN 热度 438 points | 评论 289 comments | 投稿者：theanonymousone | 发布时间：2026-12-14 03:06:06 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-438-points--%e8%af%84%e8%ae%ba-289-comments--%e6%8a%95%e7%a8%bf%e8%80%85theanonymousone--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-14-030606-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50879862&#34;&gt;https://news.ycombinator.com/item?id=50879862&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;有人提醒，推理过程和发给工具的调用也可能包含在输出统计中。&lt;/li&gt;
+&lt;li&gt;一位读者用一篇被浏览百万次的短文打比方，追问重复传递相同内容应该怎样计量。&lt;/li&gt;
+&lt;li&gt;有人特别点名 TokensPerDay.com，希望先查清上游数据的来源。&lt;/li&gt;
+&lt;li&gt;有读者关心人们要花多少时间阅读和筛选这些文字。&lt;/li&gt;
+&lt;li&gt;也有人从资源消耗出发，质疑产出更多文字本身有什么好处。&lt;/li&gt;
+&lt;li&gt;一位读者设想，将来会不会有人从 2020 年的网页存档重新整理一套语料。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;10-ask-hn2026-年-12-月你在做什么-ask-hn-what-are-you-working-on-december-2026&#34;&gt;
+  10. Ask HN：2026 年 12 月，你在做什么？ (Ask HN: What are you working on? (December 2026))
+  &lt;a class=&#34;anchor&#34; href=&#34;#10-ask-hn2026-%e5%b9%b4-12-%e6%9c%88%e4%bd%a0%e5%9c%a8%e5%81%9a%e4%bb%80%e4%b9%88-ask-hn-what-are-you-working-on-december-2026&#34;&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50880426&#34;&gt;https://news.ycombinator.com/item?id=50880426&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;david927 问了两个问题，最近在做什么，又在对什么感到好奇？一位叫 quinito 的开发者介绍了 
+  &lt;a href=&#34;https://worldwatcher.live&#34;&gt;World Watcher&lt;/a&gt;，把 YouTube 上分散的直播摄像头标到世界地图上。用户点开地点就能直接看当地的街头景象，整理者要逐一核对摄像头的位置。&lt;/p&gt;
+&lt;p&gt;另一些项目从人们习以为常的工具里挑出一个限制重新设计。有人想让不熟悉 Wikidata 的人也能方便地查询结构化知识，有人想让数据库记住连表都被删掉之前的状态。帖子里既有已经能试用的服务，也有作者只贴出一张截图、邀请别人看看进度的个人实验。&lt;/p&gt;
+&lt;h3 id=&#34;hn-热度-369-points--评论-1240-comments--投稿者david927--发布时间2026-12-14-035837-0800&#34;&gt;
+  HN 热度 369 points | 评论 1240 comments | 投稿者：david927 | 发布时间：2026-12-14 03:58:37 +08:00
+  &lt;a class=&#34;anchor&#34; href=&#34;#hn-%e7%83%ad%e5%ba%a6-369-points--%e8%af%84%e8%ae%ba-1240-comments--%e6%8a%95%e7%a8%bf%e8%80%85david927--%e5%8f%91%e5%b8%83%e6%97%b6%e9%97%b42026-12-14-035837-0800&#34;&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;
+  &lt;a href=&#34;https://news.ycombinator.com/item?id=50880426&#34;&gt;https://news.ycombinator.com/item?id=50880426&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一位读者代人介绍了 
+  &lt;a href=&#34;https://getq5.com&#34;&gt;Q5&lt;/a&gt;，为 Wikidata 做了一个更易上手的查询界面。&lt;/li&gt;
+&lt;li&gt;有人用 C 从头写浏览器，给自己定下不用外部库、也不用 AI 的限制。&lt;/li&gt;
+&lt;li&gt;一位开发者说，自己的 Rust SQL 数据库已写到约 42 万行，更新、删除、删表和改表结构都留有历史。&lt;/li&gt;
+&lt;li&gt;有人在做可观测性平台，核心是一套用于大规模全文扫描的正则表达式引擎。&lt;/li&gt;
+&lt;li&gt;
+  &lt;a href=&#34;https://ukonis.com&#34;&gt;Ukonis&lt;/a&gt; 正在为设在欧洲、注重隐私的图片搜索索引和 API 众筹。&lt;/li&gt;
+&lt;li&gt;
+  &lt;a href=&#34;https://vannevar.tech/&#34;&gt;Vannevar&lt;/a&gt; 的作者把编程学习、实时绘图和排版放进同一个页面预览里。&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+    </item>
+    
+  </channel>
+</rss>

@@ -1,0 +1,11 @@
+{
+  "id": "158a419105cd4cda6ab7f3a9",
+  "title": "Using Bluetooth HDT for live video streaming",
+  "summary": "Bluetooth has traditionally been used for audio streaming due to its limited bitrate. However, with Bluetooth HDT (High Data Throughput) introduced in Bluetooth 7.0, it’s now possible to perform live video streaming thanks to the higher 7.5 Mbps bitrate. At least that’s what Argenox has demonstrated using their custom multi-protocol Firestorm radio platform…",
+  "content": "<div><img width=\"720\" height=\"464\" src=\"https://www.cnx-software.com/wp-content/uploads/2026/12/Bluetooth-HDT-video-transfer-720x464.jpg\" alt=\"Bluetooth HDT video transfer\"></div>\n<p>Bluetooth has traditionally been used for audio streaming due to its limited bitrate. However, with Bluetooth HDT (High Data Throughput) introduced in Bluetooth 7.0, it’s now possible to perform live video streaming thanks to the higher 7.5 Mbps bitrate. At least that’s what Argenox has demonstrated using their custom multi-protocol Firestorm radio platform and proprietary BlueNox Bluetooth protocol stack, transmitting a 720p30 NASA video encoded with H.264 and including stereo audio over Bluetooth HDT and streaming it “live”. The demo consists of a Linux-based Bluetooth HDT transmitter sending local video or an H.264-encoded stream from a camera, and a similar Bluetooth HDT receiver connected to an HDMI monitor. The flows goes as follows: Video file/Camera →Linux Computer→ Argenox BT Radio ~~~ Bluetooth HDT ~~~&gt; Argenox BT Radio → Linux computer →Screen In more detail: Capture – A Linux SoC with a camera records video and compresses it to a standard [...]</p>\n<p>The post <a href=\"https://www.cnx-software.com/2026/12/17/bluetooth-hdt-live-video-streaming/\" target=\"_blank\" rel=\"noopener noreferrer\">Using Bluetooth HDT for live video streaming</a> appeared first on <a href=\"https://www.cnx-software.com\" target=\"_blank\" rel=\"noopener noreferrer\">CNX Software - Embedded Systems News</a>.</p>",
+  "image": "https://www.cnx-software.com/wp-content/uploads/2026/12/Bluetooth-HDT-video-transfer-720x464.jpg",
+  "publishedAt": "2026-12-17T03:29:23Z",
+  "sourceId": "7c85dd9b51d568aa",
+  "sourceTitle": "CNX Software – Embedded Systems News",
+  "link": "https://www.cnx-software.com/2026/12/17/bluetooth-hdt-live-video-streaming/"
+}

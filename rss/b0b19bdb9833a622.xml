@@ -1,0 +1,1148 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>Shtetl-Optimized</title>
+	<atom:link href="https://scottaaronson.blog/?feed=rss2" rel="self" type="application/rss+xml" />
+	<link>https://scottaaronson.blog</link>
+	<description>The Blog of Scott Aaronson</description>
+	<lastBuildDate>Fri, 18 Dec 2026 21:44:10 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	
+
+<image>
+	<url>https://scottaaronson.blog/wp-content/uploads/2021/10/cropped-Jacket-32x32.gif</url>
+	<title>Shtetl-Optimized</title>
+	<link>https://scottaaronson.blog</link>
+	<width>32</width>
+	<height>32</height>
+</image> 
+<site xmlns="com-wordpress:feed-additions:1">129520580</site>	<item>
+		<title>Kaiyi Zhang&#8217;s (and GPT&#8217;s) advance on elliptic curve discrete log</title>
+		<link>https://scottaaronson.blog/?p=10496</link>
+					<comments>https://scottaaronson.blog/?p=10496#comments</comments>
+		
+		<dc:creator><![CDATA[Scott]]></dc:creator>
+		<pubDate>Wed, 16 Dec 2026 18:52:00 +0000</pubDate>
+				<category><![CDATA[AI]]></category>
+		<category><![CDATA[Announcements]]></category>
+		<category><![CDATA[Complexity]]></category>
+		<guid isPermaLink="false">https://scottaaronson.blog/?p=10496</guid>
+
+					<description><![CDATA[[Announcement before the main post: Are you, like many who have emailed me, terrified by all these bombshells, and motivated by them to get involved in AI safety research? If so, you might want to attend a Berkeley Simons Laufer Winter School on Mechanistic Interpretation in Neural Nets, February 16-19. Or you might want to [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">[<strong><mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-vivid-red-color">Announcement before the main post:</mark></strong> Are you, like many who have emailed me, terrified by all these bombshells, and motivated by them to get involved in AI safety research?  If so, you might want to attend a Berkeley Simons Laufer <a href="https://www.slmath.org/workshops/1220">Winter School on Mechanistic Interpretation in Neural Nets</a>, February 16-19.  Or you might want to read <a href="https://millicosm.substack.com/p/how-scientists-can-help-ai-safety">How Scientists Can Work on AI Safety</a>.  Thanks to my friend Mike Winer for the heads-ups.]</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<p class="wp-block-paragraph">Hopefully <em>this time</em> no one will scream at me for &#8220;irresponsible rumor-mongering.&#8221;  While I&#8217;d already heard the news from colleagues yesterday afternoon, I waited until today, when it was <a href="https://news.ycombinator.com/item?id=50914594">already on Hacker News</a> and other public forums, to blog about it, and I won&#8217;t say anything here that you couldn&#8217;t find elsewhere (although, given the implications, the news still seems to have gotten astonishingly little attention).</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.kaiyizhang.com/">Kaiyi Zhang</a>, a postdoc in theoretical computer science at Tsinghua University, used the new GPT 6.3 Astra to look for better classical algorithms for calculating discrete logarithms, including over elliptic curve groups such as the ones used by Bitcoin.  At some point, OpenAI banned his account, in line with the <a href="https://scottaaronson.blog/?p=10494">apparent new policy</a> of blocking the use of frontier AIs for cryptanalytic research.  But it didn&#8217;t do so before Kaiyi/GPT apparently made some major new discoveries of cryptanalytic significance, likely comprising part (though perhaps <em>only</em> part) of what the frontier labs and intelligence agencies have known about but withheld from the public.</p>
+
+
+
+<p class="wp-block-paragraph">Crucially, Kaiyi then chose to make his discoveries public.  <a href="https://www.kaiyizhang.com/articles/discrete-logarithms.html">See here for an essay</a> where he sets out, with admirable clarity, exactly what he found and what he thinks it means, and <a href="https://github.com/kzoacn/math/blob/main/preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/paper.pdf">see here</a> for the most dramatic of the AI-generated research papers.</p>
+
+
+
+<p class="wp-block-paragraph">Briefly, the headline result is an algorithm for discrete log on elliptic curves over the finite field F<sub>q</sub>, whose running time is $$ O(\exp ( (\sqrt{12}+o(1)) \sqrt{\ln q \ln \ln q} )).$$</p>
+
+
+
+<p class="wp-block-paragraph">The previous best publicly-known algorithm until <a href="https://eprint.iacr.org/2026/3020">very</a> <a href="https://eprint.iacr.org/2026/3187">recently</a>, Pollard&#8217;s rho, took ~√q time. This made the complexity of elliptic curve discrete log look, at least asymptotically, a lot more similar to the complexities of factoring and &#8220;ordinary&#8221; discrete log.  In the past, a central selling point for elliptic curve cryptography had been that, because Pollard&#8217;s rho was the best known attack, one could get away with much smaller key sizes.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>As a crucial caveat,</strong> Kaiyi says that the constant factors make the new algorithm currently uncompetitive for solving 256-bit elliptic curve discrete log, as used for example in Bitcoin&#8217;s signature scheme.  There, he loosely estimates ~2<sup>151</sup> operations for the new algorithm, compared to ~2<sup>128</sup> for Pollard&#8217;s rho.  This means that Bitcoin isn&#8217;t in danger right this second.</p>
+
+
+
+<p class="wp-block-paragraph">On the other hand &#8230; <em>dude</em>.  Do you have any idea how little would need to improve at this point, for Bitcoin to be in danger?</p>
+
+
+
+<p class="wp-block-paragraph">Note that Kaiyi&#8217;s reported complexity is asymptotically <em>lower</em> and even <em>more</em> dramatic than ~q<sup>1/3</sup>, which widespread speculation over the past couple weeks held was what OpenAI and Anthropic may have known internally.  On the other hand, the possibility remains that the labs and/or intelligence agencies might <em>also</em> have (say) a ~q<sup>1/3</sup> algorithm with better constants, which could then have more immediate implications for Bitcoin.</p>
+
+
+
+<p class="wp-block-paragraph">I just checked, and the price of Bitcoin is <a href="https://www.google.com/search?q=bitcoin+price">down 3.5% today</a>.  While no one has ever mistaken me for a finance guru, I confess to being confused as to why it isn&#8217;t down more&#8212;or, at the least, why the Bitcoin community isn&#8217;t right now treating the problem of migrating to a more secure signature scheme (like one based on lattice problems, or <em>at the very least</em> 384-bit elliptic curves) with vastly greater seriousness and urgency.</p>
+
+
+
+<p class="wp-block-paragraph">(<strong><mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-vivid-red-color">Update:</mark></strong> I&#8217;m told by others that my information is outdated, and the Bitcoin community <em>has</em> started to take the issue much more seriously within the last month.  I hope for their sakes that that&#8217;s true!)</p>
+
+
+
+<p class="wp-block-paragraph">Anyway, I&#8217;ll let Kaiyi have the last word:</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">I’m particularly fond of these results. If you’d like to judge their correctness and significance for yourself, you can check the Lean proofs and ask AI for its take.</p>
+
+
+
+<p class="wp-block-paragraph">These results also give me good reason to believe that frontier AI companies such as OpenAI and Anthropic have long since found more efficient ways to attack cryptographic schemes in use today. I suspect they simply haven’t published them.</p>
+
+
+
+<p class="wp-block-paragraph">My personal recommendation is to start moving to new cryptographic algorithms as soon as possible. In the short term, one option is to use longer keys with conventional schemes, for instance RSA-3072 or ECC with the P-384 curve. In the longer term, consider migrating to post-quantum cryptographic algorithms based on entirely different hardness assumptions.</p>
+</blockquote>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://scottaaronson.blog/?feed=rss2&#038;p=10496</wfw:commentRss>
+			<slash:comments>81</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">10496</post-id>	</item>
+		<item>
+		<title>Statement from Cryptographers</title>
+		<link>https://scottaaronson.blog/?p=10494</link>
+					<comments>https://scottaaronson.blog/?p=10494#comments</comments>
+		
+		<dc:creator><![CDATA[Scott]]></dc:creator>
+		<pubDate>Tue, 15 Dec 2026 06:56:40 +0000</pubDate>
+				<category><![CDATA[AI]]></category>
+		<category><![CDATA[Announcements]]></category>
+		<category><![CDATA[Complexity]]></category>
+		<guid isPermaLink="false">https://scottaaronson.blog/?p=10494</guid>
+
+					<description><![CDATA[After a brief interlude, we now return to your regularly scheduled Cryptocalypse programming. As you might have seen, last week Anthropic, presumably at the urging of the NSA, banned the public and researchers from &#8220;using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">After a brief interlude, we now return to your regularly scheduled Cryptocalypse programming.</p>
+
+
+
+<p class="wp-block-paragraph">As you might have seen, last week Anthropic, presumably at the urging of the NSA, <a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis">banned the public and researchers</a> from &#8220;using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security relies on.&#8221;  Anthropic warned: &#8220;The safeguards may block some non-violative work, including the design of new cryptography and math research that overlaps with it, like number theory and computational complexity theory.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">To say that my friends and colleagues in cryptography are unhappy about this development would be a world-historic understatement.  Since the 1970s, the entire basis of their field has been the rejection of &#8220;security through obscurity,&#8221; of systems that stay &#8220;secure&#8221; only insofar as the rest of the world lacks the time or the resources or the freedom to study their flaws.  The idea has instead been to concentrate <em>all</em> secrets into random keys generated for that purpose, and to throw everything else open to universal inspection, so that any flaws can be found, publicized, and fixed.</p>
+
+
+
+<p class="wp-block-paragraph">In the view of my colleagues, blocking the use of frontier AI to look for cryptographic vulnerabilities represents the abrogation of that principle.  It creates a huge knowledge asymmetry, effectively cutting any cryptographer off from the research frontier unless the NSA and/or the labs choose to invite them there.</p>
+
+
+
+<p class="wp-block-paragraph">Of course, frontier models in the hands of bad actors <em>are</em> terrifying, as I&#8217;ve said many times.  I could get behind time-limited blocks on studying specific vulnerabilities until the world has had time to patch them.  But it should be clear that the current &#8220;solution&#8221; is not one.  We urgently need an alternative system, which will empower academic cryptographers to find and disclose vulnerabilities and thereby ultimately make everyone more secure, just as they did in the pre-AI world.  I&#8217;m open to ideas in the comments for how that should work.</p>
+
+
+
+<p class="wp-block-paragraph">In the meantime, something approximating a who&#8217;s who of the world&#8217;s (open) cryptography research community has <a href="https://cryptography-letter.ai/">signed a statement protesting the new policy</a>.  I&#8217;ll reprint their brief statement in full below:</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Advances in artificial intelligence have recently revealed weaknesses in some of the cryptography that protects our digital infrastructure, according to <a href="https://www.anthropic.com/news/joint-statement-cryptography">Anthropic</a> and <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">OpenAI</a>. In response, these companies announced new restrictions on the use of their models to investigate the security of widely used cryptography.</p>
+
+
+
+<p class="wp-block-paragraph">We call on Anthropic and OpenAI to change course by providing the cryptography community with access to state-of-the-art models under narrow safeguards against misuse. Looking for vulnerabilities is essential both to designing secure cryptography and to protecting the systems that rely on it. The <a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis">current restrictions</a> hinder that work.</p>
+
+
+
+<p class="wp-block-paragraph">The public has a legitimate interest in preventing attackers from using frontier models to compromise critical systems. It has an equally strong interest in ensuring that defenders can find and fix weaknesses before attackers exploit them. Because adversaries can use other models to look for the same vulnerabilities, restrictions that impede defenders can give attackers an advantage.</p>
+
+
+
+<p class="wp-block-paragraph">The cryptographic research community developed the algorithms that secure the Internet today and the post-quantum systems that the government now urgently recommends. We ask Anthropic and OpenAI to work with this community to provide the access researchers need to find and address weaknesses.</p>
+</blockquote>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://scottaaronson.blog/?feed=rss2&#038;p=10494</wfw:commentRss>
+			<slash:comments>55</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">10494</post-id>	</item>
+		<item>
+		<title>Yair Lapid&#8217;s speech</title>
+		<link>https://scottaaronson.blog/?p=10490</link>
+					<comments>https://scottaaronson.blog/?p=10490#comments</comments>
+		
+		<dc:creator><![CDATA[Scott]]></dc:creator>
+		<pubDate>Mon, 14 Dec 2026 15:50:36 +0000</pubDate>
+				<category><![CDATA[Announcements]]></category>
+		<category><![CDATA[Obviously I'm Not Defending Aaronson]]></category>
+		<category><![CDATA[The Fate of Humanity]]></category>
+		<guid isPermaLink="false">https://scottaaronson.blog/?p=10490</guid>
+
+					<description><![CDATA[If you wake up every morning terrified about the relentless advance of AI, what it means about where our civilization is headed, and how many people will yell at you for trying to discuss it &#8230; then no surprise if you latch onto any piece of good news that arrives. In that spirit, today I [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">If you wake up every morning terrified about the relentless advance of AI, what it means about where our civilization is headed, and how many people will yell at you for trying to discuss it &#8230; then no surprise if you latch onto any piece of good news that arrives.  In that spirit, today I give thanks to the God Who Chooses The Branch of the Wavefunction for being kind enough to deliver a little ray of sunshine through the storm clouds.</p>
+
+
+
+<p class="wp-block-paragraph">Bibi is out!  For however long it lasts, there&#8217;s a new, non-corrupt, moderate government in Israel, one that&#8217;s <em>saying</em> exactly the things I&#8217;d want it to say, and that will hopefully follow up its words with action.  This is pure good news, which I&#8217;d hope that a huge swath of my readers&#8212;both openly Zionist and not&#8212;will unreservedly join me in celebrating.</p>
+
+
+
+<p class="wp-block-paragraph">Yesterday Yair Lapid, Israel&#8217;s new foreign minister, gave a <a href="https://www.gov.il/en/pages/remarks-by-incoming-minister-of-foreign-affairs-yair-lapid-at-the-ministry-of-foreign-affairs-handover-ceremony-jerusalem-13-dec-2026">remarkable speech</a> to Israel&#8217;s diplomatic corps about how the corps will work to restore Israel&#8217;s international reputation.  I don&#8217;t agree with literally every word&#8212;sometimes I think Lapid assumes good faith where none exists&#8212;but that&#8217;s the job of a diplomat, isn&#8217;t it?  To reach out even to those who march for your destruction.  Better him than me.  The benefit of extending your hand the way Lapid does here is that, for a few, it will actually work, and for the rest, you learn there was nothing you realistically could&#8217;ve done, short of fleeing your home or being slaughtered like so many of your ancestors.  And that realization fortifies you with courage like nothing else can.</p>
+
+
+
+<p class="wp-block-paragraph">I&#8217;ve decided to turn over the rest of this post to reprinting Lapid&#8217;s speech in full.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<p class="wp-block-paragraph">Following October 7th, following the greatest disaster to befall the Jewish people since the Holocaust, following a moment when the entire world sought only to support us: destructive mismanagement and persistent irresponsibility have led to the most severe diplomatic crisis in Israel’s history.</p>
+
+
+
+<p class="wp-block-paragraph">Every one of you is familiar with this scenario which has played out over the last three years: It is 7:00 AM in Paris, Ottawa, or Canberra &#8211; and the phone rings. The local foreign ministry requests your presence for an urgent meeting.</p>
+
+
+
+<p class="wp-block-paragraph">In the car on your way there, you anxiously open a news app from Israel in order to learn which minister or coalition member has said, tweeted or done something so egregious that it triggered this summons.</p>
+
+
+
+<p class="wp-block-paragraph">All of that ends today.</p>
+
+
+
+<p class="wp-block-paragraph">From this building, I want to say something to those listening beyond its walls: The Israel you remember and love has not gone anywhere. It is here, it exists &#8211; and now, it has returned to power.</p>
+
+
+
+<p class="wp-block-paragraph">Israel lost its way for a time but it has found its way once more. I am not asking for your blind trust nor for carte blanche. I am simply asking you to observe. Judge us by what we accomplish in these first 12 months. We won’t be perfect, and not everything will change in two weeks, but we will be a normal government with a very normal prime minister, Gadi Eisenkot. He is a decent, wise and moderate man who has no desire to fight with the entire world.</p>
+
+
+
+<p class="wp-block-paragraph">Make no mistake: I have no intention of apologizing to anyone for the fact that we’ve defended ourselves. The State of Israel will defend itself and strike its enemies without hesitation. What ensures our survival is not speeches at the UN, but the strength and might of the IDF.</p>
+
+
+
+<p class="wp-block-paragraph">The Jewish people have learned, in the hardest way possible, that we must always &#8211; under all circumstances &#8211; be capable of defending ourselves, by ourselves.</p>
+
+
+
+<p class="wp-block-paragraph">On October 7th, Hamas murdered, raped and kidnapped our children &#8211; and they would do so again tomorrow given the chance. The same goes for Hezbollah. The same goes for Iran. They need to know that we will fight them without apology and without hesitation.</p>
+
+
+
+<p class="wp-block-paragraph">And yet &#8211; it is possible to fight and win without losing the world’s sympathy and support. Without losing our ability to influence both foreign governments and public opinion. We have done it before and we can do it again.</p>
+
+
+
+<p class="wp-block-paragraph">The State of Israel’s international standing is not a lost cause. Far from it. There is an attempt to argue that due to antisemitism, growing hostility from the radical left and Qatari money &#8211; our international isolation is inevitable. That it is destined only to grow.</p>
+
+
+
+<p class="wp-block-paragraph">This is nonsense. Worse yet, it is defeatist nonsense. Yes, antisemites and radicals exist. They make a lot of noise, but the overwhelming majority of Americans remain wholeheartedly committed to Israel’s security.</p>
+
+
+
+<p class="wp-block-paragraph">We have friends in Europe, in the East and in the Gulf states. With the right approach, we can return to the situation that existed just four years ago: a time when Israelis could travel anywhere in the world, say, &#8220;Hello, I’m from Israel,&#8221; and be met with,</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;Welcome! We’re glad you’re here.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">We will expand the Abraham Accords to include additional countries. We will revive the &#8220;Negev Forum&#8221; with the United States, Morocco, Egypt, Bahrain, and the UAE. The Moroccan Foreign Minister reminded me yesterday that we had agreed to host the next meeting in his country and we will get started on that. We will bring back the I2U2 initiative with India, the UAE and the United States. And we will push forward, with full force, on the IMEC corridor.</p>
+
+
+
+<p class="wp-block-paragraph">Each of these initiatives &#8211; every such project &#8211; generates economic benefits, enhances our security and fosters goodwill. A country with whom others cooperate is not a pariah state. A country that is prepared to answer any question is a strong and self-confident one.</p>
+
+
+
+<p class="wp-block-paragraph">Foreign policy is security policy. Without sound relations with the world, there are no F-35 jets and no submarines from Germany. There’s no qualitative military edge for the IDF. Foreign policy is the foundation of the Israeli economy. Without sound relations with the world, there is no Israeli hi-tech sector. There are no exports. There is no technological advancement.</p>
+
+
+
+<p class="wp-block-paragraph">Israel’s very existence begins in this building. We are in the midst of the greatest diplomatic crisis in Israel’s history. In turn, the Ministry of Foreign Affairs faces its greatest challenge ever. We will rise to this challenge.</p>
+
+
+
+<p class="wp-block-paragraph">Our friends around the world have had difficult questions regarding the conduct of the outgoing government. We will not shy away from this. It is acceptable for friends to ask difficult questions &#8211; and it is incumbent upon us to provide better answers. Offering criticism is legitimate. Disagreeing is legitimate. We have a great many friends, and they have questions &#8211; so we will answer them. We are not a &#8220;Super Sparta&#8221; nor are we a &#8220;nation that shall dwell alone.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">There is also criticism from Jewish communities worldwide &#8211; and that is their right. They are our family. These communities form the bedrock of Israel’s diplomatic strength. They love Israel, pray for its well-being and have been waiting for change. That change has arrived.</p>
+
+
+
+<p class="wp-block-paragraph">From this day forward, there are three rules in this building. Rule number one: Tell the truth. The first and most important truth is that children should not have to die in the wars of adults. Not Jewish children, not Arab children. When a child dies, we grieve &#8211; openly, that very day, without waiting for authorization from Jerusalem.</p>
+
+
+
+<p class="wp-block-paragraph">Here’s your authorization. It has been given now, to all of you, in advance. This in no way diminishes the righteousness of our war. It simply means that we are decent people, guided by values, who remember that the Book of Genesis states: &#8220;In the image of God He created man.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">In this new government, if a minister says that it is permissible to starve civilians, he will be dismissed. If a minister suggests dropping an atomic bomb on Gaza, he will be dismissed. None of you will be required to defend Jewish terrorism in Judea and Samaria, nor will you have to pretend that these are merely a few &#8220;confused youths&#8221; who have fallen through the cracks of the education system.</p>
+
+
+
+<p class="wp-block-paragraph">Anyone who attacks Palestinians in Judea and Samaria, burns down homes or desecrates mosques and churches is a criminal and a terrorist and a source of shame for every one of us. We will put an end to this. On Friday, we reinstated administrative detention. Further, more stringent measures will follow.</p>
+
+
+
+<p class="wp-block-paragraph">The world needs to see- and it will see &#8211; us treating Arab society within Israel differently, too. Arab Israelis are citizens with equal rights and they deserve protection and respect. Not only due to the international implications, but also because these are our values.</p>
+
+
+
+<p class="wp-block-paragraph">I would like to remind everyone in this room: Israeli society includes not only Arab doctors and pharmacists, but also Arab ambassadors and consuls. We are proud to have them here and we are deeply appreciative of their service and commitment.</p>
+
+
+
+<p class="wp-block-paragraph">Another truth &#8211; one that many of our friends around the world may not love to hear &#8211; is that a Palestinian state will not be established in the coming years. It is not feasible from a security standpoint, and following October 7th, it also lacks majority support within Israel. Being truthful means that we will not sell the world any illusions.</p>
+
+
+
+<p class="wp-block-paragraph">On the other hand, relations with the Palestinians are not a zero-sum game. Our options are not a dangerous Palestinian terror state or nothing at all. There are many possibilities in between.</p>
+
+
+
+<p class="wp-block-paragraph">What we will offer is cautious progress, step-by-step. We will make a genuine effort to improve the situation regarding the Palestinians in Judea and Samaria and to implement President Trump’s 20-point plan for Gaza.</p>
+
+
+
+<p class="wp-block-paragraph">The fact that Hamas still retains its weapons is unfathomable. The fact that it still controls Gaza is unfathomable. We will have to address this. On the other hand, the suffering of the residents of Gaza &#8211; 1.4 million people living in tents, without electricity, heating, or sewage systems &#8211; is a human tragedy and it contributes nothing to Israel’s security. Human suffering is not a weapon. Extremists will not dictate our lives, they will not teach us how to fight our enemies, and they certainly will not determine the future of our children. Because we will not let them.</p>
+
+
+
+<p class="wp-block-paragraph">We will fight Hamas, Hezbollah, and, most certainly, Iran. Yet our goal is that a day will come when the State of Israel lives in peace with its neighbors. With Lebanon, with Syria, and with the Palestinians. As every Jew prays each morning in synagogue: &#8220;May He bring peace upon us and upon all of Israel.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">Second rule: We do not give up.</p>
+
+
+
+<p class="wp-block-paragraph">We will wage the battle for Israel’s global standing everywhere and in every arena. Today, we will inform Spain that Israel’s ambassador is returning to Madrid. Today, we will inform Ireland that we wish to reopen the Israeli embassy in Dublin.</p>
+
+
+
+<p class="wp-block-paragraph">I am aware of what those governments have said about us. Some of it is outrageous. Some of it is blatant lying. That is precisely why we are returning there. You do not boycott problems. You solve them. The entire policy of boycotts ends today. You don’t run away from a fight &#8211; you fight it.</p>
+
+
+
+<p class="wp-block-paragraph">If someone believes there is apartheid here, we must prove to them that there isn’t. If someone thinks a genocide took place in Gaza, we must explain why this is a blood libel and how Hamas uses its own children as human shields. People won’t convince themselves. If we don’t engage with them, they won’t change their minds.</p>
+
+
+
+<p class="wp-block-paragraph">There is no point in arguing with brainwashed radicals, but they are the minority. The President of France and the Prime Minister of the Netherlands are not radicals. They are friends of Israel who have disagreements with us. I believe they are wrong about many things, but if they wish to debate with us, we will debate with them. That is the job.</p>
+
+
+
+<p class="wp-block-paragraph">This is what you all know how to do. I know this ministry well &#8211; this is not my first tenure here. When you are given the space to work, you are the best in the world. So, I will let you work &#8211; and you will be the best in the world. I have tremendous confidence in you all.</p>
+
+
+
+<p class="wp-block-paragraph">Furthermore, we will no longer place our bets on a single side &#8211; not on one specific party in America nor on one particular leader in Europe. Friendship and relations with Israel are not a partisan issue in any country.</p>
+
+
+
+<p class="wp-block-paragraph">We will engage with anyone who can be influenced: left-wingers and right-wingers alike, including those who might shout at us and those who may initially be unwilling to listen. We have a correct and compelling story, and there will be times when we need to repeat it ten times, a hundred times &#8211; or, if necessary, a thousand times &#8211; until they listen. Because that is how one conducts an international campaign.</p>
+
+
+
+<p class="wp-block-paragraph">We will make a massive, coordinated effort to reach out to all Jewish communities. Reform, Conservative, and Orthodox. And we will turn a new page with all of them. This journey of repair must begin with them.</p>
+
+
+
+<p class="wp-block-paragraph">Third rule (and forgive me for stealing your line, Avigdor): Our word is our bond.</p>
+
+
+
+<p class="wp-block-paragraph">The outgoing government committed to President Trump’s 20 point plan &#8211; and then did everything in its power to torpedo it. The world took note and understood that Israel cannot be trusted. This is a crisis of credibility. A crisis that we begin to mend today.</p>
+
+
+
+<p class="wp-block-paragraph">The Ministry of Foreign Affairs will be the one that reminds everyone here at home: if Israel signs something, it must honor it. International accords must be respected. We do not lie to the media. We respect freedom of expression. Our relations with countries in the region will be based on transparency and credibility.</p>
+
+
+
+<p class="wp-block-paragraph">It is no coincidence that the Minister of Foreign Affairs is always a member of the Security Cabinet. We will not only present Israel’s position to the world. The Ministry of Foreign Affairs will also bring the world’s perspectives to every decision-making table.</p>
+
+
+
+<p class="wp-block-paragraph">The global implications of every action will be part of the decision-making process. You will assist me in this. It is part of our shared mission.</p>
+
+
+
+<p class="wp-block-paragraph">For two thousand years, the Jewish people had no foreign ministry. Jews stood in the hallway, hat in hand, waiting for someone to deign to receive them. Today, you enter through the front door with a flag, an army and a state behind you. Be proud of this and never forget it. You don’t merely explain Israel. You are Israel. In every room you enter. As of today, you have a government that will not bring shame upon you, and I expect you to be the tip of the spear of dramatic change that will unfold rapidly.</p>
+
+
+
+<p class="wp-block-paragraph">Your job is to tell the world that Israel is back. My job is to make sure that this will be true. Thank you very much.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://scottaaronson.blog/?feed=rss2&#038;p=10490</wfw:commentRss>
+			<slash:comments>54</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">10490</post-id>	</item>
+		<item>
+		<title>The Superhuman Era in Quantum Computing Theory</title>
+		<link>https://scottaaronson.blog/?p=10487</link>
+					<comments>https://scottaaronson.blog/?p=10487#comments</comments>
+		
+		<dc:creator><![CDATA[Scott]]></dc:creator>
+		<pubDate>Sun, 13 Dec 2026 07:12:50 +0000</pubDate>
+				<category><![CDATA[AI]]></category>
+		<category><![CDATA[Complexity]]></category>
+		<category><![CDATA[Quantum]]></category>
+		<guid isPermaLink="false">https://scottaaronson.blog/?p=10487</guid>
+
+					<description><![CDATA[This past week, I attended the Q2B (Quantum 2 Business) conference, which has merged with the Chicago Quantum Summit and was held for the first time in Chicago. John Preskill continued his tradition of giving a masterful keynote speech, summarizing all the many accomplishments of quantum computing in the past year, while I continued my [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">This past week, I attended the <a href="https://q2b.qcware.com/conference/2026-chicago">Q2B</a> (Quantum 2 Business) conference, which has merged with the Chicago Quantum Summit and was held for the first time in Chicago.  John Preskill continued his tradition of giving a masterful keynote speech, summarizing all the many accomplishments of quantum computing in the past year, while I continued my tradition of giving a &#8230; less masterful speech that serves the sort of comic-relief counterpart to Preskill&#8217;s.  As it happens, I spoke in the same session as the Governor of Illinois, JB Pritzker, who touted Illinois&#8217; and Chicago&#8217;s massive commitment to quantum computing, and implored everyone to locate their quantum startups there.  I didn&#8217;t have the presence of mind to stay backstage after my talk in order to meet Governor Pritzker.</p>
+
+
+
+<p class="wp-block-paragraph">My talk wasn&#8217;t recorded, but you can see my PowerPoint slides here: <strong><a href="https://www.scottaaronson.com/talks/superhuman.pptx">The Superhuman Era in Quantum Computing Theory.</a></strong></p>
+
+
+
+<p class="wp-block-paragraph">Basically, I talk about the enormity of the Mathocalypse, and why one shouldn&#8217;t be in denial about what&#8217;s happened&#8212;the same spiel I&#8217;ve been offering on this blog and in podcasts for months. I talk about the Riemann Hypothesis, and the abc conjecture, which Levent Alpöge said was proven by Claude the day before my talk, although to my knowledge he still hasn&#8217;t released the proof (OpenAI has since <a href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf">released a proof of abc</a>).</p>
+
+
+
+<p class="wp-block-paragraph">If I were giving the talk now, I&#8217;d surely talk about the <a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf">proof of Schanuel&#8217;s Conjecture</a>, which OpenAI has announced since. Schanuel&#8217;s Conjecture implies, among many other consequences, that π+e and πe are transcendental numbers; previously they weren&#8217;t even known to be irrational.  Not even two months ago, in this blog&#8217;s comment section, I was <a href="https://scottaaronson.blog/?p=10344#comment-2044001">joking</a> that the AIs might build a Dyson sphere around the sun before they prove the irrationality of π+e.  One mathematician colleague tells me he&#8217;s more amazed by the proof of Schanuel than by all the previous AI math bombshells combined.</p>
+
+
+
+<p class="wp-block-paragraph">Anyway, in the talk, I then pivot to what the Mathocalypse has meant for quantum computing theory in particular, with brief explanations of the Unitary Synthesis Problem as well as the Aaronson-Ambainis Conjecture.  I don&#8217;t even have time to <em>mention</em> all the longstanding open problems of quantum computing theory that were recently solved (such as QMA=QMA<sub>1</sub>, or the oracle separation between QMA and QMA(2)), although I list examples (e.g., the 2D area law) that seem potentially interesting to more than just complexity theorists.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<p class="wp-block-paragraph">I said before that my role at Q2B has often been comic relief.  Alas, there was only so much comic relief I could do this year, given the immensity of what&#8217;s happening and the uncertainty about what it means.  I ended the talk by imploring my audience to:</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Understand that a tsunami is coming over the next couple years, wiping away much of what we cared about, in quantum computing and beyond</p>
+
+
+
+<p class="wp-block-paragraph">Urge the AI labs and policymakers to act with humility for the magnitude of what’s being created</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">This seemed like the least I could do, if I wasn&#8217;t going to dress up in a robe, pound a long wooden staff on the stage, and bellow &#8220;DOOOOMED!  You all might be DOOOOOMED, I tell you!&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">I was worried that this year the audience would <em>really</em> dislike would I had to say.  To my surprise, they seemed to like it just fine&#8212;much as they liked it just fine in previous years, when (e.g.) I poured cold water on quantum speedups for machine learning.  Maybe they just don&#8217;t take me seriously.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<p class="wp-block-paragraph">There’s a striking scene in the 2011 movie <em><a href="https://en.wikipedia.org/wiki/Contagion_(2011_film)">Contagion</a></em> where the scientist character, Dr. Ian Sussman (I looked it up), watches people talking, drinking, and laughing at a restaurant, totally oblivious to the pandemic that he alone realizes is soon going to change all their lives beyond recognition. Disgusted, Dr. Sussman leaves and returns to his lab, deciding to spend all night working toward a vaccine even against his superior&#8217;s orders.  No doubt many of us had a similar &#8220;am <em>I</em> insane or is most of the world?&#8221; experience with the imminent arrival of Covid, at whatever week in early 2020 the reality of the situation hit us.</p>
+
+
+
+<p class="wp-block-paragraph">I confess to having had a similar feeling at Q2B. People were hustling, exchanging business cards, pitching their quantum computing startups, as if the technology were still going to progress year by year on a pre-AI schedule. Meanwhile the abc conjecture and other mathematical holy grails are falling by the day. Even as our little seaside castle of fault-tolerant QC might <em>really, finally</em> be nearing completion after thirty years, a tsunami now looms over our heads, rendering much human economic and scientific and other activity potentially irrelevant.</p>
+
+
+
+<p class="wp-block-paragraph">Presumably this is how Eliezer Yudkowsky has felt for the past quarter-century. I have the misfortune of a psychological makeup where, even having seen the case empirically since around GPT-3, it’s taken until literally <em>this week</em> for my emotions to catch up — to look at a crowd of people going about their normal, pre-Mathocalypse activities and feel existential horror and pity and dread.</p>
+
+
+
+<p class="wp-block-paragraph">What else can I do to get the word out, beyond what I’m doing now? Beyond the blog posts and podcasts and talks like my one I gave at Q2B?  This is not <em>exactly</em> the right place to ask, since if you&#8217;re reading <em>Shtetl-Optimized</em> you&#8217;ve already heard, but I&#8217;m open to suggestions.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>PS.</strong> If you missed it, check out this blog&#8217;s new header message.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://scottaaronson.blog/?feed=rss2&#038;p=10487</wfw:commentRss>
+			<slash:comments>145</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">10487</post-id>	</item>
+		<item>
+		<title>BQP lives another day!</title>
+		<link>https://scottaaronson.blog/?p=10454</link>
+					<comments>https://scottaaronson.blog/?p=10454#comments</comments>
+		
+		<dc:creator><![CDATA[Scott]]></dc:creator>
+		<pubDate>Sat, 05 Dec 2026 19:29:54 +0000</pubDate>
+				<category><![CDATA[AI]]></category>
+		<category><![CDATA[Announcements]]></category>
+		<category><![CDATA[Complexity]]></category>
+		<category><![CDATA[Quantum]]></category>
+		<guid isPermaLink="false">https://scottaaronson.blog/?p=10454</guid>
+
+					<description><![CDATA[Yesterday Martin Shkreli (the &#8220;pharma bro&#8221;) posted on X that OpenAI was sitting on a proof of P=BQP, with astronomical constants. Apparently, Shkreli’s announcement singlehandedly caused the valuations of quantum computing companies to go down by about a billion dollars (note that Shkreli is a short-seller of quantum computing companies). Shkreli excitedly texted me this [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">Yesterday Martin Shkreli (the &#8220;pharma bro&#8221;) posted on X that OpenAI was sitting on a proof of P=BQP, with astronomical constants. Apparently, Shkreli’s announcement singlehandedly caused the valuations of quantum computing companies to go down by about a billion dollars (note that Shkreli is a short-seller of quantum computing companies). Shkreli excitedly texted me this &#8220;news&#8221; shortly before he went public with it, but I declined to believe it without at least a source at OpenAI, which Shkreli said he had but wouldn&#8217;t reveal to me.</p>
+
+
+
+<p class="wp-block-paragraph">For those tuning in from home, <a href="https://en.wikipedia.org/wiki/BQP">BQP</a> means Bounded-Error Quantum Polynomial-Time: roughly speaking, the class of decision problems solvable efficiently by a quantum computer. In some sense, BQP is the central object I&#8217;ve studied for almost 30 years. Shor&#8217;s epochal discovery of 1994 was that factoring and discrete logarithms (technically, when rephrased as decision problems) are in BQP. Meanwhile, <a href="https://en.wikipedia.org/wiki/P_(complexity)">P</a> is the class of decision problems solvable efficiently by a classical computer. P=BQP would mean that every BQP problem was also a P problem&#8212;so in particular, Factoring and other cryptographically relevant problems could be solved in classical polynomial time. Such a shocking result would surely at least somewhat decrease the interest in building scalable quantum computers (though, contrary to a common misconception, P=BQP wouldn&#8217;t eliminate <em>all</em> superpolynomial quantum advantages, in particular for simulating quantum systems, unless it was accompanied by the stronger results PromiseP=PromseBQP and SampP=SampBQP).</p>
+
+
+
+<p class="wp-block-paragraph">Anyway, &#8217;twas not to be. Last night, my friend Dan Roberts at OpenAI <a href="https://x.com/danintheory/status/2128996152158904401">tweeted an explicit denial</a> that OpenAI had any proof of P=BQP. Shkreli, in response, <a href="https://x.com/MartinShkreli/status/2129119717730472411">tweeted</a> that he doesn&#8217;t &#8220;even know what these letters or &#8216;complexity classes&#8217; mean,&#8221; and &#8220;woke up, got a phone call, and reported what [he] heard.&#8221; Ironically, Shkreli once boasted to me that he had four copies of my <em><a href="https://www.amazon.com/clp/0521199565?lv=shuf&amp;channelId=500">Quantum Computing Since Democritus</a></em> in his prison cell with him, when he was there for securities fraud and conspiracy. I&#8217;m sad that he apparently didn&#8217;t read them!</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<p class="wp-block-paragraph">I had actually been hearing rumors of &#8220;P=BQP proved at the labs&#8221; for weeks, but unlike rumors of weaknesses in deployed cryptography, I never attached very much credence to the P=BQP rumors. A major reason, for me, was a strange little detail: namely, P=BPP and BPP=BQP would <em>both</em> be epochal discoveries, where <a href="https://en.wikipedia.org/wiki/BPP_(complexity)">BPP</a> is probabilistic polynomial time. While P=BPP would be entirely expected and BPP=BQP would be unexpected (I&#8217;ve given it 30% odds), <em>both</em> would be very hard to prove, and neither would obviously help with the other. So, why were they being packaged together?</p>
+
+
+
+<p class="wp-block-paragraph">From that, I deduced that the exact statement had almost certainly been distorted in a game of Telephone.  But if so, then why not distorted all the way from &#8220;some cryptanalysis advance that does <em>something</em> classically that was only previously known to be doable quantumly,&#8221; which always seemed the likeliest thing, just on priors?</p>
+
+
+
+<p class="wp-block-paragraph">Today (Saturday), literally while I was writing this post, OpenAI and Anthropic <a href="https://x.com/OpenAI/status/2129265016436334731">published a joint statement</a> explicitly affirming that they indeed found new weaknesses in currently deployed cryptography, <em>separate</em> from the weakness that Anthropic reported in certain post-quantum cryptographic hardness assumptions, involving low-rank ideal lattices.  (According to online sleuths, the new weaknesses almost certainly affect elliptic curve cryptography; whether they also affect RSA and Diffie-Hellman is less clear.) OpenAI and Anthropic say that the new weaknesses are &#8220;not an immediate threat to the public,&#8221; and that they&#8217;ve been working closely with the US government and &#8220;are not publishing our methods or exact discovery timelines.&#8221;</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<p class="wp-block-paragraph">If anyone is confused about the differences between what Shkreli did and what I did, I&#8217;d suggest that there were three main ones:</p>
+
+
+
+<ol class="wp-block-list">
+<li>I openly acknowledged my sources of uncertainty from the beginning (&#8220;yes, I&#8217;ve indeed heard rumors, but they may have gotten distorted and I don&#8217;t know the full extent of what the labs proved&#8221;).  Shkreli boasted total confidence.<br></li>
+
+
+
+<li>I was deeply shaken by the backlash to what I&#8217;d shared, and rushed to post clarifications and ward off common misinterpretations as soon as I saw them.  Shkreli, by contrast, seemed <em>amused</em> by people calling him a liar or demanding better evidence.<br></li>
+
+
+
+<li>Perhaps not completely irrelevantly, <strong>I was right.</strong>  As they&#8217;ve now publicly disclosed, the frontier labs <em>really were</em> sitting on bombshell results that affect currently deployed cryptography.  Though condemned and ridiculed by a social media mob for &#8220;crying wolf,&#8221; I reluctantly stood my ground until the wolf showed up at the door, an experience that permanently changes anyone who&#8217;s undergone it at least once.  Shkreli, by contrast, was wrong.  The labs did not have any proof of P=BQP.</li>
+</ol>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<p class="wp-block-paragraph"><strong><mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-vivid-red-color">Update:</mark></strong> For more, as usual with anything related to AI, <a href="https://thezvi.substack.com/p/ai-makes-breakthroughs-in-cryptography" data-type="link" data-id="https://thezvi.substack.com/p/ai-makes-breakthroughs-in-cryptography">read Zvi.</a>  I particularly appreciated Zvi&#8217;s point, which he makes forcefully and repeatedly, that there was no mythical &#8220;right&#8221; way to disclose news of this kind, no way that would completely avoid &#8220;panic&#8221; or &#8220;hysteria&#8221; or people getting mad.  If you doubt that, think it through for a few minutes.  More details?  People would be enraged at the recklessness of the leak.  Fewer details?  People would be enraged at the &#8220;vaguepoasting.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">As I&#8217;ve done on this blog for 21 years, I err on the side of trying to explain to my readers, as honestly as I can, anything that&#8217;s already more-or-less common knowledge among theoretical computer scientists.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://scottaaronson.blog/?feed=rss2&#038;p=10454</wfw:commentRss>
+			<slash:comments>209</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">10454</post-id>	</item>
+		<item>
+		<title>Owning Mathematics When Proofs Are Cheap: Guest Post by Mark Braverman</title>
+		<link>https://scottaaronson.blog/?p=10448</link>
+					<comments>https://scottaaronson.blog/?p=10448#comments</comments>
+		
+		<dc:creator><![CDATA[Scott]]></dc:creator>
+		<pubDate>Fri, 04 Dec 2026 17:57:46 +0000</pubDate>
+				<category><![CDATA[AI]]></category>
+		<guid isPermaLink="false">https://scottaaronson.blog/?p=10448</guid>
+
+					<description><![CDATA[Now that things have calmed down for maybe a day or two on the AI cryptocalypse front (though I don&#8217;t want to jinx it), it&#8217;s time to return to your regularly scheduled programming, about the AI mathocalypse. Rocco Servedio, Ran Canetti, and Yuval Rabani have asked me to advertise a survey of the CS theory [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">Now that things have calmed down for maybe a day or two on the AI cryptocalypse front (though I don&#8217;t want to jinx it), it&#8217;s time to return to your regularly scheduled programming, about the AI <em>math</em>ocalypse.</p>
+
+
+
+<p class="wp-block-paragraph">Rocco Servedio, Ran Canetti, and Yuval Rabani have asked me to advertise a <a href="https://docs.google.com/forms/d/e/1FAIpQLScWhJDsfAQNbqtra2R_b7e37LNZA4J0EfVzsJ1rxGODa4J6CA/viewform">survey of the CS theory community</a> about how FOCS, one of our two premier conferences, should evolve to meet the needs of our post-superhuman-theorem-prover world.  Please fill it out!</p>
+
+
+
+<p class="wp-block-paragraph">Meanwhile, today I&#8217;m honored to host a guest post by a longtime friend and colleague, Princeton University&#8217;s <a href="https://mbraverm.princeton.edu/">Mark Braverman</a>, on the theme of a final stronghold for human mathematicians: namely, <em>imposing our will</em> about what math is interesting and should be done and talked about.  It&#8217;s Mark, not me, who&#8217;s &#8220;imposed his will&#8221; about what to say here, but I found good food for thought in every paragraph.  Enjoy, and share your thoughts in the comments!</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">What We Will to Happen: <strong>Agency and ownership in mathematics when proofs are cheap</strong></h2>
+
+
+
+<p class="wp-block-paragraph"><strong>Mark Braverman</strong></p>
+
+
+
+<h2 class="wp-block-heading"><strong>I. From &#8220;What Will Happen&#8221; to &#8220;What I Will to Happen&#8221;</strong></h2>
+
+
+
+<p class="wp-block-paragraph">Recent AI results in mathematics – including proofs of the Generalized Riemann Hypothesis and problems of similar stature – have produced an odd mood among math and theoretical computer science researchers. Normally, advances at that level bring straightforward excitement. Lately, the reaction has been a mix of fascination and unease, made sharper by the fact that AI capability and adoption are still accelerating.</p>
+
+
+
+<p class="wp-block-paragraph">Most conversations about this shift revolve around a passive question: What will happen to mathematics? It sounds like a sober, empirical inquiry, but it casts us as spectators, a framing often pressed on mathematicians by outsiders who treat any insistence on human control as denial. But a forecast is not a plan, and neither is a mood. To decide what to do, we have to ask: <em>What do I will to happen?&nbsp;</em></p>
+
+
+
+<p class="wp-block-paragraph">It would be nice to say that mathematicians are holding the line, but plenty of people inside the field already talk as if human irrelevance is a settled fact. That kind of resignation is contagious; left unchecked, it saps the collective energy needed to steer the discipline. This essay is meant as a counterweight. The years spent learning to do mathematics are not wasted preparation for a vanished job. They are how we acquired the judgment this next stage will require. Cheap proof generation does not eliminate human agency, but it does mean we have to treat agency, both individual and collective, as a primary responsibility rather than a byproduct of solving hard problems.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">For a long time, these things came bundled together: if you proved a difficult theorem, direction and significance mostly took care of themselves (if far from perfectly). Now that machines can assemble valid proofs at scale, that automatic link has broken, and deciding what the enterprise is actually for has become pressing. Some mathematicians argue that the goal has always been human understanding rather than opaque proof strings. Others view the field more like a competitive sport, where the point is simply to outscore everyone else. Others view joy, education, or applications as primary. Fine, let each camp make its case, and let the community decide how to blend these viewpoints. Arguing over what matters, making those calls, and making meaning out of the work without a “hard” technical signal to guide us are part of our charge, and because cheap execution unsettles both value and meaning well beyond mathematics, how we handle it can serve as a working example for everyone else.</p>
+
+
+
+<p class="wp-block-paragraph">The stakes extend well beyond our own departments. Twenty years ago, the practical case for mathematics was obvious: society needed mathematicians and mathematically trained people to do fancy engineering and build complex systems. Even if AI turns out to be the last invention we ever need, that need does not disappear. The job simply shifts from building the machinery to keeping humans in charge of it. Governing a world where machines handle most cognitive tasks is impossible if everyone defers blindly to automated outputs. Having human mathematicians and a large number of non-innumerate people scattered across industry, government, and daily life is a form of defense in depth, and sustaining that capacity is core to our job.</p>
+
+
+
+<h2 class="wp-block-heading"><strong>II. Moving the Goalposts Is Our Job</strong></h2>
+
+
+
+<p class="wp-block-paragraph">Taking ownership of the enterprise starts with admitting another core part of our job: assigning value. For decades, the math community could pretend it was purely in the business of solving technical puzzles, and tended to sweep questions of taste, prestige, and internal norms under the rug – or, worse, treated them as illegitimate or an embarrassing afterthought. Judgment could mostly be outsourced to a familiar scoreboard: a lemma or a program mattered if it pushed toward a well-established goal or cracked a notoriously hard barrier (though someone still had to set those goals; good ones rarely came scribbled on the margins of a 17th-century manuscript ). Once machines can clear technical barriers on demand, that insulation is gone. Deciding <em>what counts as good research</em> and <em>which questions are worth talking about</em> becomes a central part of the work.</p>
+
+
+
+<p class="wp-block-paragraph">Doing that job well means getting comfortable with moving the goalposts. This is not a technical contest to stay ahead of what AI can generate, even when it comes to proposing good questions; we can use AI to help explore and evaluate, but a machine cannot decide what matters to <em>us</em>. The point is categorical: humans are the ultimate reference point, not a runner being chased. When AI capabilities advance fast, we have to keep deciding what we find worthwhile in mathematics, and why, while accepting that taking responsibility for those judgments is difficult and not always comfortable.</p>
+
+
+
+<p class="wp-block-paragraph">Recalibrating what we reward is often dismissed from the outside as defensive goalpost-shifting, as if mathematical importance were a physical constant rather than a human judgment. Logically, every true theorem resolves to True, and most theorems have no direct practical application. Their significance comes from the value we assign to them. If someone invented alchemy at noon, nobody would accuse appraisers of moving the goalposts when the value of an ounce of gold collapsed by dinner. Updating how we value proofs (separate from human effort that went into them!) when raw proof generation becomes cheap is not hypocrisy. Nor does abundant machine output make human research meaningless: whether we pursue it for insight, for the sport of solving, or for the joy of the craft, value lives in human engagement rather than raw output, and a community can only serve as a credible reference point when plenty of people are actively doing the work. Assigning value is both our right and a core responsibility – one we now have to take seriously.</p>
+
+
+
+<h2 class="wp-block-heading"><strong>III. Separating the Two Claims for &#8220;Research Math Is Finished&#8221;</strong></h2>
+
+
+
+<p class="wp-block-paragraph">Once we accept that assigning value is a core part of our job, it becomes much easier to cut through the outside (and inside?) chatter claiming that research mathematics is finished and should pack up and go home. That dismissal bundles together two completely different complaints: one about economic resources, and one about social prestige. Separating them clarifies both.</p>
+
+
+
+<p class="wp-block-paragraph">Take the resource complaint first: the worry that society is wasting money supporting academic mathematicians. Outside critics rarely press this seriously, yet civic-minded mathematicians often fall for it. In reality, the entire US academic mathematics research community numbers roughly 8,000 people, about twice the 4,000 &#8220;General and Operations Managers&#8221; in paper wholesaling (the job title of Michael Scott, the boss from <em>The Office</em> in Dunder Mifflin Paper Company), and comparable to the 6,000 corporate &#8220;Training and Development Managers&#8221; (the people sending Michael to leadership workshops). A non-serious fiscal objection calls for unserious arithmetic: you could make Michael Scott marginally more effective, or train him a little less, and get similar savings without touching mathematics, to say nothing of the teaching and service those 8,000 people already provide.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">That leaves the second complaint, which is rarely stated plainly: irritation over the prestige mathematicians enjoy, paired with a growing fear inside the field that machines will strip that standing away. Our job is to build a useful, intellectually serious community whose members find meaning in the work. If someone is salty about the prestige such a community holds, tough. Benchmarks do not automatically revoke it either. Prestige, both internally in what we celebrate as deep work and externally in the regard society gives to hard-won mathematical judgment, is humanity’s to confer. It is a human social practice, not a mechanical prize. We have no obligation to post a static rulebook freezing how we assign credit and status, though we must keep developing those standards thoughtfully so that prestige tracks genuine intellectual ownership in the service of human goals, rather than legacy habits.&nbsp;</p>
+
+
+
+<h2 class="wp-block-heading"><strong>IV. Absorbant Questions and Rapidly Increasing Intelligence</strong></h2>
+
+
+
+<p class="wp-block-paragraph">Staying relevant does not require abandoning pure mathematics or theoretical computer science for AI alignment, benchmarks, or applied machine learning. You can still work on foundational questions; what changes is how you frame them.</p>
+
+
+
+<p class="wp-block-paragraph">If you organize a research program around closed, target-shooting tasks – prove bound X for object Y – then a thousandfold increase in automated proof power simply liquidates your queue. If, instead, you organize your work around open-ended questions of the form <em>&#8220;I wonder if&#8230;&#8221;</em>, or <em>“I wonder what…”</em>, stronger proof tools do not close the subject – they give you more leverage. A question like that can absorb a thousandfold increase in machine intelligence without being “solved”, because the point is to map out how a phenomenon works rather than check off a single theorem.</p>
+
+
+
+<p class="wp-block-paragraph">Two examples from my own work show what I mean – not because the papers themselves are special, but because neither is the sort of question a faster theorem-prover simply finishes off.</p>
+
+
+
+<p class="wp-block-paragraph">The first grew out of asking: <em>I wonder if modern local optimization heuristics – things like gradient descent – can be generically turned into truthful mechanisms without money?</em> In settings like voting, lottery allocation, or matching, classical mechanism design usually assumes exact optimization, whereas real algorithms rely on local search. Whether local heuristics can be wrapped in incentives without replacing the heuristic itself is not a single yes-or-no puzzle; it leads naturally into questions about how online learning, token budgets, and various economic equilibrium notions behave when optimization is only approximate. Having AI tools to test regularizers, check edge cases, develop new algorithms and lower bounds, accelerates that work without exhausting the underlying question.</p>
+
+
+
+<p class="wp-block-paragraph">The second grew out of asking: <em>I wonder if parallel repetition theorems for multiplayer games (and tensorizing inequalities more generally) – starting with the quantum GHZ game – can be proved using nothing more than repeated applications of the Cauchy-Schwarz inequality?</em> Here, the initial motivating use case – exponential decay for the repeated GHZ game – had already been proved in 2023 using heavier machinery from additive combinatorics. The point of revisiting it was not to knock down a fresh open conjecture, but to see how close direct Cauchy-Schwarz arguments could get to a preexisting theorem. AI tools make that kind of exploration noticeably easier, letting you test candidate inequality chains on small examples and track down relevant literature, explore and suggest new connections etc. In this case, pushing that question with help from AI tools led to a cleaner (I think!) recent proof with Dor Minzer covering all k-player XOR games.</p>
+
+
+
+<p class="wp-block-paragraph">Notice what kind of human judgment that second example actually involves. It is more dramatic to talk about grand philosophical clashes between &#8220;human understanding&#8221; and “pure competitive sport”. In practice, most mathematical judgment is much more specific: deciding whether a direct Cauchy-Schwarz proof is “better” than an additive-combinatorics one, and whether the connection would be nicer if it were two-way. That choice is a matter of taste. Exercising taste – and defending why one way of seeing a theorem is better than another – is the entire point. (And for what it is worth, I still think I am right about Cauchy-Schwarz-based proofs being better, though information-theoretic ones might be even nicer!)</p>
+
+
+
+<p class="wp-block-paragraph">Cheap proof power lets us take on exploratory questions and calculations that used to look too time-consuming to touch, provided we still bring the taste and curiosity ourselves.</p>
+
+
+
+<h2 class="wp-block-heading"><strong>V. Advice to Junior Researchers, and a Blueprint Against Meaninglessness</strong></h2>
+
+
+
+<p class="wp-block-paragraph">If ownership is becoming the central job of the field, that changes what it means to enter mathematics right now as an undergraduate, PhD student, or postdoc. Under the old apprentice bargain, you spent years proving your technical chops by cracking hard problems and publishing strong papers, and only later (often a few years into a faculty job, if ever) realized that your real job was developing taste and deciding what the subject ought to look like. That timeline no longer works, which is not all bad: the old regime routinely trapped clever people who excelled at solving puzzles before discovering, years in, that they hated actual research. Four habits now matter much earlier than they used to:&nbsp;</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Cultivate taste early.</strong> Do not treat problem selection and conceptual judgment as luxuries to be deferred until after tenure. Pay close attention to <em>why</em> certain theorems are satisfying, which formulations clarify a phenomenon, and which questions are sterile even when they are hard.</li>
+
+
+
+<li><strong>Learn to</strong> <strong><em>will</em></strong> <strong>things.</strong> Develop a point of view on what mathematics <em>should</em> be in your corner of the field. Determine which directions are worth pursuing, which techniques get to the heart of things, and what you want to see built. Standard training often left this implicit, even though it was usually what separated good researchers from great ones; now you cannot afford to leave it out.</li>
+
+
+
+<li><strong>Be a source, not a sink, of existential energy.</strong> If you came into mathematics primarily to feel smart, pause and ask what you are bringing to the table to make it a fair exchange with the community. Previously, a junior researcher could offer raw technical virtuosity: cracking hard problems and executing intricate proofs that genuinely required rare talent in return for membership and validation. Now that frontier systems can exceed that kind of problem-solving firepower, showing up mainly to have your cleverness confirmed no longer constitutes a contribution – unless you are simultaneously helping to will and sustain a community where that remains the shared deal. Of course the same applies to those of us who are more senior, where it is less advice than a baseline expectation. </li>
+
+
+
+<li><strong>Accept that this expectation is fair.</strong> The people we admire most for their mathematics are not always the ones whose example could sustain a community, and an intellectual enterprise only stays alive because its members actively put energy into it. Wanting colleagues who bring positive energy, curiosity, and direction to the field, including when hiring and evaluating, is basic reciprocity, not hypocrisy. </li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">I have tried to live by all four of these myself, and I routinely share the first two as explicit advice with students and junior colleagues, with the usual mixed results of any career advice.&nbsp;</p>
+
+
+
+<h2 class="wp-block-heading"><strong>VI. Conclusion</strong></h2>
+
+
+
+<p class="wp-block-paragraph">On the collective side, successfully maintaining and defending our institutions, both against technical encroachment and by explaining their purpose and value to society at large, is a core, critical function, not an afterthought. The practical mechanics of refereeing, judging and assigning research grants, filtering volume, and evaluating candidates will take time to settle, but the community will work them out. None of those mechanics will matter unless we take institutional stewardship seriously.</p>
+
+
+
+<p class="wp-block-paragraph">Loss of agency is itself a series of decisions, both personal and institutional. When machines make cognitive passivity effortless, existential fading becomes the new sedentary lifestyle. Nobody needed to track ten thousand steps when physical exertion was built into daily survival; once convenience removed the friction, staying physically capable became a deliberate practice. Intellectual ownership works the same way: once friction disappears, sanity and agency must be intentionally maintained.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Part of doing that on purpose is refusing to jettison the solitary virtues we admired in a great mathematician five years ago: deep technical command, sharp intuition, and a healthy competitive drive to crack hard problems. Unlike communal traits like mentorship and generosity, these are tempting to discard when machines make them look redundant, especially since some people used to be jerks about them. Keep those virtues anyway; just drop the jerk behavior. Without firsthand technical mastery, you lose the intuition required to exercise real taste or will over the field.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">If we get this right, the mathematical community will not be a closed profession defending old turf against better tools. We can use this moment as a coordinating device to build a healthier, more purposeful research culture than the one we had before, and give the rest of society a working example of how humans keep hold of purpose, taste, and control when execution becomes cheap.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Acknowledgments and AI Use</strong></p>
+
+
+
+<p class="wp-block-paragraph">I am grateful to my students and colleagues Itai Ashlagi, Amrit Daswaney, Dor Minzer, Stephen Newman, Eric Xue, Matt Weinberg, and Or Zamir whose comments sharpened this piece. I used Google Gemini extensively to help synthesize their feedback, my own rough notes, and relevant ideas from two earlier essays on AI, economics, and institutions (available at <a href="https://mbraverm.princeton.edu/research/writings/">https://mbraverm.princeton.edu/research/writings/</a>). The process ended up bringing the essay full circle. During final edits, Google Docs&#8217; grammar checker flagged two core phrases and proposed the replacements below: recommending changing <em>&#8220;What do I will to happen?&#8221;</em> to <em>&#8220;What will happen?&#8221;</em> and <em>&#8220;Learn to will things&#8221;</em> to <em>&#8220;Learn to do things&#8221;</em>:</p>
+
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full is-resized"><a href="https://scottaaronson.blog/wp-content/uploads/2026/12/image.png"><img fetchpriority="high" decoding="async" width="676" height="414" src="https://scottaaronson.blog/wp-content/uploads/2026/12/image.png" alt="" class="wp-image-10450" style="aspect-ratio:1.638036809815951;width:267px;height:auto" srcset="https://scottaaronson.blog/wp-content/uploads/2026/12/image.png 676w, https://scottaaronson.blog/wp-content/uploads/2026/12/image-300x184.png 300w" sizes="(max-width: 676px) 100vw, 676px" /></a></figure>
+</div>
+
+<div class="wp-block-image">
+<figure class="aligncenter size-full is-resized"><a href="https://scottaaronson.blog/wp-content/uploads/2026/12/image-1.png"><img decoding="async" width="783" height="421" src="https://scottaaronson.blog/wp-content/uploads/2026/12/image-1.png" alt="" class="wp-image-10449" style="aspect-ratio:1.852760736196319;width:302px;height:auto" srcset="https://scottaaronson.blog/wp-content/uploads/2026/12/image-1.png 783w, https://scottaaronson.blog/wp-content/uploads/2026/12/image-1-300x161.png 300w, https://scottaaronson.blog/wp-content/uploads/2026/12/image-1-766x412.png 766w" sizes="(max-width: 783px) 100vw, 783px" /></a></figure>
+</div>
+
+
+<p class="wp-block-paragraph">Swearing off AI tools is neither necessary nor sufficient for keeping hold of your judgment. Even an everyday spell-checker will try to wrestle you for your will. Eternal vigilance is the price of agency.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://scottaaronson.blog/?feed=rss2&#038;p=10448</wfw:commentRss>
+			<slash:comments>74</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">10448</post-id>	</item>
+		<item>
+		<title>Facts only</title>
+		<link>https://scottaaronson.blog/?p=10430</link>
+					<comments>https://scottaaronson.blog/?p=10430#comments</comments>
+		
+		<dc:creator><![CDATA[Scott]]></dc:creator>
+		<pubDate>Wed, 02 Dec 2026 19:50:53 +0000</pubDate>
+				<category><![CDATA[AI]]></category>
+		<category><![CDATA[Announcements]]></category>
+		<category><![CDATA[Complexity]]></category>
+		<category><![CDATA[Obviously I'm Not Defending Aaronson]]></category>
+		<category><![CDATA[Quantum]]></category>
+		<guid isPermaLink="false">https://scottaaronson.blog/?p=10430</guid>
+
+					<description><![CDATA[This morning, the NSA put out a press release advising &#8220;Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems,&#8221; because: Frontier SI [&#8220;super intelligence&#8221;] companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use. This threat, alongside the existing concerns about [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">This morning, the NSA <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">put out a press release</a> advising &#8220;Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems,&#8221; because:</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Frontier SI [&#8220;super intelligence&#8221;] companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use. This threat, alongside the existing concerns about quantum computing, presents a significant threat to cryptographic systems protecting sensitive information.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">I will not speculate about what exactly this means.  I will not do anything else that might cause even more people to hate me, or accuse me of fearmongering or causing panic or whatever else I did wrong.  I&#8217;m linking to the NSA&#8217;s press release, that&#8217;s all.  If you want to speculate, you can do so in the comments section, but I won&#8217;t.</p>
+
+
+
+<p class="wp-block-paragraph"><strong><mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-vivid-red-color">Update:</mark></strong> If you <em>are</em> looking for informed speculation, see <a href="https://words.filippo.io/nsa-advisory/">this post by Filippo Valsorda</a>.</p>
+
+
+
+<p class="wp-block-paragraph">For more general background on how we got here, see also <a href="https://www.science.org/content/article/does-ai-threaten-cryptography-here-s-what-you-need-know">an excellent <em>Science</em> article by Celina Zhao.</a></p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<p class="wp-block-paragraph"><strong><mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-vivid-red-color">Another Update (Dec. 3):</mark></strong> If I thought things were crazy before, I&#8217;m now getting an absolute <em>tsunami</em> of requests from journalists to talk to them about the NSA&#8217;s guidance, as well as the unprecedented <a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">joint statement by Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle</a> &#8220;strongly supporting&#8221; the NSA&#8217;s push to transition to post-quantum cryptography immediately.</p>
+
+
+
+<p class="wp-block-paragraph">Indeed, mere days after I stood accused by the world of &#8220;hyping,&#8221; &#8220;pumping Anthropic&#8217;s stock,&#8221; &#8220;causing needless panic,&#8221; etc. etc. etc., the situation has now plainly spiraled to where it&#8217;s far above my pay grade.  (&#8220;I <em>tried</em> to warn you all, but did you listen to me?  No, of course you didn&#8217;t!  You never do!  &#8216;Rumor-mongerer,&#8217; that&#8217;s what you called me!&#8221;)</p>
+
+
+
+<p class="wp-block-paragraph">Alas, the cryptographers and cybersecurity experts who I know have made it <em>extremely</em> clear to me that they consider me insufficiently knowledgeable to talk to the public about these rapidly advancing developments, or what they do or don&#8217;t mean for Bitcoin and other current protocols.  My reply to these experts has been: very well, let me send all the journalists to <em>you</em> then!  <em>You</em> talk to them!  <em>You</em> walk into the line of fire, tell the public whatever you know or believe, and accept the blame if it turns out to be wrong!</p>
+
+
+
+<p class="wp-block-paragraph">So, that&#8217;s now my guidance to <em>Shtetl-Optimized</em> readers as well.  Read the actual cryptography experts on Twitter, or <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">the NSA&#8217;s detailed guidance document</a>, or the extremely helpful post by Filippo Valsorda mentioned above.  Ask your favorite AI to spell out the possible implications for you if you don&#8217;t understand what they are.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://scottaaronson.blog/?feed=rss2&#038;p=10430</wfw:commentRss>
+			<slash:comments>128</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">10430</post-id>	</item>
+		<item>
+		<title>Two podcasts about the quasi-cryptocalypse!</title>
+		<link>https://scottaaronson.blog/?p=10425</link>
+					<comments>https://scottaaronson.blog/?p=10425#comments</comments>
+		
+		<dc:creator><![CDATA[Scott]]></dc:creator>
+		<pubDate>Wed, 02 Dec 2026 16:13:25 +0000</pubDate>
+				<category><![CDATA[AI]]></category>
+		<category><![CDATA[Announcements]]></category>
+		<category><![CDATA[Complexity]]></category>
+		<category><![CDATA[Obviously I'm Not Defending Aaronson]]></category>
+		<category><![CDATA[Quantum]]></category>
+		<category><![CDATA[The Fate of Humanity]]></category>
+		<guid isPermaLink="false">https://scottaaronson.blog/?p=10425</guid>
+
+					<description><![CDATA[You see what I did with that title? It&#8217;s a &#8220;quasi&#8221; cryptocalypse both because Anthropic&#8217;s new quantum algorithm for low-rank module LWE runs in quasipolynomial time, and also because the huge constants as well as the need for a quantum computer make the cryptographic attack not immediately exploitable! Har har! I&#8217;m liking the podcast format [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">You see what I did with that title?  It&#8217;s a &#8220;quasi&#8221; cryptocalypse both because Anthropic&#8217;s new quantum algorithm for low-rank module LWE runs in quasipolynomial time, and <em>also</em> because the huge constants as well as the need for a quantum computer make the cryptographic attack not immediately exploitable!  Har har!</p>
+
+
+
+<p class="wp-block-paragraph">I&#8217;m liking the podcast format more and more, as a place to develop my thoughts with hosts who will push back on them, but which <em>doesn&#8217;t</em> feel like a Stalinist show trial where I&#8217;ve forced to answer an unending parade of anonymous accusers, the way my comment section usually does these days regardless of the topic.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<p class="wp-block-paragraph">So then, here I am <a href="https://www.youtube.com/watch?v=Kz4X-1Yu40g">on the Pretrained Podcast</a>.  The audio quality unfortunately becomes poor towards the end.  As usual I strongly recommend 2x speed.</p>
+
+
+
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+<iframe class="youtube-player" title="YouTube video player" width="640" height="360" src="https://www.youtube.com/embed/Kz4X-1Yu40g?version=3&#038;rel=1&#038;showsearch=0&#038;showinfo=1&#038;iv_load_policy=1&#038;fs=1&#038;hl=en-US&#038;autohide=2&#038;wmode=transparent" allowfullscreen="true" style="border:0;" sandbox="allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox"></iframe>
+</div></figure>
+
+
+
+<p class="wp-block-paragraph">For those who don&#8217;t have time to watch: we talk about Monday&#8217;s news in a way that goes back to the very beginning&#8212;the idea of public-key cryptography in the 1970s, Shor&#8217;s algorithm in 1994, the current prospects for building quantum computers, lattices and post-quantum encryption&#8212;and <em>then</em> we go through what happened with Anthropic&#8217;s result; the weeks when the Cryptography Incident Response Group freely shared the result with its academic colleagues but not the wider world; the broader context of the Riemann Hypothesis and VP≠VNP and the matrix multiplication exponent having just been settled; the viral rumors (which one could neither fully credit nor fully discount at the time) of even more cryptanalytic breaks; my ill-fated attempts to communicate the enormity of I knew to be happening along with my large uncertainties about it, in some way that wouldn&#8217;t upstage either Anthropic or CIRG by revealing the Module-LWE result; and finally, the massive backlash against me because people couldn&#8217;t comprehend that, in the context of a theoretical computer science blog, terms like &#8220;HOLY SHIT&#8221; and &#8220;bombshell&#8221; might refer not to the emptying of their Bitcoin wallets within the next hour, but <em>merely</em> to the rapid solutions of one decades-old open problem of theoretical computer science after another after another, by an alien mathematical intelligence that now exceeds our own, with obvious long-term implications for cryptography and for pretty much everything else.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<p class="wp-block-paragraph">And here&#8217;s a <a href="https://www.youtube.com/watch?v=hSkj7e_V_L8">conversation with Ariel Krakowski</a> on a similar set of topics.  I like how Ariel edits the video to remove my ums, y&#8217;knows, and other verbal infelicities, even if it makes me sound choppy.</p>
+
+
+
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+<iframe loading="lazy" class="youtube-player" title="YouTube video player" width="640" height="360" src="https://www.youtube.com/embed/hSkj7e_V_L8?version=3&#038;rel=1&#038;showsearch=0&#038;showinfo=1&#038;iv_load_policy=1&#038;fs=1&#038;hl=en-US&#038;autohide=2&#038;wmode=transparent" allowfullscreen="true" style="border:0;" sandbox="allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox"></iframe>
+</div></figure>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<p class="wp-block-paragraph">Thanks so much to Ariel, as well as to Pierre and Rich of the Pretrained Pod, for doing these conversations! Thanks also to the many people who emailed me or commented here to show their support. I&#8217;ve never asked for a penny from my readers in 21 years of blogging about quantum mechanics, complexity theory, AI &#8230; topics that of course all converged in this week&#8217;s news. Nor have I ever knowingly &#8220;pumped&#8221; anyone&#8217;s stock, or gotten rich as so many of my acquaintances have. Just like with comment-171 and many other incidents in this blog&#8217;s history, the support of friends and colleagues and students and strangers alike, the knowledge that my attempts to explain things honestly made a positive difference for <em>someone</em> &#8230; that&#8217;s all I need and is the fuel that keeps me going.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://scottaaronson.blog/?feed=rss2&#038;p=10425</wfw:commentRss>
+			<slash:comments>15</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">10425</post-id>	</item>
+		<item>
+		<title>Now It Can Be Told</title>
+		<link>https://scottaaronson.blog/?p=10405</link>
+					<comments>https://scottaaronson.blog/?p=10405#comments</comments>
+		
+		<dc:creator><![CDATA[Scott]]></dc:creator>
+		<pubDate>Mon, 30 Nov 2026 18:17:02 +0000</pubDate>
+				<category><![CDATA[AI]]></category>
+		<category><![CDATA[Complexity]]></category>
+		<category><![CDATA[Obviously I'm Not Defending Aaronson]]></category>
+		<category><![CDATA[Quantum]]></category>
+		<category><![CDATA[The Fate of Humanity]]></category>
+		<guid isPermaLink="false">https://scottaaronson.blog/?p=10405</guid>
+
+					<description><![CDATA[So, it appears that Anthropic is going to imminently release a paper entitled &#8220;Quasi-Polynomial Quantum Algorithms for Integral Lattices and Module Lattices of Small Rank Over Power-of-Two Cyclotomic Rings.&#8221; What happened was that a cryptocurrency executive named Charles Hoskinson tweeted a cryptographic hash of the paper title, as a way of committing to it (and [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">So, it appears that Anthropic is going to imminently release a paper entitled &#8220;Quasi-Polynomial Quantum Algorithms for Integral Lattices and Module Lattices of Small Rank Over Power-of-Two Cyclotomic Rings.&#8221; What happened was that a cryptocurrency executive named Charles Hoskinson <a href="https://x.com/IOHK_Charles/status/2127217335815778703">tweeted a cryptographic hash</a> of the paper title, as a way of committing to it (and proving later that he knew it) without revealing it. But then, extremely amusingly, <a href="https://x.com/_mixy1/status/2127374724791697629">Michael DeBono used Gemini and Fable to decrypt the title</a>, basically just by guessing every plausible thing it could be. In any case <a href="https://www.reuters.com/technology/anthropic-plans-announcement-around-security-post-quantum-encryption-sources-say-2026-11-30/">it looks like Anthropic will make a public announcement later today</a>.</p>
+
+
+
+<p class="wp-block-paragraph"><strong><mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-vivid-red-color">Important Update (evening of Nov. 30):</mark></strong> Anthropic has <a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf">finally released its paper on this</a>; see also <a href="https://cirg.org/statements/1/?dedupe">here</a> for an initial assessment from the Cryptography Incident Review Group (CIRG) that Anthropic briefed, and <a href="https://x.com/ChrisPeikert/status/2127543051232907656">here</a> for very helpful commentary from Chris Peikert.</p>
+
+
+
+<p class="wp-block-paragraph">The most important new piece of information is that, even while the scaling of the attack is n<sup>O(log n)</sup> (where n is the &#8220;structure degree&#8221;) for any fixed lattice rank r, it&#8217;s <em>also</em> exponential in poly(r). Thus, while this is a much better scaling with n than was previously known or expected, and than we know how to achieve classically, the effect on RingLWE- and ModuleLWE-based encryption might <strong>strongly</strong> depend on whether or not the rank dependence can be improved. Thanks also to the commenters who pointed this out!</p>
+
+
+
+<p class="wp-block-paragraph">[On the other hand, Noah Stephens-Davidowitz points out in my comment section that the NIST standard ML-KEM-512 uses only r=2&#8212;so in that case, the new attack is considered to be impractical &#8220;merely&#8221; because the constant factors are galactic.  Personally, I&#8217;m deeply uncomfortable with any cryptosystem whose security rests only on constant factors, rather than on the hypothesis that any attack takes time that scales exponentially with some parameter, and that parameter being sufficiently large.  As I noted before, astronomical constants can be and often are astronomically improved.]</p>
+
+
+
+<p class="wp-block-paragraph">With hindsight, while I don&#8217;t regret answering my readers&#8217; requests to help them through an informational void, by relaying what I was hearing from cryptographic experts as faithfully as I could without violating confidences, I <em>do</em> regret how that informational void caused me to miss key technical points such as the exponential dependence on rank.</p>
+
+
+
+<p class="wp-block-paragraph">One lesson that I think we&#8217;ve clearly learned, from this along with previous disclosures of AI math breakthroughs, is that it&#8217;s best <em>either</em> just to publicly disclose all details of a breakthrough right away (assuming that, as in this case, there&#8217;s no imminent risk to any deployed cryptography), <em>or else</em> to work with a tiny number of outside experts (say, at most three) who are sworn to absolute secrecy.  What <em>doesn&#8217;t</em> work is to let the breakthrough become an open secret in a whole research community for weeks, spread via rumor mill and/or tiny drips of public information (like talk schedules and &#8220;teaser&#8221; statements), while still expecting all the experts to refrain from sharing what they know with the public.</p>
+
+
+
+<p class="wp-block-paragraph">The above update <strong>already supersedes some of what&#8217;s in the following section of this post</strong>, which however I&#8217;ll leave up for &#8220;historical completeness,&#8221; with modifications noted.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<p class="wp-block-paragraph">For cryptographers, the paper title is pretty self-explanatory, but for those tuning in from home: the upshot is that some of the main forms of &#8220;post-quantum&#8221; cryptography that people had been switching to, on the advice of standards bodies like NIST, are not fully &#8220;post-quantum&#8221; at all. Specifically, assuming (as I henceforth will) that the claimed result is correct, the structured lattice problems called RingLWE and ModuleLWE can no longer be considered quantumly hard in an asymptotic sense [<strong>added:</strong> at least, not in the low-rank case]. The AI discovered a quasipolynomial (meaning, n<sup>polylog(n)</sup>) time quantum algorithm to solve these problems, albeit one whose constants are apparently bad enough to render it impractical, even supposing you had a scalable quantum computer capable of running (e.g.) Shor&#8217;s factoring algorithm. But constants can be and very often are improved!</p>
+
+
+
+<p class="wp-block-paragraph">One possibility is that this will force the field of post-quantum crypto to fall back on stuff like <em>generic</em> LWE and lattice problems, which are apparently still standing, but which the practical people don&#8217;t like because they require larger key sizes. When NIST finalized its standards based on stuff like RingLWE and ModuleLWE in 2022, I remember asking people: <em>why dance on the ledge? why not just accept the friggin&#8217; larger key sizes, in exchange for a less structured lattice problem that&#8217;s less likely to admit some clever algorithm?</em> And I never got an answer that fully made sense to me.</p>
+
+
+
+<p class="wp-block-paragraph">Anyway, as I tried to explain to everyone last week, this is a major development in cryptanalysis, but <em>not</em> an imminent danger to current encryption: firstly because the attack needs a quantum computer, secondly because of the huge constants, [<strong>added:</strong> thirdly because of the exponential dependence on rank], and fourthly because these ModuleLWE-based systems apparently aren&#8217;t used in isolation even when they&#8217;re currently used. If the labs <em>are</em> sitting on any imminent dangers to current encryption, then I have no specific information about that&#8212;just a huge number of rumors whose chain of custody I can&#8217;t trace but that I can&#8217;t entirely dismiss, given that we now live in an unprecedented time where decades of mathematical research happen in weeks.</p>
+
+
+
+<p class="wp-block-paragraph">As a quantum computing theorist, of course what I care about most is to understand how the new algorithm works—it <em>must</em> represent a significant advance in quantum algorithms in general. But we won’t know that until Anthropic releases the paper [<strong>added:</strong> which they did]! Given the lack of any imminent threat, I confess that I don’t understand why they didn’t just release the paper once the rumors started circulating.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<p class="wp-block-paragraph">Finally, this cat is now out of the bag, and <em>I&#8217;m</em> not the one who released it! My crime was basically that I <em>refused to lie</em> when asked directly about the subject by commenters on this blog&#8212;that I followed the exact same approach I consistently have in 21 years of blogging, namely &#8220;just answer every question I&#8217;m asked as openly and honestly as it&#8217;s possible for me to answer it, no matter how much I&#8217;m mocked and condemned on Twitter.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">So &#8220;yes,&#8221; I said, &#8220;I <em>have</em> heard meowing from the bag. I&#8217;m almost certain that a cat is in there. I&#8217;ve also heard many rumors that venomous snakes and live Ebola are in the bag as well, and I can&#8217;t dismiss those rumors, but I also don&#8217;t know how much to credit them.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">For this, the <em>Financial Times</em> called my post <a href="https://ftav.substack.com/p/zero-sum-thinking">&#8220;very annoying.&#8221;</a> Hundreds on Twitter and other social media called me an irresponsible rumor-mongerer, a bullshitter, an attention whore, and I don&#8217;t remember what else. Someone named Bull Meechum <a href="https://x.com/BullMeechum3/status/2126677656267903138">demanded that UT Austin fire me</a> for &#8220;peddling in rumors&#8221;&#8212;because, you see, I had spread the lie that classical computers that deal with 0s or 1s only could possibly threaten cryptography, hiding the obvious fact that only a quantum computer that processes 0s and 1s simultaneously could do so (this guy turns out to be a D-Wave investor). One guy, whose Twitter is full of classical antisemitism, responded to the discussion by <a href="https://x.com/AnthonyLoera_/status/2127137076382421073">asking Grok</a> &#8220;Is Scott Aaronson Jewish?&#8221; (he needed AI to tell him that??)&#8212;the idea, apparently, being that causing panic about cryptography is part of a sinister Hebraic plot.</p>
+
+
+
+<p class="wp-block-paragraph">Any of these people are welcome to apologize, now that it’s obvious that I <em>was</em> just telling the truth as best I could at the time, though I won&#8217;t hold my breath!</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<p class="wp-block-paragraph"><strong><mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-vivid-red-color">Update (Dec. 1):</mark></strong> Over on Hacker News, a comment thread on this post branched off into a <a href="https://news.ycombinator.com/item?id=50704219">spirited debate</a> about my blogging, temperament, and fundamental human worth.  A few choice excerpts:</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">&#8220;Aaronson is a sort of tragic figure; he has the perfect intellect for the current moment, but absolutely the wrong temperament &#8230; What I mean is that temperamentally, he&#8217;s sort of a neurotic mess, fearful of the future, strongly affected by criticism even from random strangers, and easily riled up. I wish him well and I have always enjoyed his writing, but I fear he&#8217;s not in the best place mentally to meet the current moment.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;I generally agree, but I wouldn’t blame him for this. Pretty much nobody is ready for that moment.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;He&#8217;s bad at not feeding the trolls, and easy to get a rise out of, in a way that&#8217;s bad for his mental health. (He openly acknowledges this.)&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;100% agree, everything I read by him is sorta painful in a way. He writes as if his audience is a bunch of hostile detractors who are jeering at him and trying to tear him apart.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;I&#8217;ve seen some of the hate mail he gets; like it or not, there <em>are</em> hostile detractors jeering at him.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;What do you mean? I love his temperament. He seems to me one of the few old school nerds (for lack of a better term) in a sea of posers.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;he seems to be the kind of person that can get worked up by being interpreted the wrong way or in poor faith, which you&#8217;re constantly bombarded with if you have any mainstream public exposure at all.  if you&#8217;re at all an obsessive person getting any sort of spotlight can be absolutely crushing because lots of people just want to see you fail despite any facts or information you want to provide to prove them wrong.  I struggled with this early on with the internet myself, and it&#8217;s the recipe for a very angry person if you can&#8217;t adapt&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;the problem is that it&#8217;s entirely asymmetrical&#8230; the hits come from a never ceasing pseudo-anonymous wave that will continue to hit you, even if you&#8217;re down, until you&#8217;re sufficiently irrelevant in the eyes of the many-faced ever-changing mob&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;Well, in my eyes, seeing him handle these attacks and remain himself is a positive example of what good and consistent character looks like.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;There&#8217;s something fundamentally wrong with him. He can&#8217;t stop throwing fits on the Internet and then throwing another one when people make the thoroughly reasonable observation that he&#8217;s asking for it.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;I mean, I don&#8217;t like his writing myself but it doesn&#8217;t especially seem like his readership is suffering from his outbursts.&#8221;</p>
+</blockquote>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://scottaaronson.blog/?feed=rss2&#038;p=10405</wfw:commentRss>
+			<slash:comments>202</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">10405</post-id>	</item>
+		<item>
+		<title>Every call</title>
+		<link>https://scottaaronson.blog/?p=10387</link>
+					<comments>https://scottaaronson.blog/?p=10387#comments</comments>
+		
+		<dc:creator><![CDATA[Scott]]></dc:creator>
+		<pubDate>Fri, 27 Nov 2026 20:01:14 +0000</pubDate>
+				<category><![CDATA[AI]]></category>
+		<category><![CDATA[Complexity]]></category>
+		<guid isPermaLink="false">https://scottaaronson.blog/?p=10387</guid>
+
+					<description><![CDATA[Caller: Hello, am I speaking with Dr. Aaron &#8230; [reading from notes] &#8230; I mean, uhh &#8230; Scott &#8230; Aaronson? Me: Yes. Caller: Oh, hi Dr. Aaronson! I hope you were having a nice Thanksgiving dinner before I interrupted it. This is Rich Midwit calling from Snake-in-the-Grass Financial Newsletter. On behalf of my readers at [&#8230;]]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph"><strong>Caller:</strong> Hello, am I speaking with Dr. Aaron &#8230; [reading from notes] &#8230; I mean, uhh &#8230; Scott &#8230; Aaronson?</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Me:</strong> Yes.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Caller:</strong> Oh, hi Dr. Aaronson!  I hope you were having a nice Thanksgiving dinner before I interrupted it.  This is Rich Midwit calling from Snake-in-the-Grass Financial Newsletter.  On behalf of my readers at SITG, I was wondering whether I might pick your brain for a few minutes about&#8230;</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Me:</strong> Is this about whether the AI labs broke RSA?</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Rich:</strong> &#8230; what I was about to say, Dr. Aaronson, was actually just that I was curious to understand &#8230; err, yeah.  It&#8217;s about RSA.  Are the AI labs sitting on a break, or aren&#8217;t they?</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Me:</strong> Look, I have specific information that the labs will soon release a major breakthrough in theoretical cryptanalysis&#8212;which breakthrough, however, <em>will not lead to imminent danger</em> for any currently deployed cryptosystems. I wish I could tell you more about that, but I can&#8217;t on the record. And then, <em>separately</em> from that, I&#8217;ve heard endless rumors and speculations about what <em>else</em> the labs might have, including breaks that <em>would</em> cause imminent danger if they were real. And I&#8217;m forced to take such rumors seriously, given how many previous rumors about mathematical breakthroughs at the labs have turned out to be correct, and given also that, just on priors, it would be <em>astonishing</em> good luck if all our current crypto protocols managed to survive the onslaught of the newly superhuman AI mathematicians without a scratch. But I don&#8217;t have any specific, actionable information there. See, I&#8217;m trying to be both truthful <em>and</em> responsible, which is hard because&#8230;</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Rich:</strong> So you&#8217;re telling me that the proof of VP=VPN doesn&#8217;t break cryptography?</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Me:</strong> Oh God. A VPN is a Virtual Private Network. <a href="https://en.wikipedia.org/wiki/VP_vs._VNP_problem">VNP</a>, by contrast, is Valiant&#8217;s algebraic version of NP, and it was <a href="https://scottaaronson.blog/?p=10362">spectacularly proved</a> earlier this week to <em>not</em> equal VP, which is Valiant&#8217;s algebraic version of P.  So, this is a step toward proving P ≠ NP, which would ironically open up the first-ever possibility of proving modern cryptography <em>secure</em>!</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Rich:</strong> So you&#8217;re telling me that, if AI proves P ≠ NP, we&#8217;ll know that RSA and all the other encryption codes <em>are</em> secure?</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Me:</strong> No, that&#8217;s not what I said.  P ≠ NP is <em>necessary</em> for secure cryptography based on hard problems, but it&#8217;s not <em>sufficient</em>.  See, there was this guy Impagliazzo who in 1995 laid out <a href="https://blog.computationalcomplexity.org/2004/06/impagliazzos-five-worlds.html">five possible worlds</a>.  The first world, Cryptomania, is the one where&#8230;</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Rich:</strong> &#8230; I&#8217;m sorry to cut you off, Dr. Aaronson, but this is getting way too complicated.  Let me rephrase my question as, which cryptocurrencies should people buy right now, and which ones should they dump?</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Me:</strong> Begone.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Rich:</strong> Excuse me?</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Me:</strong> I mean, give me your info, and I will Venmo you $0.25, since you must make immediate gain from anything you learn.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Rich:</strong> Oh, no no no, I didn&#8217;t mean it that way!  I just meant that I was &#8230; uhh &#8230; <em>intellectually curious</em> to understand the, like, <em>theoretical basis</em> of these various blockchains.  I mean, it&#8217;s <em>fascinating</em> that AI agents might soon break some blockchains but not others, isn&#8217;t it?  So if I could just get you to speculate for a bit about&#8230;</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Me:</strong> Sorry, gotta run now.  I see my mom brought out the stuffing and jello mold, and I&#8217;m intellectually curious to know how they taste, so another time!</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<p class="wp-block-paragraph"><strong><mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-vivid-red-color">Update:</mark></strong> Twitter discourse on this post be like:</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;BREAKING&#8212;AARONSON NOW SAYS HE HAS &#8216;SPECIFIC INFORMATION&#8217; THAT LABS ARE SITTING ON &#8216;MAJOR BREAKTHROUGH&#8217; IN CRYPTANALYSIS&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">Zero patience or understanding for humor, for irony, or even for explanations of the relevant complexity theory.  Write an entire post <em>begging</em> people to act like fellow truth-explorers rather than like vultures, and they’ll still descend on that very post like vultures.  Ah well.  Like Sisyphus, I&#8217;ll just continue pushing the boulder up the hill, trying to explain stuff.</p>
+
+
+
+<p class="wp-block-paragraph">Twitter isn&#8217;t <em>all</em> bad, though!  So far, my favorite response to my posting on this topic has been this:</p>
+
+
+
+<figure class="wp-block-embed aligncenter is-type-rich is-provider-x wp-block-embed-x"><div class="wp-block-embed__wrapper">
+<div class="embed-x"><blockquote class="twitter-tweet" data-width="500" data-dnt="true"><p lang="en" dir="ltr">i’ve now heard many, many rumors that one or both labs are sitting on a rigorous marxist theory of art criticism</p>&mdash; no earthquake (cut his fingers) (@no_earthquake) <a href="https://x.com/no_earthquake/status/2125617998228840954?ref_src=twsrc%5Etfw">November 25, 2026</a></blockquote><script async src="https://platform.x.com/widgets.js" charset="utf-8"></script></div>
+</div></figure>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://scottaaronson.blog/?feed=rss2&#038;p=10387</wfw:commentRss>
+			<slash:comments>119</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">10387</post-id>	</item>
+	</channel>
+</rss>

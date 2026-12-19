@@ -1,0 +1,11 @@
+{
+  "id": "190d4ada1310e980a8ec844c",
+  "title": "关于我的旧密钥对的计划",
+  "summary": "同志们好！我的 OpenPGP 密钥对轮换工作已经基本完成，我也已经基本掌握了 Sequoia-PGP 的使用方法。请尽快更新你用于确认我身份的信任锚，使其指向我的新 OpenPGP 公钥（0xAFD090B10E015DE9）。有关签名声明及更多信息，请阅读 这篇文章 。 关于我的旧密钥对（0xBCD5DC5659C7FB50），我暂时没有撤销它的计划（至少目前没有这样的打算），但我也不会再续期。因此，它将在 2026-12-08T15:14:13Z 到期。从现在起，请不要再信任任何由 0xBCD5DC5659C7FB50 生成的新签名；任何要求你信任此类签名的人都是冒名者和骗子。 我仍在研究如何使用 OpenPGP V6 进行电子邮件加密。在此期间，你可以运行 sq encrypt --for AFD09…",
+  "content": "<p>同志们好！我的 OpenPGP 密钥对轮换工作已经基本完成，我也已经基本掌握了 Sequoia-PGP 的使用方法。请尽快更新你用于确认我身份的信任锚，使其指向我的新 OpenPGP 公钥（0xAFD090B10E015DE9）。有关签名声明及更多信息，请阅读<a target=\"_blank\" rel=\"noopener noreferrer\">这篇文章</a>。</p>\n<p>关于我的旧密钥对（0xBCD5DC5659C7FB50），我暂时没有撤销它的计划（至少目前没有这样的打算），但我也不会再续期。因此，它将在 <code>2026-12-08T15:14:13Z</code> 到期。从现在起，请不要再信任任何由 0xBCD5DC5659C7FB50 生成的新签名；任何要求你信任此类签名的人都是冒名者和骗子。</p>\n<p>我仍在研究如何使用 OpenPGP V6 进行电子邮件加密。在此期间，你可以运行 <code>sq encrypt --for AFD090B10E015DE960380FCC96513DF54ADFE2E77C610EA07A4BC53759FB1746 --signer [YOUR_OPENPGP_FINGERPRINT]</code>，输入或粘贴邮件正文，然后按 Ctrl-D。接着，将生成的完整 ASCII 装甲格式 OpenPGP 消息（包括 BEGIN 和 END 行）复制到邮件正文中。这是目前一种可行的方法。</p>\n<p>在可预见的未来，我也不会从硬件令牌中删除旧私钥，因为我没有它的备份。因此，我仍然能够解密所有加密给 0xBCD5DC5659C7FB50 的内容。因此，如果你由于任何原因（例如撰写电子邮件时）无法加密给 0xAFD090B10E015DE960380FCC96513DF54ADFE2E77C610EA07A4BC53759FB1746，仍然可以将 0xBCD5DC5659C7FB50 作为最后的选择。这总比以明文发送邮件好，尽管它提供的保护十分有限。不过，请不要指望这样做能够提供任何有意义的安全保障。</p>",
+  "image": null,
+  "publishedAt": "2026-12-06T05:11:33Z",
+  "sourceId": "d20806ffb0ba0e55",
+  "sourceTitle": "Rebel Zhang 的博客",
+  "link": "https://rebel1725.codeberg.page/blog/zh/post/plan-on-retiring-my-old-key-pair/"
+}

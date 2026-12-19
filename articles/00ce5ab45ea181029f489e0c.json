@@ -1,0 +1,11 @@
+{
+  "id": "00ce5ab45ea181029f489e0c",
+  "title": "sqlite-utils 4.4",
+  "summary": "Release: sqlite-utils 4.4 table.transform() and table.extract() now accept a before_swap= callback. You can use this to inspect or modify the replacement table after the rows have been copied but before it takes the place of the original. ( #1064 ) That feature was suggested by GPT-6.3 Astra to help resolve an edge case in the implementation of column extra…",
+  "content": "<p><strong>Release:</strong> <a href=\"https://github.com/simonw/sqlite-utils/releases/tag/4.4\" target=\"_blank\" rel=\"noopener noreferrer\">sqlite-utils 4.4</a></p>\n        <blockquote>\n<p><code>table.transform()</code> and <code>table.extract()</code> now accept a <code>before_swap=</code> callback. You can use this to <a href=\"https://sqlite-utils.datasette.io/en/latest/python-api.html#python-api-before-swap\" target=\"_blank\" rel=\"noopener noreferrer\">inspect or modify the replacement table</a> after the rows have been copied but before it takes the place of the original. (<a href=\"https://github.com/simonw/sqlite-utils/pull/1064\" target=\"_blank\" rel=\"noopener noreferrer\">#1064</a>)</p>\n</blockquote>\n<p>That feature was suggested by GPT-6.3 Astra to help resolve an edge case in the implementation of <a href=\"https://simonwillison.net/2026/Dec/14/refactoring-tables/\" target=\"_blank\" rel=\"noopener noreferrer\">column extraction for Datasette</a>.</p>\n    \n    \n        <p>Tags: <a href=\"https://simonwillison.net/tags/sqlite-utils\" target=\"_blank\" rel=\"noopener noreferrer\">sqlite-utils</a>, <a href=\"https://simonwillison.net/tags/annotated-release-notes\" target=\"_blank\" rel=\"noopener noreferrer\">annotated-release-notes</a></p>",
+  "image": null,
+  "publishedAt": "2026-12-14T22:41:58Z",
+  "sourceId": "052434531db837d6",
+  "sourceTitle": "Simon Willison's Weblog",
+  "link": "https://simonwillison.net/2026/Dec/14/sqlite-utils/"
+}

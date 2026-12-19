@@ -1,0 +1,11 @@
+{
+  "id": "5122bff402a9684c73d66614",
+  "title": "像素風格圖被放大不會模糊的魔法",
+  "summary": "前情提要：「 我不知道什麼是像素 」 （使用前情提要的好處就是，當看不是很懂不知道怎樣解釋的時候，請人均工程師的格友們自己看。） 難得又有 語法小筆記 這個分類的文章，抱歉了所有解析度高的朋友們。為了彌補大家一直看到模糊圖案的不適，我要分享在BearBlog《像素風格圖被放大不會模糊的魔法》 ![像素圖](/images/帥熊pixel.gif#pixel) ![照片](/images/大帥熊.jpg) 就是分享像素圖片的時候在尾端做一個記號，而一般的照片不要做。 然後在自訂CSS中加入這個。 img[src$=\"#pixel\"] { image-rendering: pixelated; } 因為我的Blog畢竟還是有照片，如果直接把圖片顯示全部改成這個算法，可能會影響一般照片的美觀？所以才選擇用標記的方式…",
+  "content": "<p>前情提要：「<a href=\"https://e89295.com/blog/2026-12-12.html\" target=\"_blank\" rel=\"noopener noreferrer\">我不知道什麼是像素</a>」</p>\n<p>（使用前情提要的好處就是，當看不是很懂不知道怎樣解釋的時候，請人均工程師的格友們自己看。）</p>\n<p>難得又有<a href=\"https://yangbear.bearblog.dev/sansaku/#:~:text=%E8%AA%9E%E6%B3%95%E5%B0%8F%E7%AD%86%E8%A8%98,-%E9%96%8B%E5%A7%8B%E5%AD%B8Markdown\" target=\"_blank\" rel=\"noopener noreferrer\">語法小筆記</a>這個分類的文章，抱歉了所有解析度高的朋友們。為了彌補大家一直看到模糊圖案的不適，我要分享在BearBlog《像素風格圖被放大不會模糊的魔法》</p>\n<div><pre><span></span>![像素圖](/images/帥熊pixel.gif#pixel)\n![照片](/images/大帥熊.jpg)\n</pre></div>\n<p>就是分享像素圖片的時候在尾端做一個記號，而一般的照片不要做。</p>\n<p>然後在自訂CSS中加入這個。</p>\n<div><pre><span></span>img[src$=&quot;#pixel&quot;] {\n  image-rendering: pixelated;\n}\n</pre></div>\n<p>因為我的Blog畢竟還是有照片，如果直接把圖片顯示全部改成這個算法，可能會影響一般照片的美觀？所以才選擇用標記的方式。不過這做法以前的圖要一個個重新加上標記，<del>就以後有空再弄吧</del>沒人會回去看啦。</p>\n<p>寫到這邊時又開始懷疑會不會分享了很白痴的做法，不過沒關係，弱弱的魔法也能打小怪，以後有看到術式高超的魔法再慢慢學吧。</p>\n<hr>\n<p>解釋圖片模糊那段我真的很認真的看了兩三次才大概知道是何意思，明明是母語卻解讀困難，總之還是叫Claude幫我了。</p>\n<p>我起初以為製作圖案時放大好的大小，就是想要呈現的效果。預設立場是不要再去放大圖片，無奈還有螢幕解析度的問題，和或許我認為的一格根本不是一格的問題？還好我本來就是說「<a href=\"https://yangbear.bearblog.dev/sansaku/#:~:text=%E7%A1%AC%E6%98%AF%E8%A6%81%E7%A8%B1%E4%B9%8B%E7%82%BA%E5%83%8F%E7%B4%A0%E5%9C%96,-%E5%83%8F%E7%B4%A0%E5%9C%96\" target=\"_blank\" rel=\"noopener noreferrer\">硬是要稱之為像素圖</a>」，<del>是不是要改為看起來是像素風可能有點模糊的圖片。</del></p>\n<hr>\n<p>清楚了嗎。<img src=\"https://raw.githubusercontent.com/yangbearblog/images/main/kumagurasan.png#pixel\" alt=\"kumagurasan\"></p>\n<p>如果還是模糊的話，不如就怪這個世界的解析度超出了人類需要看清楚的程度吧。</p>",
+  "image": "https://raw.githubusercontent.com/yangbearblog/images/main/kumagurasan.png#pixel",
+  "publishedAt": "2026-12-13T04:56:00Z",
+  "sourceId": "13e0488e6596de1c",
+  "sourceTitle": "YangBear'Blog ᓚᘏᗢ",
+  "link": "https://yangbear.bearblog.dev/dottoe-kakudai-boyakenai/"
+}

@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh">
+  <id>https://blog.solazy.me</id>
+  <title>So!azy</title>
+  <subtitle>INDEX HANGZHOU Just a Lazy Sol. LATEST 30.27° N · 120.15° E</subtitle>
+  <updated>2026-12-25T08:42:51.552839+00:00</updated>
+  <author>
+    <name>sol</name>
+  </author>
+  <link href="https://blog.solazy.me/" rel="alternate" type="text/html"/>
+  <link href="https://blog.solazy.me/feed/" rel="self" type="application/atom+xml"/>
+  <generator uri="https://bearblog.dev">Bear Blog</generator>
+  <entry xml:lang="zh-CN">
+    <id>https://blog.solazy.me/20261224/</id>
+    <title>2026 年度博客研究报告（GPT 版）</title>
+    <link href="https://blog.solazy.me/20261224/" rel="alternate" type="text/html"/>
+    <published>2026-12-24T13:30:00+00:00</published>
+    <updated>2026-12-25T08:42:51.552839+00:00</updated>
+    <summary>ChatGPT 深度阅读 So!azy 2026 年 343 篇文章，从年度数据、个人认知、职业与生活方式等角度开展研究。</summary>
+    <content type="html" xml:base="https://blog.solazy.me/20261224/">&lt;style&gt;
+.ar2026 { --ar-accent: #b56c42; --ar-alt: #7995a0; --ar-line: color-mix(in srgb,currentColor 16%,transparent); --ar-tint: color-mix(in srgb,currentColor 5%,transparent); line-height:1.85; }
+.ar2026 h2 { margin-top:2.6em; padding-bottom:.45em; border-bottom:1px solid var(--ar-line); line-height:1.4; }
+.ar2026 h3 { margin-top:1.7em; line-height:1.5; }
+.ar2026 p { margin: .95em 0; }
+.ar2026 .ar-kicker {font-size:.78em; letter-spacing:.10em; text-transform:uppercase; opacity:.68;}
+.ar2026 .ar-hero {padding:1.3em 0 1.5em; border-bottom:1px solid var(--ar-line);}
+.ar2026 .ar-hero h2 {font-size:clamp(1.45rem,4vw,2.1rem); border:0; padding:0; margin:.35em 0 .12em; line-height:1.28;}
+.ar2026 .ar-deck {font-size:1.02em; opacity:.76; margin:.15em 0 .7em; }
+.ar2026 .ar-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7em;margin:1.2em 0;}
+.ar2026 .ar-metric {border:1px solid var(--ar-line);border-radius:9px;padding:.85em 1em;display:flex; flex-direction:column; min-width:0;}
+.ar2026 .ar-metric b {font-size:clamp(1.28em,5vw,1.85em);line-height:1.25;font-variant-numeric:tabular-nums; font-weight:650; color:var(--ar-accent);}
+.ar2026 .ar-metric span {font-weight:600;font-size:.88em;margin-top:.45em;}
+.ar2026 .ar-metric small, .ar2026 .ar-note {font-size:.79em;opacity:.72;line-height:1.55;}
+.ar2026 .ar-chart {padding:1em; margin:1.3em 0;border:1px solid var(--ar-line);border-radius:9px;}
+.ar2026 .ar-chart h4 {margin:0 0 .5em;font-size:1em;}
+.ar2026 .ar-row {display:grid;grid-template-columns:3.1em 1fr 4.7em;gap:.7em;align-items:center;font-size:.78em;margin:.48em 0;line-height:1.2;font-variant-numeric:tabular-nums;}
+.ar2026 .ar-row strong {text-align:right;white-space:nowrap;}
+.ar2026 .ar-track {height:9px;background:var(--ar-tint);border-radius:3px;overflow:hidden;}
+.ar2026 .ar-bar {height:100%;background:var(--ar-accent);border-radius:3px;}
+.ar2026 .ar-bar.ar-alt{background:var(--ar-alt)}
+.ar2026 .ar-compare{display:grid;grid-template-columns:4.3em 1fr;gap:.5em;align-items:center;border-bottom:1px solid var(--ar-line);padding:.4em 0;}
+.ar2026 .ar-compare:last-child{border-bottom:0;}
+.ar2026 .ar-compare .ar-row{grid-template-columns:2em 1fr 3.7em;margin:.22em 0;}
+.ar2026 .ar-table{width:100%;overflow-x:auto;margin:1.1em 0;}
+.ar2026 table {width:100%;border-collapse:collapse;font-size:.83em;font-variant-numeric:tabular-nums;}
+.ar2026 th,.ar2026 td {padding:.52em .5em;text-align:left;border-bottom:1px solid var(--ar-line);}
+.ar2026 th {background:var(--ar-tint);font-weight:650;}
+.ar2026 .ar-callout{padding:.7em 1em;margin:1.25em 0;background:var(--ar-tint);border-left:3px solid var(--ar-accent);border-radius:0 6px 6px 0;}
+.ar2026 .ar-timeline{border-left:2px solid var(--ar-line);padding-left:1.15em;margin-left:.3em;}
+.ar2026 .ar-phase{margin:1.45em 0;}
+.ar2026 .ar-phase h3{margin:.1em 0 .45em;}
+.ar2026 .ar-phase .ar-kicker {font-variant-numeric:tabular-nums;}
+.ar2026 .ar-toc{font-size:.86em;columns:2;column-gap:1.5em;padding-left:1.4em;}
+.ar2026 .ar-toc li{break-inside:avoid;margin:.3em 0;}
+.ar2026 .ar-list li{margin:.5em 0;}
+.ar2026 .ar-end{margin:2.1em 0;border-top:1px solid var(--ar-line); padding-top:1.2em;}
+@media(prefers-color-scheme:dark){.ar2026{--ar-accent:#d7a37d;--ar-alt:#90b3c2;}}
+@media(max-width:460px){.ar2026 .ar-grid{gap:.45em}.ar2026 .ar-metric{padding:.7em .65em}.ar2026 .ar-toc{columns:1}.ar2026 .ar-chart{padding:.72em}.ar2026 .ar-row{gap:.45em;grid-template-columns:2.7em 1fr 4.2em}.ar2026 th,.ar2026 td{padding:.45em .36em;}}
+&lt;/style&gt;
+&lt;div class="ar2026"&gt;
+&lt;div class="ar-hero"&gt;&lt;div class="ar-kicker"&gt;2026 · ANNUAL BLOG REVIEW&lt;/div&gt;&lt;h2&gt;收回生活的解释权&lt;/h2&gt;&lt;div class="ar-deck"&gt;Reclaiming the Agency of Life&lt;/div&gt;&lt;p&gt;对 So!azy 一年公开写作的深度阅读、统计分析与博主个人研究。&lt;/p&gt;&lt;p class="ar-note"&gt;由 ChatGPT 基于 &lt;a href="https://blog.solazy.me/"&gt;So!azy 个人博客&lt;/a&gt; 公开文章独立研究整理。采集及分析于 2026 年 12 月 25 日完成，文章样本截止 12 月 23 日；以 12 月 24 日的 Daily 日更归档，本文及后续文章不纳入本次统计。以下判断是研究者对文本的解读，不代表博主必须认同所有结论。&lt;/p&gt;&lt;/div&gt;
+&lt;div class="ar-grid"&gt;&lt;div class="ar-metric"&gt;&lt;b&gt;343&lt;/b&gt;&lt;span&gt;篇年度文章&lt;/span&gt;&lt;small&gt;截至 12 月 23 日&lt;/small&gt;&lt;/div&gt;&lt;div class="ar-metric"&gt;&lt;b&gt;422,228&lt;/b&gt;&lt;span&gt;字年度写作量&lt;/span&gt;&lt;small&gt;约 42.2 万字&lt;/small&gt;&lt;/div&gt;&lt;div class="ar-metric"&gt;&lt;b&gt;95.5%&lt;/b&gt;&lt;span&gt;年度日更覆盖率&lt;/span&gt;&lt;small&gt;按 12 月 25 日已过 359 天计算&lt;/small&gt;&lt;/div&gt;&lt;div class="ar-metric"&gt;&lt;b&gt;181&lt;/b&gt;&lt;span&gt;天连续日更&lt;/span&gt;&lt;small&gt;上半年无中断&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="ar-callout"&gt;&lt;strong&gt;年度结论&lt;/strong&gt;&lt;p&gt;2026 年的 So!azy 不是在单纯记录日常，也并不只是表达一个高效、理性的人如何理解世界。更深的主线，是一个已经拥有相当强的认知与职业能力的人，逐步意识到：能解决问题，不等于应当解决所有问题；能够理解别人的逻辑，不等于必须进入别人的剧本。过去他不断把世界变得可解释，今年则开始把自己从不值得解释、不值得承担的事情里抽离出来。&lt;/p&gt;&lt;/div&gt;
+&lt;h3&gt;目录&lt;/h3&gt;&lt;ol class="ar-toc"&gt;&lt;li&gt;&lt;a href="#ar-sec-1"&gt;年度数据总览&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#ar-sec-2"&gt;年度核心结论：从理解世界到收回自主权&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#ar-sec-3"&gt;年度时间轴：四次变化&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#ar-sec-4"&gt;六大思想主题&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#ar-sec-5"&gt;博主个人画像&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#ar-sec-6"&gt;六组内在张力&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#ar-sec-7"&gt;AI 与技术：使用者的专业主义&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#ar-sec-8"&gt;写作风格与内容价值&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#ar-sec-9"&gt;潜在风险与改进空间&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#ar-sec-10"&gt;12 篇年度推荐阅读&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#ar-sec-11"&gt;2027 年展望&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#ar-sec-12"&gt;综合评价与研究说明&lt;/a&gt;&lt;/li&gt;&lt;/ol&gt;
+&lt;h2 id="ar-sec-1"&gt;01 / 年度数据总览&lt;/h2&gt;
+&lt;p&gt;2026 年的 So!azy 是一份密度极高的个人记录。从 1 月 1 日至 12 月 23 日，博客累计发表 343 篇，文本统计为 422,228 字左右。平均每篇 1,231 字，中位数 1,237 字。以研究日 12 月 25 日为计算口径，343 篇相当于已过 359 天的 95.5%；若仅以最后一篇 12 月 23 日为截止日，则为 96.1%。上半年一共 181 天，181 篇，进入下半年第一次缺更发生在 7 月 23 日。这样的持续性，使其具备了区别于普通个人博客的观察价值：不只看到一个人的精选观点，也可以观察观点随时间、环境与经历发生的变化。&lt;/p&gt;
+&lt;div class="ar-chart"&gt;&lt;h4&gt;月度发文数量 · 篇&lt;/h4&gt;&lt;div class="ar-row"&gt;&lt;span&gt;1月&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar " style="width:100.00%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;31&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;2月&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar " style="width:90.32%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;28&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;3月&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar " style="width:100.00%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;31&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;4月&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar " style="width:96.77%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;30&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;5月&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar " style="width:100.00%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;31&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;6月&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar " style="width:96.77%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;30&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;7月&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar " style="width:96.77%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;30&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;8月&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar " style="width:87.10%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;27&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;9月&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar " style="width:80.65%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;25&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;10月&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar " style="width:90.32%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;28&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;11月&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar " style="width:96.77%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;30&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;12月&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar " style="width:70.97%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;22&lt;/strong&gt;&lt;/div&gt;&lt;p class="ar-note"&gt;12 月为 1—23 日，非完整自然月。&lt;/p&gt;&lt;/div&gt;
+&lt;div class="ar-chart"&gt;&lt;h4&gt;月度写作字数 · 字&lt;/h4&gt;&lt;div class="ar-row"&gt;&lt;span&gt;1月&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar ar-alt" style="width:100.00%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;44,103&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;2月&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar ar-alt" style="width:80.31%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;35,419&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;3月&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar ar-alt" style="width:82.29%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;36,291&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;4月&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar ar-alt" style="width:78.87%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;34,785&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;5月&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar ar-alt" style="width:76.75%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;33,849&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;6月&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar ar-alt" style="width:76.03%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;33,530&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;7月&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar ar-alt" style="width:87.13%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;38,425&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;8月&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar ar-alt" style="width:65.20%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;28,753&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;9月&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar ar-alt" style="width:72.18%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;31,833&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;10月&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar ar-alt" style="width:91.93%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;40,544&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;11月&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar ar-alt" style="width:87.05%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;38,392&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;12月&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar ar-alt" style="width:59.64%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;26,304&lt;/strong&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="ar-table"&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;月份&lt;/th&gt;&lt;th&gt;篇数&lt;/th&gt;&lt;th&gt;总字数&lt;/th&gt;&lt;th&gt;篇均字数&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;1月&lt;/td&gt;&lt;td&gt;31&lt;/td&gt;&lt;td&gt;44,103&lt;/td&gt;&lt;td&gt;1,423&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;2月&lt;/td&gt;&lt;td&gt;28&lt;/td&gt;&lt;td&gt;35,419&lt;/td&gt;&lt;td&gt;1,265&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;3月&lt;/td&gt;&lt;td&gt;31&lt;/td&gt;&lt;td&gt;36,291&lt;/td&gt;&lt;td&gt;1,171&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;4月&lt;/td&gt;&lt;td&gt;30&lt;/td&gt;&lt;td&gt;34,785&lt;/td&gt;&lt;td&gt;1,160&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;5月&lt;/td&gt;&lt;td&gt;31&lt;/td&gt;&lt;td&gt;33,849&lt;/td&gt;&lt;td&gt;1,092&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;6月&lt;/td&gt;&lt;td&gt;30&lt;/td&gt;&lt;td&gt;33,530&lt;/td&gt;&lt;td&gt;1,118&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;7月&lt;/td&gt;&lt;td&gt;30&lt;/td&gt;&lt;td&gt;38,425&lt;/td&gt;&lt;td&gt;1,281&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;8月&lt;/td&gt;&lt;td&gt;27&lt;/td&gt;&lt;td&gt;28,753&lt;/td&gt;&lt;td&gt;1,065&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;9月&lt;/td&gt;&lt;td&gt;25&lt;/td&gt;&lt;td&gt;31,833&lt;/td&gt;&lt;td&gt;1,273&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;10月&lt;/td&gt;&lt;td&gt;28&lt;/td&gt;&lt;td&gt;40,544&lt;/td&gt;&lt;td&gt;1,448&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;11月&lt;/td&gt;&lt;td&gt;30&lt;/td&gt;&lt;td&gt;38,392&lt;/td&gt;&lt;td&gt;1,280&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;12月&lt;/td&gt;&lt;td&gt;22&lt;/td&gt;&lt;td&gt;26,304&lt;/td&gt;&lt;td&gt;1,196&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;全年（截至 12/23）&lt;/td&gt;&lt;td&gt;343&lt;/td&gt;&lt;td&gt;422,228&lt;/td&gt;&lt;td&gt;1,231&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;p&gt;1 月产出最多，10 月篇均字数最高，5—6 月在维持更新的同时篇均字数相对较低；7—9 月在工作强度及变动背景下，发文数量有所回落，但写作没有失去基本节律。10 月恢复到更高产出密度，体现了博主即便经历职业更迭也仍能维持写作习惯。&lt;/p&gt;
+&lt;div class="ar-table"&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;季度&lt;/th&gt;&lt;th&gt;篇数&lt;/th&gt;&lt;th&gt;总字数&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;第一季度&lt;/td&gt;&lt;td&gt;90&lt;/td&gt;&lt;td&gt;115,813&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;第二季度&lt;/td&gt;&lt;td&gt;91&lt;/td&gt;&lt;td&gt;102,164&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;第三季度&lt;/td&gt;&lt;td&gt;82&lt;/td&gt;&lt;td&gt;99,011&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;第四季度（截至 12/23）&lt;/td&gt;&lt;td&gt;80&lt;/td&gt;&lt;td&gt;105,240&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;div class="ar-chart"&gt;&lt;h4&gt;篇幅分布 · 篇&lt;/h4&gt;&lt;div class="ar-row" style="grid-template-columns:6.9em 1fr 2.5em"&gt;&lt;span&gt;不足1000&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar" style="width:56.81818181818182%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;100&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row" style="grid-template-columns:6.9em 1fr 2.5em"&gt;&lt;span&gt;1000–1499&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar" style="width:100%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;176&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row" style="grid-template-columns:6.9em 1fr 2.5em"&gt;&lt;span&gt;1500–1999&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar" style="width:32.38636363636363%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;57&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row" style="grid-template-columns:6.9em 1fr 2.5em"&gt;&lt;span&gt;2000及以上&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar" style="width:5.681818181818182%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;10&lt;/strong&gt;&lt;/div&gt;&lt;p class="ar-note"&gt;约一半文章集中在 1000—1499 字，既不是微博式短句，也不是不断拉长篇幅的论文式写作。&lt;/p&gt;&lt;/div&gt;
+&lt;p&gt;根据研究时读取的 &lt;a href="https://blog.solazy.me/about-me/"&gt;About Me&lt;/a&gt; 网站累计统计口径，历史共有约 750 篇文章，其中 Daily 737 篇、Article 13 篇；累计约 837,343 字，Daily 约 805,288 字。仅 2026 年的写作量就相当于这一网站历史累计字数的 50.4%。单看 2026 年标题带「流水」的文章有 75 篇，占 21.9%。因此「流水账」绝不是边缘内容，而是年度样本的结构性组成部分。&lt;/p&gt;
+&lt;p&gt;这套数据首先说明，博主已经把写作变成了日常的认知设施，而不仅是一种需要等待灵感的创作活动。一年超过 42 万字，是长时间记录、归纳和整理的结果；写作对作者而言，更像是持续运行的外部记忆。&lt;/p&gt;
+&lt;h2 id="ar-sec-2"&gt;02 / 年度核心结论：从理解世界到收回自主权&lt;/h2&gt;
+&lt;p&gt;如果把上万行文字压缩成一条主线，我认为是&lt;strong&gt;自主权&lt;/strong&gt;。这不是说上半年的博主不独立，也不是下半年突然改变价值观，而是他对同一个问题的关注层次在变化：上半年注意力更偏向世界如何运转，如何识别好的方法、好的组织、好的产品并把事情做对；下半年则更集中在他是否有义务参与这些事情，以及事情的成本应该由谁承担。&lt;/p&gt;
+&lt;p&gt;对 331 篇可以以一致方式进行文本处理的文章（上半年 169 篇、下半年 162 篇）进行关键词包含率比较，可以看到明显的迁移：&lt;/p&gt;
+&lt;div class="ar-chart"&gt;&lt;h4&gt;关键词提及率 · 上半年 vs 下半年&lt;/h4&gt;&lt;p class="ar-note"&gt;&lt;span style="color:var(--ar-alt)"&gt;上半年 H1&lt;/span&gt;　&lt;span style="color:var(--ar-accent)"&gt;下半年 H2&lt;/span&gt;　每篇是否包含该词，非出现总次数。&lt;/p&gt;&lt;div class="ar-compare"&gt;&lt;strong&gt;成本&lt;/strong&gt;&lt;div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;H1&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar ar-alt" style="width:24.80%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;12.4%&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;H2&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar " style="width:88.80%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;44.4%&lt;/strong&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="ar-compare"&gt;&lt;strong&gt;边界&lt;/strong&gt;&lt;div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;H1&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar ar-alt" style="width:30.80%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;15.4%&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;H2&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar " style="width:86.40%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;43.2%&lt;/strong&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="ar-compare"&gt;&lt;strong&gt;判断&lt;/strong&gt;&lt;div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;H1&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar ar-alt" style="width:15.40%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;7.7%&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;H2&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar " style="width:68.00%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;34.0%&lt;/strong&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="ar-compare"&gt;&lt;strong&gt;精力&lt;/strong&gt;&lt;div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;H1&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar ar-alt" style="width:30.80%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;15.4%&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;H2&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar " style="width:68.00%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;34.0%&lt;/strong&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="ar-compare"&gt;&lt;strong&gt;消耗&lt;/strong&gt;&lt;div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;H1&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar ar-alt" style="width:23.60%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;11.8%&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;H2&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar " style="width:59.20%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;29.6%&lt;/strong&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="ar-compare"&gt;&lt;strong&gt;自主权&lt;/strong&gt;&lt;div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;H1&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar ar-alt" style="width:3.60%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;1.8%&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;H2&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar " style="width:29.60%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;14.8%&lt;/strong&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="ar-compare"&gt;&lt;strong&gt;专业&lt;/strong&gt;&lt;div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;H1&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar ar-alt" style="width:21.40%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;10.7%&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;H2&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar " style="width:50.60%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;25.3%&lt;/strong&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="ar-compare"&gt;&lt;strong&gt;体面&lt;/strong&gt;&lt;div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;H1&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar ar-alt" style="width:10.60%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;5.3%&lt;/strong&gt;&lt;/div&gt;&lt;div class="ar-row"&gt;&lt;span&gt;H2&lt;/span&gt;&lt;div class="ar-track"&gt;&lt;div class="ar-bar " style="width:50.60%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;strong&gt;25.3%&lt;/strong&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;成本、边界、判断、精力、消耗、自主权、专业和体面，都更频繁出现在下半年的文字中。变化不是某个词突然流行，而是若干彼此相关的词汇共同上升。尤其「成本」从 12.4% 上升到 44.4%，「边界」从 15.4% 上升到 43.2%，「自主权」从 1.8% 上升到 14.8%。这与 7—9 月的工作体验和职业变化相互印证，但关键词并不能单独证明因果关系。&lt;/p&gt;
+&lt;p&gt;上半年的问题是：什么是合理的？怎样让一个系统更好地运转？下半年的问题是：即使我知道怎样让系统更好，它是否值得我承担，谁又应该付出相应的成本？这是一种从系统设计者视角，到系统参与者与资源所有者视角的切换。&lt;/p&gt;
+&lt;div class="ar-callout"&gt;&lt;strong&gt;不是降低对世界的要求，而是提高对自己参与世界的要求。&lt;/strong&gt;&lt;p&gt;年初的独立是认知意义上的独立；年末的自主权则还包括时间、情绪、体力、注意力及生活方式的支配权。&lt;/p&gt;&lt;/div&gt;
+&lt;h2 id="ar-sec-3"&gt;03 / 年度时间轴：四次变化&lt;/h2&gt;
+&lt;div class="ar-timeline"&gt;
+&lt;div class="ar-phase"&gt;&lt;div class="ar-kicker"&gt;Q1 · 01—03&lt;/div&gt;&lt;h3&gt;审视旧秩序，重新进入职场&lt;/h3&gt;&lt;p&gt;1 月和 2 月的写作已经出现对价值观、职业关系、规则及自我定位的反思。&lt;a href="https://blog.solazy.me/20260115/" title="一种源于价值观割裂的深度疲惫"&gt;1 月 15 日关于价值观割裂的讨论&lt;/a&gt;与 &lt;a href="https://blog.solazy.me/20260211/" title="提完离职后，我想聊聊我的择业观"&gt;2 月 11 日关于择业观的文章&lt;/a&gt;，都体现了作者不再把职业选择等同于进入更有名的公司，更在意自己能够在一个怎样的秩序里工作。&lt;a href="https://blog.solazy.me/20260303/" title="离职流水账 0303"&gt;3 月 3 日的离职记录&lt;/a&gt;以及 &lt;a href="https://blog.solazy.me/20260319/" title="入职两周：在 35 岁这一年重新 Landing"&gt;3 月 19 日关于 35 岁与 Landing 的思考&lt;/a&gt;，标出了职业转折。&lt;/p&gt;&lt;p&gt;这一阶段不是年轻时对职业成功的盲目追求。博主已积累了不同岗位和公司环境的经验，开始重新审视外部背书与自身真实能力的关系，并为下一阶段的工作建立预期。其着力点仍然偏向「选择更合适的组织」，相信可以通过自己的能力建立更高效率的系统。&lt;/p&gt;&lt;/div&gt;
+&lt;div class="ar-phase"&gt;&lt;div class="ar-kicker"&gt;Q2 · 04—06&lt;/div&gt;&lt;h3&gt;能力兑现与方法论外化&lt;/h3&gt;&lt;p&gt;第二季度是充满建设性的一段时期，产品、技术、组织与生活的经验不断转化为方法论。&lt;a href="https://blog.solazy.me/20260521/" title="开卷考试是第一生产力"&gt;5 月 21 日关于开卷考试&lt;/a&gt;、&lt;a href="https://blog.solazy.me/20260522/" title="什么是好的用户体验"&gt;5 月 22 日关于用户体验&lt;/a&gt;、&lt;a href="https://blog.solazy.me/20260525/" title="我的目标不是你，是整个世界"&gt;《我的目标不是你，是整个世界》&lt;/a&gt;、&lt;a href="https://blog.solazy.me/20260528/" title="公司该为员工使用 AI 工具付费吗？"&gt;5 月 28 日关于公司 AI 付费&lt;/a&gt;和 &lt;a href="https://blog.solazy.me/20260615/" title="职场中的「可预期性」"&gt;6 月 15 日关于可预期性&lt;/a&gt;，表明作者并不满足于孤立掌握知识，而是倾向寻找能够跨领域迁移的底层结构。&lt;/p&gt;&lt;p&gt;在职业外，酒店兴趣开始形成更强的规划体系。&lt;a href="https://blog.solazy.me/20260617/" title="开始万豪白金挑战"&gt;6 月 17 日关于万豪白金挑战&lt;/a&gt;与 &lt;a href="https://blog.solazy.me/20260706/" title="完成了万豪白金挑战"&gt;《完成了万豪白金挑战》&lt;/a&gt;连在一起，是刻意将规则、预算与行动组织起来的例子：20 天完成 16 个有效房晚。它既是一种休闲爱好，也表现出同样的规划与目标管理能力。&lt;/p&gt;&lt;p&gt;这段时期的博主更相信能力能够兑现：理解一个领域，建立结构，找到方法，再以实际结果验证。&lt;/p&gt;&lt;/div&gt;
+&lt;div class="ar-phase"&gt;&lt;div class="ar-kicker"&gt;Q3 · 07—09&lt;/div&gt;&lt;h3&gt;组织消耗与个人觉醒&lt;/h3&gt;&lt;p&gt;7 月 31 日的 &lt;a href="https://blog.solazy.me/20260731/" title="久违的登台演讲"&gt;《久违的登台演讲》&lt;/a&gt;是一个重要节点。公开表达不再是一种需要特意准备、耗费巨大精力的专项能力，而是多年认知、表达与通感积累后的输出接口。8 月 5 日 &lt;a href="https://blog.solazy.me/20260805/" title="入职五个月小结"&gt;《入职五个月小结》&lt;/a&gt;则把镜头拉回实际的组织环境。&lt;/p&gt;&lt;p&gt;接下来的文章构成了全年最值得连续阅读的一条线：&lt;a href="https://blog.solazy.me/20260813/" title="兜底的代价"&gt;《兜底的代价》&lt;/a&gt;、&lt;a href="https://blog.solazy.me/20260814/" title="逻辑自洽不等于事实完整"&gt;《逻辑自洽不等于事实完整》&lt;/a&gt;、&lt;a href="https://blog.solazy.me/20260816/" title="放弃自证的减负感"&gt;《放弃自证的减负感》&lt;/a&gt;、&lt;a href="https://blog.solazy.me/20260817/" title="有些事情没有答案，只有选择"&gt;《有些事情没有答案，只有选择》&lt;/a&gt;。它们不是四条彼此独立的观点，而是认知与行动方式的连续调整：承认兜底有代价，承认自己的模型需要校正，减少无谓的自证，最后承认有些问题无法由更充分的论证解决，只能由选择解决。&lt;/p&gt;&lt;p&gt;9 月出现明确的现实转折。&lt;a href="https://blog.solazy.me/20260901/" title="不再期待下一份工作"&gt;《不再期待下一份工作》&lt;/a&gt;、&lt;a href="https://blog.solazy.me/20260909/" title="放下助人情结，我又辞职了"&gt;《放下助人情结，我又辞职了》&lt;/a&gt;、&lt;a href="https://blog.solazy.me/20260914/" title="细数一下我所有的离职瞬间"&gt;《细数一下我所有的离职瞬间》&lt;/a&gt;，再到 &lt;a href="https://blog.solazy.me/20260921/" title="写在两份工作的 Gap 之时"&gt;《写在两份工作的 Gap 之时》&lt;/a&gt;。其中 9 月 21 日最重要，因为作者不仅回望工作，也开始审视生活消费和写作是否发生了补偿性变化：找小店、探索陌生饮食的兴趣逐渐转向更安全的米其林选择；增加的思考性写作是不是来自工作刺痛；酒店积分和会员体系带来的秩序感，是否填补现实中的不可控。&lt;/p&gt;&lt;p&gt;能够对自己的偏好进行这种二阶观察，是本季度最有价值的变化。这不是简单地抱怨工作，也不是宣告所有秩序都出了问题，而是开始追问自己对秩序的需求来自哪里。&lt;/p&gt;&lt;/div&gt;
+&lt;div class="ar-phase"&gt;&lt;div class="ar-kicker"&gt;Q4 · 10—12&lt;/div&gt;&lt;h3&gt;重新建立边界，并把个人能力从组织中分离&lt;/h3&gt;&lt;p&gt;第四季度的文章没有停在离职叙事，开始呈现更成熟的处理方式：&lt;a href="https://blog.solazy.me/20261002/" title="放弃是需要筹码的"&gt;《放弃是需要筹码的》&lt;/a&gt;、&lt;a href="https://blog.solazy.me/20261006/" title="我的不想要"&gt;《我的不想要》&lt;/a&gt;、&lt;a href="https://blog.solazy.me/20261019/" title="失职与无助"&gt;《失职与无助》&lt;/a&gt;、&lt;a href="https://blog.solazy.me/20261026/" title="在职场舒适地做自己"&gt;《在职场舒适地做自己》&lt;/a&gt;、&lt;a href="https://blog.solazy.me/20261117/" title="学会像呼吸一样拒绝别人"&gt;《学会像呼吸一样拒绝别人》&lt;/a&gt;。这种变化并非用消极预期替代积极预期，而是逐渐将工作是否有价值与自己是否值得被认可区分开。&lt;/p&gt;&lt;p&gt;年末两篇文章构成了特别有意思的对照：&lt;a href="https://blog.solazy.me/20261221/" title="Deadline 是第一生产力"&gt;《Deadline 是第一生产力》&lt;/a&gt;与 &lt;a href="https://blog.solazy.me/20261223/" title="救场的代价"&gt;《救场的代价》&lt;/a&gt;。前者说明压力可以触发高度专注和创造力，后者指出这种能力一旦被组织视为随取随用的公共资源，就可能反过来侵蚀个人自主权。与 7 月的登台演讲对照，年底的作者认识到，同一项能力既是一种自由，也可能成为被动承担的理由。&lt;/p&gt;&lt;p&gt;这一季度的变化，是学会在保留自己的能力、责任感和专业主义的前提下，不再自动为所有不属于自己的问题支付代价。&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;h2 id="ar-sec-4"&gt;04 / 六大思想主题&lt;/h2&gt;
+&lt;h3&gt;一、自主权：贯穿全年写作的价值底座&lt;/h3&gt;
+&lt;p&gt;认知独立、职业自主、经济自主、关系边界、规划能力与生活体验并不是松散的兴趣，而可以放在同一套框架里理解。认知上，希望自己的判断不由他人替代；职业上，希望做事的权责和代价相匹配；经济上，希望有能力拒绝不合理的选择；人际上，希望给予不被视为理所当然；生活上，希望对时间、精力与体验有决定权；消费上，希望规则服务于自己而不是自己为了规则而生活。&lt;/p&gt;
+&lt;div class="ar-table"&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;自主权维度&lt;/th&gt;&lt;th&gt;具体表现&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;认知&lt;/td&gt;&lt;td&gt;保持独立判断，并承认事实能够否定自己的模型&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;职业&lt;/td&gt;&lt;td&gt;区分专业输出与替别人收拾问题&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;经济&lt;/td&gt;&lt;td&gt;建立能够拒绝的筹码&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;关系&lt;/td&gt;&lt;td&gt;真诚但不以无止境的付出换取认可&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;规划&lt;/td&gt;&lt;td&gt;让秩序服务于体验与自由&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;生活&lt;/td&gt;&lt;td&gt;自己选择参与何事、投入多少精力&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;p&gt;这种自主权并不是绝对不依赖任何人，而是能够自主选择依赖怎样的人、系统与工具，并有退出的可能性。它与孤立、拒绝协作不是一回事。&lt;/p&gt;
+&lt;h3&gt;二、认知观：建立模型、迁移、验证并校正&lt;/h3&gt;
+&lt;p&gt;博主最显著的思维习惯，是不满足于经验本身，总想从一个具体问题中抽象出可迁移的规律。餐厅、酒店、平台规则、人与人的日常互动、职场管理与 AI 工具都可以成为输入。&lt;a href="https://blog.solazy.me/20260525/" title="我的目标不是你，是整个世界"&gt;《我的目标不是你，是整个世界》&lt;/a&gt;体现的不是追求通晓一切，而是抽象出一种能复用的底层能力。理解一个人的行为，需要建模；理解一个产品，也要从机制出发；理解一种消费规则，则要同时识别激励与使用者的利益。&lt;/p&gt;&lt;p&gt;但这项能力有天然的风险：把有限的经验解释得太完整。8 月 14 日，作者明确意识到 &lt;a href="https://blog.solazy.me/20260814/" title="逻辑自洽不等于事实完整"&gt;逻辑自洽不等于事实完整&lt;/a&gt;；到了 12 月 18 日的 &lt;a href="https://blog.solazy.me/202612/" title="关于提前预判和亲自感受"&gt;《关于提前预判和亲自感受》&lt;/a&gt;，他进一步把预判与亲身体验区分开。5 月的建模、8 月的纠偏、12 月对实际感受的尊重，构成了全年认知观最有价值的一条进化链。&lt;/p&gt;
+&lt;h3&gt;三、职业观：从证明能力到保护专业性&lt;/h3&gt;
+&lt;p&gt;作者对职场的评价标准反复围绕几个词：结果、专业、可预期性、权责匹配、成长。相比职级与头衔，更在意自己到底创造了什么、能否在合理的权责框架里工作，以及组织是否能够持续兑现承诺。&lt;a href="https://blog.solazy.me/20260714/" title="当职业素养成了稀缺品"&gt;《当职业素养成了稀缺品》&lt;/a&gt;与 &lt;a href="https://blog.solazy.me/20260716/" title="低质量协作的本质是逃避思考"&gt;《低质量协作的本质是逃避思考》&lt;/a&gt;是这一职业观的鲜明样本。&lt;/p&gt;&lt;p&gt;从历史与年度文章可以分析出一个大致的职业需求变迁：获得机会 → 证明能力 → 获得外部背书 → 争取自主权。最后一步往往比前三步困难，因为一个人已经可以在许多情境里证明能力，组织越仰赖这种能力，就越容易降低其自行选择的自由。&lt;a href="https://blog.solazy.me/20260813/" title="兜底的代价"&gt;《兜底的代价》&lt;/a&gt;与 &lt;a href="https://blog.solazy.me/20261223/" title="救场的代价"&gt;《救场的代价》&lt;/a&gt;是前后呼应的两个例子。&lt;/p&gt;&lt;p&gt;博主对此并非没有责任意识，恰恰是因为责任意识较强，才更容易陷入别人默认可以兜底的处境。专业主义如果没有边界，很容易成为组织内一种被过度消耗的公共品。&lt;/p&gt;
+&lt;h3&gt;四、关系观：重视低频高信任，而非高频低质量联系&lt;/h3&gt;
+&lt;p&gt;博客所呈现的关系倾向，并非不需要亲密和连接，而是不愿把人际联系异化成维持表面和谐的义务。与稳定关系相比，频繁接触本身并不是价值；帮助别人也不代表要承担对方的全部责任。对于家庭关系，爱与服从、亲情与责任应当分开理解。对于合作关系，则更强调双方能够清楚表达需求、履行约定，并尊重彼此的能力和时间。&lt;/p&gt;&lt;p&gt;这与 &lt;a href="https://blog.solazy.me/20261117/" title="学会像呼吸一样拒绝别人"&gt;《学会像呼吸一样拒绝别人》&lt;/a&gt;相联系：拒绝不是攻击，也不是证明自己比别人清醒，而是决定自己的资源如何分配。它的健康形态是高质量、低负担、互相理解的关系，而不是彻底关闭不同类型的连接。&lt;/p&gt;
+&lt;h3&gt;五、消费观：可解释的价值，以及对体验的执着&lt;/h3&gt;
+&lt;p&gt;美食、咖啡、酒吧、酒店、旅行与电影，是博客中最具生命感的素材。博主身上有很强的消费研究能力：比较产品差异、理解会员机制、判断服务流程和专业水平，关注日常体验能不能真实兑现价值。他并不简单追求最便宜的东西，也不是无条件地追求贵；愿意为真正好的体验、难得的专业能力、适合自己的产品买单。&lt;a href="https://blog.solazy.me/20260106/" title="要是再给高德地图贡献哪怕一个字的内容，我就是狗"&gt;1 月 6 日关于高德的讨论&lt;/a&gt;与 &lt;a href="https://blog.solazy.me/20261213/" title="大众点评新等级解读"&gt;《大众点评新等级解读》&lt;/a&gt;前后对照，可以看出对平台激励机制的分析习惯。&lt;/p&gt;&lt;p&gt;这里也有一处需要留意的边界：一套规则非常适合自己，并不意味着它对所有消费者公平；成功利用规则也不必然说明规则本身合理。一个擅长计划和计算的人，可能比普通参与者有更多优势。因此作者对会员、奖励、消费体系的理解很有专业价值，同时也应当把个人收益、平台收益和公共公平分开讨论。&lt;/p&gt;&lt;p&gt;更重要的是，消费不是单纯的效率行为。博客中对一杯咖啡、一家小店、一段电影乃至酒店空间光影的持续关注表明，作者真正期待的并非得到一个最优解，而是拥有一种自己认可的生活质感。&lt;/p&gt;
+&lt;h3&gt;六、写作观：内容是个人的认知资产，而非流量产品&lt;/h3&gt;
+&lt;p&gt;在 &lt;a href="https://blog.solazy.me/20260123/" title="我为什么不在微信公众号写作"&gt;1 月 23 日关于公众号的讨论&lt;/a&gt;、&lt;a href="https://blog.solazy.me/20260317/" title="写作的存证与回响"&gt;3 月 17 日关于写作存证&lt;/a&gt;、&lt;a href="https://blog.solazy.me/20260429/" title="独立博客，难在不够独立"&gt;4 月 29 日关于独立博客&lt;/a&gt;、&lt;a href="https://blog.solazy.me/20260513/" title="创作、交易与精神独立"&gt;5 月 13 日关于创作&lt;/a&gt;与 &lt;a href="https://blog.solazy.me/20261220/" title="做了 gap 博主，还算在 gap 吗"&gt;《做了 gap 博主，还算在 gap 吗》&lt;/a&gt;之间，可以看到作者清楚地区分了写作动机、传播渠道和商业化结果。个人博客的意义不是最大化曝光，而是获得一个可以安静、持久、按自己规则运行的私人表达空间。&lt;/p&gt;&lt;p&gt;Movies 分类与其他兴趣记录也扩展了博客的个人档案属性，不仅记录观影结果，还记录兴趣、体验和具体时刻。技术工具帮助降低维护成本，例如 &lt;a href="https://blog.solazy.me/bearblog-api-open-source-skill/" title="Bear Blog 的新 API  / A new Bear Blog API"&gt;《Bear Blog 的新 API / A new Bear Blog API》&lt;/a&gt;，体现用自动化服务写作而不是让写作变成对工具的展示。&lt;/p&gt;&lt;p&gt;独立博客与这位博主的价值观高度一致：拥有自己内容的解释权、时间线与存储方式，并且不必根据某个平台的推荐算法塑造自己的人格。&lt;/p&gt;
+&lt;h2 id="ar-sec-5"&gt;05 / 博主个人画像&lt;/h2&gt;
+&lt;p&gt;这里所分析的是博客呈现出的作者，而不是对现实中的一个人进行完整心理诊断。个人叙述具有取舍，文章只能呈现被记录和愿意公开的部分。结合 &lt;a href="https://blog.solazy.me/about-me/"&gt;About Me&lt;/a&gt; 与 2026 年文章，这个公开形象大体可以概括为：从青岛到杭州，跨过销售、策划、产品、制造及运营管理等领域，并进入 AI 产品与管理工作的长期实践者。在个人介绍中，他以 INTJ-A 自我描述。其核心特点，与其说是某一个人格标签，不如说是以下几组相对稳定的认知及行为模式。&lt;/p&gt;
+&lt;h3&gt;1. 系统性思维：从具体事件寻找底层变量&lt;/h3&gt;&lt;p&gt;博主不是一个停在信息层面的人。他会进一步思考为什么一个人的行为会发生、规则为什么会这样设计、系统中不同角色利用了什么激励、同类现象又如何迁移到其他领域。这使得看似无关的酒店会员制度、餐馆服务、AI 产品能力和组织协同，在文字中都能够被放进类似的解释框架中。&lt;/p&gt;&lt;p&gt;其主要智能优势不是记住多少孤立知识，而是形成结构、发现共性并迅速组织成可表达的模型。在处理复杂业务、产品架构和公开表达时，这样的模型能够显著降低输出来临前的准备成本。&lt;/p&gt;
+&lt;h3&gt;2. 自我评价依赖能力可验证，而非单纯依赖外界表扬&lt;/h3&gt;&lt;p&gt;这位博主的自信往往以实际经验与过去的成果作为支撑。擅长的事情，是在多个领域反复验证之后形成的认知，不是单纯告诉自己「我很强」。因此，他既不十分依赖身份所赋予的确定性，也对他人无法落地的自我评价保持警惕。自信的重点是如果事情进入自己的职责范围，就有把它做好或学会的可能，而不是宣称自己对一切都正确。&lt;/p&gt;&lt;p&gt;这也解释了为什么在 &lt;a href="https://blog.solazy.me/20260731/" title="久违的登台演讲"&gt;《久违的登台演讲》&lt;/a&gt;中，作者更在意作为输出接口的表达能力，而不是舞台本身的仪式感。&lt;/p&gt;
+&lt;h3&gt;3. 价值独立，并不等于单纯的功利主义&lt;/h3&gt;&lt;p&gt;文章较频繁使用成本、ROI、效率、专业等概念，容易令人先入为主地把作者理解成极端的利益计算者。但阅读 &lt;a href="https://blog.solazy.me/20261019/" title="失职与无助"&gt;《失职与无助》&lt;/a&gt;等文章后，可以看见他同样在意人作为人应该获得的体面、恰当的帮助与责任承担。&lt;a href="https://blog.solazy.me/20260327/" title="不出钱就闭嘴"&gt;3 月 27 日关于不出钱就不应越界指手画脚的讨论&lt;/a&gt;则反映了独立价值判断与责任分配的联系。&lt;/p&gt;&lt;p&gt;作者并非不愿意付出，而是反感要求付出的一方不需要承担与之相匹配的责任。与其说他追求凡事有回报，不如说他追求价值、责任和实际成本之间存在合理的对应关系。这是对公平的一种个人化理解。&lt;/p&gt;
+&lt;h3&gt;4. 情感表达克制，体验感受却并不稀薄&lt;/h3&gt;&lt;p&gt;文字中的情感通常被整理为逻辑、复盘和经验，不以直接宣泄作为主要表达方式。但旅行、餐饮、视听体验和周末记录重复出现，说明审美和感官体验从未真正缺位。作者对空间、食物、音乐、电影以及生活中细小的变化非常敏感，甚至会为这种感受投入大量时间和注意力。&lt;/p&gt;&lt;p&gt;克制不等同于没有情感。更贴切的说法是，他倾向自己完成情绪的处理，再分享整理后的判断；也更愿意通过稳定的体验和具体行动，而非频繁的语言确认来表达某种偏好或关系质量。&lt;/p&gt;
+&lt;h3&gt;5. 以 MBTI 作为描述框架，而非证明&lt;/h3&gt;&lt;p&gt;若延续博主曾经使用的 MBTI 框架，结合其 &lt;a href="https://blog.solazy.me/mbti-1/" title="十六型人格之凯尔西气质分类法 [MBTI 学习笔记 I]"&gt;MBTI 系列&lt;/a&gt;、&lt;a href="https://blog.solazy.me/mbti-2/" title="MBTI 与各功能及组合 [MBTI 学习笔记 II]"&gt;相关讨论&lt;/a&gt;及 &lt;a href="https://blog.solazy.me/mbti-3/" title="MBTI 与荣格八维笔记 [MBTI 学习笔记 III]"&gt;后续文章&lt;/a&gt;，其表现可以与 Ni、Te、Fi、Se 作为描述语言联系起来，但不能根据博客文章确认心理功能顺序或者人格类型。&lt;/p&gt;
+&lt;div class="ar-table"&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;描述性维度&lt;/th&gt;&lt;th&gt;文章中的表现&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Ni · 内倾直觉&lt;/td&gt;&lt;td&gt;寻找底层结构、长期趋势与模型，跨领域迁移&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Te · 外倾思考&lt;/td&gt;&lt;td&gt;重视方法、执行结果、效率、权责与可预期性&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Fi · 内倾情感&lt;/td&gt;&lt;td&gt;维护个人价值、选择自由、内在一致性与关系边界&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Se · 外倾感觉&lt;/td&gt;&lt;td&gt;酒店、食物、电影、旅行和现场体验带来的感官满足&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;p&gt;值得注意的是，2026 年下半年的变化并不是简单地「变得更 INTJ」，而可能更接近自我价值与现实感受获得了更多空间：不仅问事情是否能够合理完成，也问自己是否愿意、是否喜欢、是否有必要参与。&lt;/p&gt;
+&lt;h2 id="ar-sec-6"&gt;06 / 六组内在张力&lt;/h2&gt;
+&lt;p&gt;这并不是一份单向正面的性格评价。一年如此长的连续记录，真正有研究意义的部分恰恰在于同一个人身上那些看似矛盾、实际相互支撑或相互冲突的能力与需求。&lt;/p&gt;
+&lt;h3&gt;一、追求效率，却因此成为别人眼中的工具人&lt;/h3&gt;&lt;p&gt;善于处理问题的人往往也是最容易被临时求助的人。效率在个人层面节省时间，在组织层面却可能导致更多事情被重新分配到他身上。如果他的专业性变成别人不需要思考、不需要完善流程的理由，就会出现悖论：越高效的人越忙，越能承担的人越缺乏自由。8 月 &lt;a href="https://blog.solazy.me/20260813/" title="兜底的代价"&gt;兜底的代价&lt;/a&gt;和 12 月 &lt;a href="https://blog.solazy.me/20261223/" title="救场的代价"&gt;救场的代价&lt;/a&gt;正是这一悖论逐渐显形的过程。&lt;/p&gt;
+&lt;h3&gt;二、讨厌被操控，却主动进入带着 KPI 的秩序&lt;/h3&gt;&lt;p&gt;作者反感外部系统随意侵占自己的资源，却也明显享受规则清晰的会员系统、目标和进度管理。看起来相反的两点，共同指向对可预期性的偏好：当规则事先清晰，目标由自己选择，成本又能计算时，他愿意主动参与；当规则不清晰、目标被别人随意修改时，则容易感到被操控。问题不是有没有规则，而是谁决定规则、谁有退出权、规则是否仍然服务于原始目的。&lt;/p&gt;
+&lt;h3&gt;三、自我独立，却仍然希望遇到真正认可自己的人&lt;/h3&gt;&lt;p&gt;&lt;a href="https://blog.solazy.me/20260323/" title="职场里的「认主」情节"&gt;3 月 23 日关于「认主」的讨论&lt;/a&gt;所折射的并不是传统意义上的依附，而是对足够有能力、足够可信、可以共同面对问题的合作关系的期待。博主不太需要一般性的肯定，但对高质量的认可、理解和价值观一致具有更高需求。这种关系稀缺，一旦原本值得信任的秩序失效，失望就可能比从来没有期待更深。&lt;/p&gt;&lt;p&gt;独立与被理解不矛盾。真正的风险是，因为很少有对象符合自己的期待，逐渐从不再依赖低质量认可滑向不再允许任何新的可能。&lt;/p&gt;
+&lt;h3&gt;四、尊重事实，却也可能过早对事情形成完整解释&lt;/h3&gt;&lt;p&gt;擅长建立模型的人很难对一个现象保持长时间的不解释。在信息不完整时，直觉也许可以找出合理的方向，但容易生成听起来很有逻辑、却缺少关键变量的叙事。值得肯定的是，作者已经主动意识到这一点：&lt;a href="https://blog.solazy.me/20260814/" title="逻辑自洽不等于事实完整"&gt;逻辑自洽不等于事实完整&lt;/a&gt;，以及 &lt;a href="https://blog.solazy.me/202612/" title="关于提前预判和亲自感受"&gt;关于提前预判和亲自感受&lt;/a&gt;都说明他在给自己的模型增加修正机制。真正成熟的直觉不是更加确信自己会对，而是知道模型何时还不能替代事实。&lt;/p&gt;
+&lt;h3&gt;五、不断挑战自己，同时又希望安静地休息&lt;/h3&gt;&lt;p&gt;作者能够承受较高工作强度，也愿意在关键时刻进入专注状态；同时，他需要能够完全由自己控制的闲暇、周末、旅行及独处。工作项目、会员挑战、博客日更不断提供目标感，休闲又为持续执行提供恢复。积极的一面是能够调动资源创造结果；值得警惕的是，如果每一种恢复方式最终都被改造成一项挑战，生活就会失去真正没有目标的时间。&lt;/p&gt;
+&lt;h3&gt;六、反感职场 KPI，却可能给爱好建立一套 KPI&lt;/h3&gt;&lt;p&gt;会员房晚、消费等级、日更连续天数、年度观影记录等量化指标，有助于建立秩序和记录生活。然而，一旦完成指标压倒体验本身，工具便开始决定行为。比如去酒店本来是为了舒服地休息，如果住哪里、住多久，甚至休息的时机都只由房晚任务决定，那么自主选择的秩序也可能变成另一种被动约束。&lt;a href="https://blog.solazy.me/20260921/" title="写在两份工作的 Gap 之时"&gt;《写在两份工作的 Gap 之时》&lt;/a&gt;之所以关键，恰是因为作者已经问过自己这类问题。&lt;/p&gt;
+&lt;div class="ar-callout"&gt;&lt;strong&gt;这些张力不是人格缺陷的清单。&lt;/strong&gt;&lt;p&gt;它们是同一套能力在不同环境中的双面效应：系统思维带来秩序，也会带来过度解释；高效率带来自由，也可能招致更多要求；独立价值带来稳定，也可能抬高关系进入的门槛。关键是能否识别不同情境下的边界。&lt;/p&gt;&lt;/div&gt;
+&lt;h2 id="ar-sec-7"&gt;07 / AI 与技术：使用者的专业主义&lt;/h2&gt;
+&lt;p&gt;作为从事 AI 相关工作、同时高频使用技术工具的个人博主，其技术观贯穿全年，但并没有把博客写成一份 AI 行业资讯或产品发布站。与许多围绕模型排行榜、发布会、概念争论展开的 AI 内容不同，这里更常出现的是工具如何进入一个真实工作系统，解决怎样的任务，付出多大成本，又有哪些能力不能由工具替代。&lt;/p&gt;
+&lt;ul class="ar-list"&gt;&lt;li&gt;&lt;a href="https://blog.solazy.me/20260120/" title="不会编程的人能靠 AI 独立开发应用吗？"&gt;1 月 20 日的技术讨论&lt;/a&gt;体现了年初对工具与实际问题的关注。&lt;/li&gt;&lt;li&gt;&lt;a href="https://blog.solazy.me/20260717/" title="当技术被平权，基本功反而最贵"&gt;《当技术被平权，基本功反而最贵》&lt;/a&gt;：当生成能力更普遍，信息判断、审美、问题定义与验证能力等基本功依然稀缺。&lt;/li&gt;&lt;li&gt;&lt;a href="https://blog.solazy.me/20261008/" title="我写了一套视频内容解析的 skill"&gt;《我写了一套视频内容解析的 skill》&lt;/a&gt;：技术价值在于把成熟的工作方法标准化，降低重复操作成本。&lt;/li&gt;&lt;li&gt;&lt;a href="https://blog.solazy.me/bearblog-api-open-source-skill/" title="Bear Blog 的新 API  / A new Bear Blog API"&gt;《Bear Blog 的新 API / A new Bear Blog API》&lt;/a&gt;：把独立博客的更新能力与现代工具连接起来，服务个人工作流。&lt;/li&gt;&lt;li&gt;&lt;a href="https://blog.solazy.me/20261120/" title="今天你骂 AI 味博客了吗？"&gt;《今天你骂 AI 味博客了吗？》&lt;/a&gt;：反思 AI 时代对写作工具、创作主体和文字质量的评判。&lt;/li&gt;&lt;li&gt;&lt;a href="https://blog.solazy.me/20261221/" title="Deadline 是第一生产力"&gt;《Deadline 是第一生产力》&lt;/a&gt;及 &lt;a href="https://blog.solazy.me/20261223/" title="救场的代价"&gt;《救场的代价》&lt;/a&gt;：真实产品开发、演讲与 AI 工具使用，展示技术进入高强度实际工作的场景。&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;作者的核心倾向是使用者的专业主义：AI 可以帮助人变得更有行动能力，却不直接提供好的判断；如果不会定义问题，不懂需求，在不具备检验结果的情况下宣称能力被无限放大，最终往往只是放大原来的认知问题。反过来，一个本来熟悉业务、思考清楚、知道成品应该长什么样的人，有可能以较低的边际成本将自己的经验转化成更广的产出。&lt;/p&gt;
+&lt;p&gt;也要区分一个人借助 AI 可以产出什么，与一家公司的团队协作能力能够提高多少。个人生产力放大并不自动替代组织中的协调、责任归属、长期维护与反馈闭环。独立工具、自动化及个人产品固然可以拓宽自主权，但它们不是所有组织问题的共同解法。&lt;/p&gt;
+&lt;h2 id="ar-sec-8"&gt;08 / 写作风格与内容价值&lt;/h2&gt;
+&lt;h3&gt;从日常写作中归纳出的典型结构&lt;/h3&gt;
+&lt;div class="ar-callout"&gt;&lt;p&gt;&lt;strong&gt;具体事件 → 识别矛盾 → 抽象出规律 → 跨领域迁移 → 得出判断&lt;/strong&gt;&lt;/p&gt;&lt;p class="ar-note"&gt;这套结构在生活观察、消费感想、职业议论与技术文章中重复出现。&lt;/p&gt;&lt;/div&gt;
+&lt;p&gt;与单纯分享观点不同，博主通常以现实中的小事件作为起点。有时是与同事的合作，有时是餐厅老板、酒店服务、应用规则、偶遇或一次消费，再从其中提炼出自己关注的机制。这样做带来较强的可读性：抽象问题有现实的落点，读者可以先理解发生了什么，再理解作者如何思考。&lt;/p&gt;&lt;p&gt;文字语言偏直接、口语化，常借由反问、对比、反例和兼具幽默感的细节推进。它有一种明显的个人口吻，不完全遵循传统散文的抒情路径，也并非标准的技术论文。长文章往往先给出一段叙事，再将叙事转变成一个更广泛的判断；比起辞藻，作者更注重叙事逻辑与结论清楚。&lt;/p&gt;
+&lt;h3&gt;内容优势与局限&lt;/h3&gt;
+&lt;div class="ar-table"&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;优势&lt;/th&gt;&lt;th&gt;可能的局限&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;具体真实的个人经历，细节丰富&lt;/td&gt;&lt;td&gt;叙事为个人视角，无法直接代表所有参与方&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;善于将多个领域连接成同一问题&lt;/td&gt;&lt;td&gt;类比有时可能省略重要的情境差异&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;观点明确、表达锋利、结构可辨识&lt;/td&gt;&lt;td&gt;判断较确定时易让人忽略不确定性&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;长期写作保持密度和连续性&lt;/td&gt;&lt;td&gt;相近议题反复出现，读者需要跨文阅读才能理解变化&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;不依赖热点与流量奖励&lt;/td&gt;&lt;td&gt;读者群可能更小众，但这一点并非天然缺点&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;p&gt;如果以单篇文章评判，「流水账」也许不如某些议论性文章有明确观点。然而以年度档案评判，它们是不可替代的。日常记录提供了非概念化的生活证据：去了哪里、吃了什么、如何安排休息、哪些兴趣持续、什么场景让作者满足。否则我们只会看到一个不断论证自己认知与职业观的人，忽略其实际生活的丰富程度。&lt;/p&gt;&lt;p&gt;历史连续性是这个博客最值得珍惜的价值。一天的观点可能是特定事件下的情绪反应；连续半年的观点与经验之间出现呼应时，就可以看到变化的方向。个人博客不需要每篇都写成值得转发的观点文章，恰恰是连续但未必精彩的日子，使那些重要文章具有背景与解释力。&lt;/p&gt;
+&lt;h2 id="ar-sec-9"&gt;09 / 潜在风险与改进空间&lt;/h2&gt;
+&lt;p&gt;以下不是对作者做临床或道德评判，而是从公开文字的长期重复模式中提取的可能风险。它们并未被证明一定发生，且作者自己已经在部分文章中做过反思。&lt;/p&gt;
+&lt;div class="ar-table"&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;风险&lt;/th&gt;&lt;th&gt;表现&lt;/th&gt;&lt;th&gt;可尝试的校正方向&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;过早归因&lt;/td&gt;&lt;td&gt;用相对完整的逻辑解释信息不足的现象&lt;/td&gt;&lt;td&gt;明确事实、推论、猜测；主动寻找反例&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;效率泛化&lt;/td&gt;&lt;td&gt;把适合工作系统的效率指标扩展到全部生活&lt;/td&gt;&lt;td&gt;允许无结果的休息、不需要优化的关系与体验&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;过度防御&lt;/td&gt;&lt;td&gt;边界从保护资源滑向预先拒绝新可能&lt;/td&gt;&lt;td&gt;区分明确越界、合理请求与暂时磨合&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;能力陷阱&lt;/td&gt;&lt;td&gt;越可靠越容易成为默认的兜底者&lt;/td&gt;&lt;td&gt;救场前明确权责、优先级和后续流程改进&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;成就指标化&lt;/td&gt;&lt;td&gt;兴趣与记录工具逐渐主导体验本身&lt;/td&gt;&lt;td&gt;目标定期复盘，保留可以不追求进度的时间&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;负向选择&lt;/td&gt;&lt;td&gt;对低质量事物看得越来越准，却缩小了可接受范围&lt;/td&gt;&lt;td&gt;除了列出不想要的事，也主动定义想创造什么&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;h3&gt;1. 为自己的判断预留可证伪的空间&lt;/h3&gt;&lt;p&gt;&lt;a href="https://blog.solazy.me/20260825/" title="不可证伪的黑盒"&gt;《不可证伪的黑盒》&lt;/a&gt;与 &lt;a href="https://blog.solazy.me/20260814/" title="逻辑自洽不等于事实完整"&gt;《逻辑自洽不等于事实完整》&lt;/a&gt;具有对作者自身同样重要的启示。如果一条结论无论遇见什么情况都能用原理论解释过去，那么它也很难被进一步改进。可以给核心判断增加一个问题：哪些具体证据出现，我就应该改变判断？这不是削弱独立性，而是强化独立判断的可靠性。&lt;/p&gt;
+&lt;h3&gt;2. 从识别不合理，到选择值得投入的合理&lt;/h3&gt;&lt;p&gt;对失职、低质量协作、规则模糊和不合理要求的敏感，确实能够保护自己。但只要不断进行负向筛选，生活也可能被不想接触的事物所定义。更积极的自主权，是有能力主动挑选值得创造的事、值得交往的人、值得投入的兴趣。2027 年更有价值的写作，或许不再主要关于为什么某种事情不合理，而是关于自己想建立什么。&lt;/p&gt;
+&lt;h3&gt;3. 防止把反思本身变成又一项工作&lt;/h3&gt;&lt;p&gt;当博客从体验记录变成每晚必须完成一次认知提炼的任务，写作可能由恢复空间变成新的消耗。并不是每件事情都需要立刻解释出一个道理。有些事情只需要经历、感受、记录，就已经完成了它作为生活的意义。&lt;/p&gt;
+&lt;h2 id="ar-sec-10"&gt;10 / 如果只读 12 篇：年度推荐阅读&lt;/h2&gt;
+&lt;p&gt;以下并非按文章流量排序，而是根据内容代表性、对年度主线的贡献以及前后呼应关系选择。按时间顺序阅读，可以看到一个人的方法、职业经验和价值观如何逐渐发生关联。&lt;/p&gt;
+&lt;div class="ar-table"&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;日期&lt;/th&gt;&lt;th&gt;原文&lt;/th&gt;&lt;th&gt;为什么值得读&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;01/15&lt;/td&gt;&lt;td&gt;&lt;a href="https://blog.solazy.me/20260115/" title="一种源于价值观割裂的深度疲惫"&gt;一种源于价值观割裂的深度疲惫&lt;/a&gt;&lt;/td&gt;&lt;td&gt;年度初始问题：价值判断与现实秩序的冲突。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;02/11&lt;/td&gt;&lt;td&gt;&lt;a href="https://blog.solazy.me/20260211/" title="提完离职后，我想聊聊我的择业观"&gt;提完离职后，我想聊聊我的择业观&lt;/a&gt;&lt;/td&gt;&lt;td&gt;职业需求的迁移，工作选择与个人预期。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;04/29&lt;/td&gt;&lt;td&gt;&lt;a href="https://blog.solazy.me/20260429/" title="独立博客，难在不够独立"&gt;独立博客，难在不够独立&lt;/a&gt;&lt;/td&gt;&lt;td&gt;理解个人博客为何成为长期表达空间。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;05/25&lt;/td&gt;&lt;td&gt;&lt;a href="https://blog.solazy.me/20260525/" title="我的目标不是你，是整个世界"&gt;我的目标不是你，是整个世界&lt;/a&gt;&lt;/td&gt;&lt;td&gt;跨领域学习与模型化认知的核心样本。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;08/05&lt;/td&gt;&lt;td&gt;&lt;a href="https://blog.solazy.me/20260805/" title="入职五个月小结"&gt;入职五个月小结&lt;/a&gt;&lt;/td&gt;&lt;td&gt;从原则和期待到实际职业体验。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;08/14&lt;/td&gt;&lt;td&gt;&lt;a href="https://blog.solazy.me/20260814/" title="逻辑自洽不等于事实完整"&gt;逻辑自洽不等于事实完整&lt;/a&gt;&lt;/td&gt;&lt;td&gt;博主最重要的自我修正之一。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;09/09&lt;/td&gt;&lt;td&gt;&lt;a href="https://blog.solazy.me/20260909/" title="放下助人情结，我又辞职了"&gt;放下助人情结，我又辞职了&lt;/a&gt;&lt;/td&gt;&lt;td&gt;组织中的能力、责任以及边界。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;09/14&lt;/td&gt;&lt;td&gt;&lt;a href="https://blog.solazy.me/20260914/" title="细数一下我所有的离职瞬间"&gt;细数一下我所有的离职瞬间&lt;/a&gt;&lt;/td&gt;&lt;td&gt;从职业历史回看反复出现的选择标准。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;09/21&lt;/td&gt;&lt;td&gt;&lt;a href="https://blog.solazy.me/20260921/" title="写在两份工作的 Gap 之时"&gt;写在两份工作的 Gap 之时&lt;/a&gt;&lt;/td&gt;&lt;td&gt;全年最综合的自我反思。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;10/19&lt;/td&gt;&lt;td&gt;&lt;a href="https://blog.solazy.me/20261019/" title="失职与无助"&gt;失职与无助&lt;/a&gt;&lt;/td&gt;&lt;td&gt;检验效率话语背后的人文关切。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;12/18&lt;/td&gt;&lt;td&gt;&lt;a href="https://blog.solazy.me/202612/" title="关于提前预判和亲自感受"&gt;关于提前预判和亲自感受&lt;/a&gt;&lt;/td&gt;&lt;td&gt;认知模型、真实生活与亲历的关系。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;12/23&lt;/td&gt;&lt;td&gt;&lt;a href="https://blog.solazy.me/20261223/" title="救场的代价"&gt;救场的代价&lt;/a&gt;&lt;/td&gt;&lt;td&gt;对能力陷阱和自主权的年末总结。&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;div class="ar-callout"&gt;&lt;div class="ar-kicker"&gt;EDITOR'S PICK · 年度代表作&lt;/div&gt;&lt;h3 style="margin:.35em 0"&gt;&lt;a href="https://blog.solazy.me/20260921/" title="写在两份工作的 Gap 之时"&gt;写在两份工作的 Gap 之时&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;如果只能推荐一篇，我会选择这篇。它不仅涉及职业变化，而且将自己生活中的美食选择、酒店秩序、写作倾向与工作体验放在一起审视。成熟的自省不是反复表达自己比别人清醒，而是允许自己最喜爱的东西，也成为需要观察和重新理解的对象。相比单一观点，这篇文章更像一面镜子，能照见 2026 年的整个主线。&lt;/p&gt;&lt;/div&gt;
+&lt;h2 id="ar-sec-11"&gt;11 / 2027 年展望&lt;/h2&gt;
+&lt;p&gt;如果 2026 年是在收回对自己生活的解释权，下一年可能是把这种解释权真正变成建设性的空间。以下不是对未来的预测，更不是为作者安排新的任务，而是从研究中自然延伸出的四个议题。&lt;/p&gt;
+&lt;h3&gt;一、创造价值，而不是反复证明自己具有价值&lt;/h3&gt;&lt;p&gt;作者已经有大量证据说明自己可以学习、解决复杂问题、表达、协调和交付。下一阶段的重点未必需要证明更多能力，而是把能力投入到值得长期创造的东西上，不再把表现出色当作必须对每一次请求予以回应的理由。好的组织和项目，应该允许人通过专业做事获得空间，而不是因为表现可靠便不断被追加任务。&lt;/p&gt;
+&lt;h3&gt;二、在工作之外保留真正非功利的生活&lt;/h3&gt;&lt;p&gt;酒店、饮食、电影、摄影、工具、旅行与写作能够成为有质感的生活方式，不必全部变成成长计划、效率体系或日常指标。可以允许某次旅行不追求最优路线，某杯咖啡只是好喝，某篇文章只是记录一段愉快的体验。能自由地安排生活，也包括有能力选择不 optimize。&lt;/p&gt;
+&lt;h3&gt;三、认知容错：让新体验拥有改变判断的机会&lt;/h3&gt;&lt;p&gt;提前形成判断能够帮助人识别风险，但知识系统也需要外部输入。允许自己在体验之后才作最终判断，允许别人提供新的信息，允许有些问题暂时没有足够证据解释。&lt;a href="https://blog.solazy.me/202612/" title="关于提前预判和亲自感受"&gt;12 月 18 日关于预判和亲历的文章&lt;/a&gt;已经体现了这条可能的路径。&lt;/p&gt;
+&lt;h3&gt;四、从证明自己可以享受生活，到真正享受生活&lt;/h3&gt;&lt;p&gt;一段休息是否有意义，不必以完成了多少工作、获得多少积分、记录了多少照片为前提。对于一个擅长追求结果、寻找底层逻辑的人来说，更难得的能力可能是允许好事情本身就足够好，不需要用另一套结果证明它值得发生。&lt;/p&gt;
+&lt;h2 id="ar-sec-12"&gt;12 / 综合评价：收回生活的解释权&lt;/h2&gt;
+&lt;p&gt;读完这些文章，So!azy 既不像常见的情绪型个人博客，也不是纯知识输出的专业博客。一方面，它保留了普通日常的时间、地点、人物、餐饮、旅行和兴趣记录；另一方面，作者总会在这些看似细碎的记录里寻找规则、机制与属于自己的判断。这样的写作方式提供了两个维度：一是可以看到这个人怎样理解世界，二是可以看到他实际怎样生活，以及两者是否相互一致。&lt;/p&gt;
+&lt;p&gt;2026 年之所以特别，是因为博客不只记录能力增长，更记录了能力的代价。作者在年初关注职业环境及工作选择，在年中展示能力能够如何兑现，在下半年开始审视能力为什么会产生消耗；年底的回答更进一步，涉及谁有权利支配这项能力，以及自己应该以什么条件决定参与或退出。&lt;/p&gt;
+&lt;p&gt;这不是失去热情，而是热情逐渐获得了更明确的去向；不是不愿承担，而是开始为承担划定界限；不是拒绝理解世界，而是拒绝因为自己理解世界，就必须为世界上所有不合理的事情负责。&lt;/p&gt;
+&lt;p&gt;这份博客最令人印象深刻的地方也并不是一年写了 42 万字，更不是每日都有深刻的结论，而是写作将那些原本容易被遗忘的个人变化固定下来：一个人的疑虑、判断、反复、经验、失败、成长与日常喜悦，在一年中不断彼此呼应。这使它超越了 343 篇孤立的文章，成为一个人认知体系的时间序列。&lt;/p&gt;
+&lt;div class="ar-callout"&gt;&lt;p&gt;&lt;strong&gt;2026 年，So!azy 真正试图收回的是生活的解释权。&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;有判断力的人，可以理解世界发生了什么；有自主权的人，还能够选择自己要不要参与。理解世界是能力，选择如何生活是自由。&lt;/p&gt;&lt;/div&gt;
+&lt;div class="ar-end"&gt;&lt;h3&gt;研究方法与边界&lt;/h3&gt;&lt;p&gt;本文的研究对象为 &lt;a href="https://blog.solazy.me/"&gt;blog.solazy.me&lt;/a&gt; 公开内容，主要以 2026 年年度文章为语料，同时参考 &lt;a href="https://blog.solazy.me/about-me/"&gt;About Me&lt;/a&gt; 及部分往年文章。年度样本共 343 篇，其中 331 篇纳入统一文本提取及关键词统计，另外 12 篇通过浏览器阅读补足定性分析；月度发文统计、篇幅统计与关键词分析采用各自的口径，不能混合解读。字数来自研究采集时的文本统计，与后台编辑器、网站字数展示因链接、标点、格式等计算方法不同而可能存在差异。历史总量为采集时的公开页面快照。&lt;/p&gt;&lt;p&gt;关键词提及率是特定词在文章中是否出现的比例，并非主题分类或情感分析；词义可能因上下文而改变。下半年样本包含截至 12 月 23 日的文章，12 月不是完整月份。报告未涵盖博主未公开的实际经历、他人视角、组织或人物的独立验证。文中人格描述与风险分析属于文本研究、推断和建议，不属于专业心理测评。对公开文章的引用链接尽量回到原文；描述性链接文字不一定等同于原始标题。&lt;/p&gt;&lt;p class="ar-note"&gt;Research &amp;amp; analysis: ChatGPT · 2026.12.25&lt;br&gt;Archive: Daily · 2026.12.24 · So!azy&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+</content>
+    <category term="daily"/>
+  </entry>
+  <entry xml:lang="zh-CN">
+    <id>https://blog.solazy.me/20261223/</id>
+    <title>救场的代价</title>
+    <link href="https://blog.solazy.me/20261223/" rel="alternate" type="text/html"/>
+    <published>2026-12-23T13:30:00+00:00</published>
+    <updated>2026-12-23T13:47:10.563837+00:00</updated>
+    <summary>这两天真的忙得团团转了</summary>
+    <content type="html" xml:base="https://blog.solazy.me/20261223/">&lt;p&gt;&lt;img src="https://bear-images.sfo2.cdn.digitaloceanspaces.com/sol/luis-morera-d5-gkhqvlim-unsplash.webp" alt="luis-morera-d5-GkHQVlIM-unsplash" /&gt;&lt;/p&gt;
+&lt;p&gt;这两天忙得几乎失去时间感。周一在杭州连轴转到周二凌晨快 2 点，睡了没几个小时就爬起来赶早班机飞深圳。落地之后顾不上喘气，先是继续改 Keynote，接着马不停蹄去深圳分部参加商家沙龙的彩排。&lt;/p&gt;
+&lt;p&gt;彩排完，老板提出整体主题需要调整：我原本准备的内容里，有一半要划给 COO 去讲，而我要把后半段拉大，做成整场沙龙的破圈重头戏。好消息是，后半段讲的是我最近两周独立开发的新产品，我对它熟得不能再熟；坏消息是，整份 Keynote 得推倒重来。&lt;/p&gt;
+&lt;p&gt;外人看可能觉得，不就是把前半段切掉、后面补点料的事吗？但我对 Keynote 有点强迫症，总觉得它从头到尾必须是一套严丝合缝的叙事。一旦抽掉了前半段的铺垫，后面就立不住了，我只能把整套逻辑重新搭一遍，这样才是一个完整的故事，&lt;del&gt;不然不就是《复仇者联盟 5》嘛&lt;/del&gt;。&lt;/p&gt;
+&lt;p&gt;于是昨晚陪深圳团队吃了个聚餐，顺带过了个冬至，回酒店就一头扎进 Keynote 里大改特改。一直熬到凌晨 2 点多，中间还被明显降智的 GPT 6.3 Astra 折腾得血压飙升。临睡前我索性队列了 4 条指令丢给机器，今早 8 点醒来一看，Codex 竟然替我干到了凌晨快 6 点。上午冲进办公室继续收尾&lt;del&gt;，还好有 Gemini 4 Neon 救我狗命&lt;/del&gt;。总算把最终版磨了出来，定好自己上台讲 15 分钟。&lt;/p&gt;
+&lt;p&gt;结果到了下午正式开场，前半场大家讲得都太短，时间空出一大截。临时一商量，大家决定把我原本 15 分钟的环节，硬生生拉长到 40 分钟。我本来还打算在台下顺顺稿子、理理节奏，听到这个通知直接放弃抵抗，索性纯发散去讲。&lt;/p&gt;
+&lt;p&gt;我在今年 7 月底写过一篇&lt;a href='https://blog.solazy.me/20260731/'&gt;《久违的登台演讲》&lt;/a&gt;。当时我刚做完一场几百万曝光的新品直播，心里却平静得有点意外。那篇文章里我复盘过一个观点：公开表达和演讲本质上只是个「输出接口」，只要你平时底层的思维框架、逻辑和通感能力上去了，根本不用专项苦练，面对几百人还是几百万人都能低成本地随口拈来，它终究只是个顺手的工具。&lt;/p&gt;
+&lt;p&gt;今天站上台，这个「输出接口」确实又一次没掉链子。我全程脱稿，硬是撑满了 45 分钟，台下商家和同事的反馈出奇地好。讲到一半往台下扫了一眼，甚至能清楚看到同事们脸上那种松了一口气的开心，眼神里明晃晃写着「太好了我们终于有救了，时长总算保住了」。下台后也有不少商家跑来加我微信，想会后继续深聊。&lt;/p&gt;
+&lt;p&gt;按理说，这算一次漂亮的救场。可我一点都没觉得畅快，反而累得像被抽干了电。&lt;/p&gt;
+&lt;p&gt;其实我骨子里非常反感这种大会场合。在&lt;a href='https://blog.solazy.me/20260731/'&gt;《久违的登台演讲》&lt;/a&gt;里，我只看到了「能脱稿撑场面」这件事好用的一面，却忽略了它附带的隐性成本。当你表现得足够稳、足够能接住突发状况时，你的这项能力在组织里就会自然滑向「万能补丁」。别人讲短了，你能拉长；方案临时变了，你能熬夜重做；甚至到了晚上，本来完全没我什么事的商家答谢晚宴，CEO 临时有事来不了，顺理成章就让我去做他的替身补位，在餐桌上戴着社交面具把全套戏码演完。&lt;/p&gt;
+&lt;p&gt;仔细琢磨一下，让我累爆的根本不是熬夜改 Keynote，也不是台上那 45 分钟的输出。改自己独立做出来的新产品，再晚我都觉得值；脱稿讲 45 分钟，对我现在的底层系统来说也不算高负荷。真正消耗我的，是自主权被一点点切碎的过程，以及在自己反感的场合里，被迫扮演一个「情绪稳定、随时可顶上」的工具人。&lt;/p&gt;
+&lt;p&gt;职场里很多人容易混淆两件事：「我能做到」和「我愿意承担」。因为你能救场，大家就默认你不介意一直当救火队长；因为你面具戴得够稳，就没人在意你摘下面具之后有多疲惫。那些临时的补位、突如其来的加时，表面看是信任和认可，往深了看，往往只是把流程失控的代价，精准转嫁到了最容易兜底的那个人身上。&lt;/p&gt;
+&lt;p&gt;经过这两天，我反倒比 7 月那次想得更透了。有兜底的能力是好事，但如果没有配套的边界感，能力越强，反而越容易被拖进自己讨厌的剧本里。往后再遇到临时「帮个忙」「顶一下」的局，我得先问自己一句，不是我能不能把场子圆回来，而是这场戏消耗的情绪和精力，到底值不值得我买单。&lt;/p&gt;
+</content>
+    <category term="daily"/>
+  </entry>
+  <entry xml:lang="zh-CN">
+    <id>https://blog.solazy.me/20261221/</id>
+    <title>Deadline 是第一生产力</title>
+    <link href="https://blog.solazy.me/20261221/" rel="alternate" type="text/html"/>
+    <published>2026-12-21T15:40:00+00:00</published>
+    <updated>2026-12-21T16:43:21.492036+00:00</updated>
+    <content type="html" xml:base="https://blog.solazy.me/20261221/">&lt;p&gt;&lt;img src="https://bear-images.sfo2.cdn.digitaloceanspaces.com/sol/user_pascal-o1bxtruvc3m-unsplash.webp" alt="user_pascal-o1bxtRuVc3M-unsplash" /&gt;&lt;/p&gt;
+&lt;p&gt;刚才把最后一版 Keynote 改完，顺手打好 App 的新安装包，抬头看表才意识到，今天真是硬生生把一天掰成了四天在过。&lt;/p&gt;
+&lt;p&gt;这周我只有周一这一天待在杭州。明天就要飞深圳，后天是公司组织的闭门沙龙，要当着存量客户的面发布一款新产品，并直接邀请他们进内测。比较要命的是，这个新产品从最早的形态设计、代码开发，到最后的商业落地，目前基本上只有我一个人扛。为了不至于周一直接崩盘，上周末在南浔万豪 staycation 的时候，我趁着清静先憋出了 Keynote 的初版。本以为今天能稍微从容一点，结果一进公司，节奏直接拉满。&lt;/p&gt;
+&lt;p&gt;上午先把新入职的 3 个同事的试用期阶段目标定下来，发邮件逐一拿到确认，接着拉上准备接手新产品的开发同学，把部署到生产环境的要求和节奏对齐。这之后才真正回到沙龙的筹备上：继续打磨 Keynote，中间还抽空教朋友怎么科学上网和使用 Codex；下午给测试产品接向量模型、建知识库、灌内测数据，一边写各种插件一边修冒出来的 bug，顺带把介绍各个功能模块的短片也做了出来。晚上被请出去吃了顿饭，回到家顾不上歇，又接着改 Keynote、配测试环境、打包 App，顺手把新产品的商业化和竞品比价方案也给拉了出来。明天在飞机上，大概率还得继续背稿。哦，对了。明天是冬至，不能和室友过节，所以晚上到家还浅浅陪她过了个冬至，吃了几个冬至饺子。&lt;/p&gt;
+&lt;p&gt;以前听到「Deadline 是第一生产力」，我多半当成一句职场自嘲，潜台词无非是人都有惰性，非得火烧眉毛才肯动弹。但今天过完，我对这句话有了完全不一样的体感。逼出今天这种密度的，真不是什么临阵磨枪的焦虑，而是「没有退路」之后，决策成本突然归零了。剩下的，就是凭借自身能力无休止的执行和干活儿。&lt;/p&gt;
+&lt;p&gt;平时做事为什么总觉得推进得慢？老实讲，很多时候并不是工作量真的大到做不完，而是时间充裕给了人一种虚假的体面。距离交付还有两周的时候，我们有大把精力去纠结一个交互细节要不要再改一版，有耐心在群里围绕一个边缘场景来回拉扯半天，甚至会把「反复对齐」当成敬业。那些低质量的沟通、悬而未决的方案、自我感动的打磨，几乎都是在时间宽裕的温床里长出来的。&lt;/p&gt;
+&lt;p&gt;可一旦后天就要站在客户面前演示，而且台上只有你一个人讲，所有虚头巴脑的东西瞬间就失效了。你会变得极其诚实。哪些功能是后天演示必须跑通的，哪些 bug 可以留到内测阶段再慢慢修，哪些商业化条款是客户真的会在意的，哪些只是我作为设计者的个人执念，根本不需要纠结，脑子里一秒就能划出界线。平时可能要开三次会才能拍板的事，今天往往三分钟就定下来了。&lt;/p&gt;
+&lt;p&gt;不过回头复盘，今天能硬扛下来，Deadline 只是外因，另一个同样关键的前提是「掌控权」。这个产品从设计、开发到定价都在我手里，加上现在有 Codex 这类 AI 工具把单兵执行的杠杆放大了很多，遇到问题我不需要等谁审批，也不用拉个群扯皮半小时。发现缺个插件就自己写了，缺条演示短片就顺手录了，定价表不合适当场就改。我觉得很多人之所以痛恨 Deadline，不是因为时间紧，而是被卡在「节点是死的，但决策权不在自己手里」的夹缝里。事权分散的时候，死线催生出来的从来不是生产力，只是焦虑和互相甩锅。&lt;/p&gt;
+&lt;p&gt;当然，我一点也不想把今天这种状态常态化。吃完饭回家还要继续打包发版、做比价表，明天还得在机舱里默念讲稿，这种透支谈不上什么英雄主义，也根本不可持续。但经历过今天，我以后做事大概会改掉一个习惯：不再轻易给自己留太宽裕的「安全缓冲」。与其在漫长的筹备期里反复内耗，不如早点定死一个面向真实用户的交付日，然后把该收拢的决定权握在手里。很多时候我们以为缺的是时间，其实缺的只是那张已经出票、没法改签的机票。&lt;/p&gt;
+</content>
+    <category term="daily"/>
+  </entry>
+  <entry xml:lang="zh-CN">
+    <id>https://blog.solazy.me/20261220/</id>
+    <title>做了 gap 博主，还算在 gap 吗</title>
+    <link href="https://blog.solazy.me/20261220/" rel="alternate" type="text/html"/>
+    <published>2026-12-20T15:50:00+00:00</published>
+    <updated>2026-12-21T16:56:19.486828+00:00</updated>
+    <summary>最近貌似 gap 博主这个赛道真的卷了起来</summary>
+    <content type="html" xml:base="https://blog.solazy.me/20261220/">&lt;p&gt;&lt;img src="https://bear-images.sfo2.cdn.digitaloceanspaces.com/sol/karen-kasparov-y-zhkzcqjls-unsplash.webp" alt="karen-kasparov-y-ZHKZCqJls-unsplash" /&gt;&lt;/p&gt;
+&lt;p&gt;这周通勤路上听了一期讲 gap 期怎么度过的播客。链接我就不放了，整体听下来质量相当一般，主持人和嘉宾都在浮皮潦草地聊些车轱辘话。不过节目里随口带出的一个词，倒是让我关掉播放器之后琢磨了一路，叫「gap 博主」。&lt;/p&gt;
+&lt;p&gt;其实这个群体我早就刷到过不少。打开短视频或者小红书，感觉全网好像都在被动 gap。有 35 岁被裁的程序员，每天早上背着电脑包出门，瞒着老婆在咖啡馆里装上班，顺便架起手机拍 vlog；有刚离职就支起三脚架开直播的，每晚定时分享自己怎么对抗失业焦虑、怎么情绪自救；更多的是在小红书上打卡「大厂裸辞 Day 15」「被裁后的第 30 天」，配图是精致的早午餐、公园长椅，或者一张略显颓废的工位告别照。&lt;/p&gt;
+&lt;p&gt;刷多了之后，我心里冒出一个挺直接的疑问：如果一个人已经开始稳定做「gap 博主」了，那他到底还算不算在失业，或者说，还算不算在 gap？&lt;/p&gt;
+&lt;p&gt;字面上看，gap 的意思是空隙、间隔。人之所以需要一段空白期，不管主动还是被动，本质上都是想从原来的评价体系里暂时抽离出来，喘口气，理一理接下来往哪走。可一旦你决定把这段日子做成内容发到网上，事情的性质其实就变了。&lt;/p&gt;
+&lt;p&gt;做过内容的人都清楚，想在平台上拿到流量，靠随手记录是根本不够的。你得找情绪钩子，得起有冲突感的标题，得在「瞒着家人」「35 岁危机」「大厂光环褪去」这些标签里挑最容易戳中人心的那一个。每天早上醒来，脑子里想的不是今天要不要彻底放空，而是今天拍什么素材、怎么剪才有完播率、评论区为什么没人吵架或者没人共情。&lt;/p&gt;
+&lt;p&gt;这么看下来，他们并没有真正离开职场，只是换了一个更苛刻的老板。以前在公司，老板看你的周报和 OKR；现在做 gap 博主，平台算法就是你的老板，流量数据就是你的 KPI。甚至比上班还累，因为上班好歹有下班时间，而把自己的低谷期拿出来当选题，生活和工作的边界就彻底没了。&lt;/p&gt;
+&lt;p&gt;更荒诞的一点在于，这套机制其实是反着激励人的。如果你在 gap 两个月后真的想通了，情绪平稳了，找到一份普通但安稳的新工作，或者干脆过上了平淡无奇的日子，你的账号大概率就废了。观众爱看的不是你终于上岸的平淡结局，而是你悬在半空时的狼狈、挣扎和那种「原来大家一样惨」的代入感。&lt;/p&gt;
+&lt;p&gt;所以你会发现，很多 gap 博主到最后不得不把焦虑本身做成一门生意。本来只是人生里的一个小插曲，为了留住关注，反而得不停放大自己的不安，或者把平平无奇的居家日常包装成某种「松弛感」人设。真诚这件事，在流量面前是很脆弱的。当一种生活状态变成热门赛道，它就很难再保持原本的样子。&lt;/p&gt;
+&lt;p&gt;我倒不是站在道德高地上指责大家借此变现。人丢了工作，房贷车贷摆在那儿，趁着话题有热度赚点流量钱补贴家用，从生存角度讲完全可以理解。如果有人大方承认，我失业了，现在全职做自媒体，靠讲裁员和找工作起号，我反而觉得挺坦荡，甚至佩服他的执行力。&lt;/p&gt;
+&lt;p&gt;让我觉得别扭的，是那种明明已经一脚踩进了流量生意里，嘴上却还在兜售「停下来感受生活」的错位感。你把观众当成了情绪消费的对象，同时又把自己装进了算法的模子里。一边喊着逃离内卷，一边在「展示如何逃离内卷」的赛道里卷得头破血流。&lt;/p&gt;
+&lt;p&gt;这件事对我自己其实是个挺好的提醒。平时我也写博客，也会在社交平台上分享日常和想法，有时候看到某篇吐槽或者某个情绪化的片段数据不错，心里难免也会动一下念头，要不要顺着这个方向多写点。&lt;/p&gt;
+&lt;p&gt;但回过头看，表达和创作应该是生活的副产品，而不是反过来由创作去指挥生活。真到了需要停下来歇一歇、或者面对人生低谷的时候，最该做的其实是关掉镜头，离围观的人群远一点。有些混乱和迷茫，只适合自己消化，不适合拿去换点赞。&lt;/p&gt;
+&lt;p&gt;至于我以后如果真的遇上 gap 期，大概率是不会日更「失业日记」的。难得从一份工作里抽身出来，我可不想立刻把自己打包卖给下一套流量算法。&lt;/p&gt;
+</content>
+    <category term="daily"/>
+  </entry>
+  <entry xml:lang="zh-CN">
+    <id>https://blog.solazy.me/20261219/</id>
+    <title>周末流水账 1219</title>
+    <link href="https://blog.solazy.me/20261219/" rel="alternate" type="text/html"/>
+    <published>2026-12-19T14:00:00+00:00</published>
+    <updated>2026-12-19T14:59:32.185280+00:00</updated>
+    <summary>周末愉快</summary>
+    <content type="html" xml:base="https://blog.solazy.me/20261219/">&lt;p&gt;又是忙碌的一周，大家周末好。&lt;/p&gt;
+&lt;p&gt;前两天又去长沙出差，昨晚上飞机延误，还好到家没有很晚。今天早上睡到 9 点就起床了，因为今天安排了去南浔万豪 staycation。&lt;/p&gt;
+&lt;p&gt;又是冒雨前往，上午杭州和南浔这边都下雨了，而且还不小呢。开到南浔万豪先办理入住，随后就出门吃午饭了。午饭安排的是牛排咸饭，其实想来这家吃面线糊来着，谁知道到得太晚了，人家面线糊已经售罄了。&lt;/p&gt;
+&lt;div class="sol-gallery" data-layout="grid-2"&gt;
+  &lt;figure class="sol-fig" data-live="https://media.solazy.me/live/2026/12/20261219-c6a6e643.mp4"&gt;
+    &lt;img src="https://media.solazy.me/live/2026/12/20261219-c6a6e643.webp" alt="牛丸牛肉羹" loading="lazy"&gt;
+    &lt;figcaption&gt;牛丸牛肉羹&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure class="sol-fig" data-live="https://media.solazy.me/live/2026/12/20261219-9c259dc7.mp4"&gt;
+    &lt;img src="https://media.solazy.me/live/2026/12/20261219-9c259dc7.webp" alt="牛排" loading="lazy"&gt;
+    &lt;figcaption&gt;牛排&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure class="sol-fig" data-live="https://media.solazy.me/live/2026/12/20261219-28b5fb96.mp4"&gt;
+    &lt;img src="https://media.solazy.me/live/2026/12/20261219-28b5fb96.webp" alt="牛排咸饭套餐" loading="lazy"&gt;
+    &lt;figcaption&gt;牛排咸饭套餐&lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/div&gt;
+&lt;p&gt;不过整体不错，牛排咸饭还是很好吃的。还想再吃点，到了南浔就尝尝当地的网红小吃，香酥鸡烧饼。去南浔古镇的一家最有名的烧饼王，奈何人家今天店休。没事儿，那就再找一家，也终于是吃上了，确实是不错。&lt;/p&gt;
+&lt;div class="sol-gallery" data-layout="grid-2"&gt;
+  &lt;figure class="sol-fig" data-live="https://media.solazy.me/live/2026/12/20261219-c0c611e4.mp4"&gt;
+    &lt;img src="https://media.solazy.me/live/2026/12/20261219-c0c611e4.webp" alt="想起了上学那会儿喜欢吃炸鸡柳了" loading="lazy"&gt;
+    &lt;figcaption&gt;想起了上学那会儿喜欢吃炸鸡柳了&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure class="sol-fig" data-live="https://media.solazy.me/live/2026/12/20261219-dcafbed3.mp4"&gt;
+    &lt;img src="https://media.solazy.me/live/2026/12/20261219-dcafbed3.webp" alt="其实很大一个，味道还挺不错" loading="lazy"&gt;
+    &lt;figcaption&gt;其实很大一个，味道还挺不错&lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/div&gt;
+&lt;p&gt;今天室友上班，我还有一个小任务，就是去接她下班，然后晚上带她住一下南浔万豪，明天早上再送她上班，主打一个有福同享。&lt;/p&gt;
+&lt;div class="sol-gallery" data-layout="grid-2"&gt;
+  &lt;figure class="sol-fig" data-live="https://media.solazy.me/live/2026/12/20261219-d6126417.mp4"&gt;
+    &lt;img src="https://media.solazy.me/live/2026/12/20261219-d6126417.webp" alt="南浔万豪 27F 大堂的圣诞置景" loading="lazy"&gt;
+    &lt;figcaption&gt;南浔万豪 27F 大堂的圣诞置景&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure class="sol-fig" data-live="https://media.solazy.me/live/2026/12/20261219-d89a5712.mp4"&gt;
+    &lt;img src="https://media.solazy.me/live/2026/12/20261219-d89a5712.webp" alt="晚上行政酒廊的 Happy Hour" loading="lazy"&gt;
+    &lt;figcaption&gt;晚上行政酒廊的 Happy Hour&lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/div&gt;
+&lt;p&gt;下午杭州下雪了，南浔还仅仅是下雨。这原本单程一个小时出头的行程，硬是给走成了一个半小时。下午 3 点半出酒店，接完室友回到酒店已经是 7 点了。赶紧去行政酒廊塞两口吃的得了。&lt;/p&gt;
+&lt;p&gt;晚上继续加班，下周要去深圳搞活动，需要准备一下上台的材料。今天晚上的目标就是先准备一个草稿，然后明天再花点时间优化一下。这样下周回去就能轻松一点，毕竟下周肯定还有下周的事儿。&lt;/p&gt;
+</content>
+    <category term="daily"/>
+  </entry>
+  <entry xml:lang="zh-CN">
+    <id>https://blog.solazy.me/202612/</id>
+    <title>关于提前预判和亲自感受</title>
+    <link href="https://blog.solazy.me/202612/" rel="alternate" type="text/html"/>
+    <published>2026-12-18T08:00:00+00:00</published>
+    <updated>2026-12-18T08:17:24.862543+00:00</updated>
+    <summary>今天和一个老友重新建联，他的话让我又有了点思考</summary>
+    <content type="html" xml:base="https://blog.solazy.me/202612/">&lt;p&gt;&lt;img src="https://bear-images.sfo2.cdn.digitaloceanspaces.com/sol/jacob-kiesow-wxdozrigmxe-unsplash.webp" alt="jacob-kiesow-wxDoZRigMxE-unsplash" /&gt;&lt;/p&gt;
+&lt;p&gt;今天和一个好几年没联系的老友重新建联了。起因很简单，他手里有个事儿，想问问我有没有兴趣一起参与。我们几句话就把事情本身对齐了，没寒暄，也没绕弯子。聊完正事，顺带问起彼此近况。我跟他讲，其实健康的关系本来就不需要刻意维系，平时各过各的，有事直接开口，能接上话就行。&lt;/p&gt;
+&lt;p&gt;聊着聊着，他问起我和女朋友怎么样了，也就是我文章里常提到的那位「室友」。我说一如既往啊，毕竟十多年了，一直都是这么过下来的。&lt;/p&gt;
+&lt;p&gt;他回了一句：「说实话以前我觉得你俩有点太平淡了，但现在年纪大了我觉得你们那种才他妈是最难得的。」&lt;/p&gt;
+&lt;p&gt;说实话我没想到他会突然说这个，也顺带勾出不少念头。其实顺着这个对话，能聊的方向有好几个，今天我先只捡其中一个写，剩下的先存着，以后哪天不知道写什么的时候，再翻出来从别的角度聊。&lt;/p&gt;
+&lt;p&gt;我今天想聊的，是最近感触特别深的一件事：我好像经常能提前预判某个事情的走向，然后直接用一种比较超前，或者说偏终局的态度去面对和处理它。放到亲密关系里，就是早早跳过那些大起大落的折腾，直接过上平淡但稳定的日子。可这种状态放在别人身上往往很难一步到位，他们通常得在前面很长一段路上吃尽苦头，绕一大圈，最后才走到同一个地方。&lt;/p&gt;
+&lt;p&gt;这种事在我日常里发生得太频繁了。小到吃饭，我经常很笃定地跟朋友说，这家店肯定难吃。有些是我真吃过，有些甚至没进去过，纯粹靠过往积累的通感 sense 扫一眼菜单和气场，心里就基本有数了。但朋友们通常不太信，总觉得万一好吃呢，不试试怎么知道。结果真去吃了，回来又跟我感叹，确实难吃，早知道听你的了。&lt;/p&gt;
+&lt;p&gt;大到工作也是一样。就在这周，我现任老板跟我提了一件事。那是我刚入职那会儿就跟他聊过的判断，当时我觉得结论已经很明确了。他那时候没采纳，还是按原来的思路推了一阵。结果时隔两个半月，他回过头来跟我说，现在他信了，也准备按我当初说的方案去干。&lt;/p&gt;
+&lt;p&gt;把时间往前拨几年，遇到这种时刻，我心里大概率会冒出一句：「你看，我说吧，当初干嘛不听我的？」甚至还会有点隐秘的烦躁，觉得答案明明早就放在桌上了，非要自己撞一回南墙才肯认，何必呢。&lt;/p&gt;
+&lt;p&gt;但这两年，我确实慢慢把这种心态消化掉了。&lt;/p&gt;
+&lt;p&gt;倒不是我突然变得多宽容，而是我仔细琢磨过，拿自己这种非线性的预见力去要求别人，本身就不太讲理。我这么说，完全没有把自己架在什么「高维」位置上的意思，也绝不是觉得不听劝的人就在「低维」。大家只是面对同一件事时的视角、思考方式和历史包袱不同，自然会产生各自的路径依赖。&lt;/p&gt;
+&lt;p&gt;换个大白话讲，我属于那种一旦把逻辑跑通、非常确信某个结论时，就直接下判断并按结果行动的人。但对很多人来说，别人的结论终究只是别人的。哪怕你把正确答案递到他手上，在没有亲自验证之前，这个答案在他那里是没有重量的。做管理的，往往得亲眼看到执行里的摩擦和成本，才下得了决心调头；朋友面对一家没去过的店，也总得自己吃上一口，才算把好奇心安放妥当。&lt;/p&gt;
+&lt;p&gt;他们需要真听、真看、真感受，真的去经历一遍，才愿意相信，进而做出那个看起来和我一致的判断。&lt;/p&gt;
+&lt;p&gt;以前我总觉得，绕弯路等于低效。现在我倒是觉得，「亲自感受」是一条非常真实，而且值得被尊重的路径。有些认知本来就没法靠转述完成，你替一个人省下了试错的成本，同时也抽走了他建立确信的过程。&lt;/p&gt;
+&lt;p&gt;想通这一点之后，我在沟通和共事上轻松了很多。现在遇到看准的事，我依然会把判断直接讲清楚，这是作为朋友或者同事该尽的本分，没必要为了显得随和而藏着掖着。但说完之后，我不再期待对方当场点头，也不会因为对方没听劝就心生芥蒂。&lt;/p&gt;
+&lt;p&gt;话放在这儿了，剩下的路交给对方自己去走。哪天他绕完一圈回来，发现我当初说得没错，我也用不着再补一句「你看，我说吧」。人能靠自己走到那个位置，比听谁一句劝都管用。&lt;/p&gt;
+</content>
+    <category term="daily"/>
+  </entry>
+  <entry xml:lang="zh-CN">
+    <id>https://blog.solazy.me/20261217/</id>
+    <title>影视作品的除名与连坐</title>
+    <link href="https://blog.solazy.me/20261217/" rel="alternate" type="text/html"/>
+    <published>2026-12-17T15:30:00+00:00</published>
+    <updated>2026-12-18T11:35:47.607468+00:00</updated>
+    <summary>今天聊聊日常很少涉及到的新闻</summary>
+    <content type="html" xml:base="https://blog.solazy.me/20261217/">&lt;p&gt;&lt;img src="https://bear-images.sfo2.cdn.digitaloceanspaces.com/sol/brands-people-br2hgquvq6i-unsplash.webp" alt="brands-people-br2HgQuvq6I-unsplash" /&gt;&lt;/p&gt;
+&lt;p&gt;昨天晚上刷手机，看到北京昌平警方发的警情通报，青年演员荣梓杉涉嫌强奸被刑事拘留。关于这个人，我没什么兴趣评价，法律程序怎么走，自有司法机关定夺。真正让我停下来多看两眼的，是紧跟着冒出来的另一条热搜。&lt;/p&gt;
+&lt;p&gt;由他参演、原本待播的电影《沙海之门》瞬间被推上了风口浪尖。先是制片人景鹏宇发视频大吐苦水，镜头前满是无力和崩溃，说剧组在大漠里苦熬几年，眼看快上映了却碰上这种死局。紧接着今天，导演吴有音也发了微博，回忆从 2018 年写小说、2022 年建组一路走来的 9 年坎坷，表态要通过换人、换脸、补拍把片子救回来，最后落在一句「精诚所至，只此一念，继续前进」。&lt;/p&gt;
+&lt;p&gt;老实讲，我不太赞成这种踩着警情通告节奏出来诉苦的做法。听起来可能有点不近人情，但仔细一想，这事儿的营销味实在太重了。主创在发声里反复强调，这部片子从筹备到后期经历了无数挫折。可之前遇到资金、拍摄、审核上的难关时，怎么没见他们这么大张旗鼓地跑到镜头前崩溃？偏偏在演员出事、全网注意力最集中的档口，把所有的委屈和不易一股脑倒了出来。我愿意相信，临门一脚撞上这种意外，确实是所有坎坷里最致命的一击。但情绪归情绪，换人、补拍、重做后期，这本来不就是商业项目遇到不可抗力后，剧组为了自救必须做的常规止损吗？&lt;/p&gt;
+&lt;p&gt;同样的糟心事，影视圈又不是第一次见。十年前郭敬明拍《小时代 4：灵魂尽头》，上映前柯震东吸毒被抓。那会儿还没有现在这么成熟的 AI 换脸技术，剧组只能靠剪辑把他的正面镜头全删掉，硬生生用背影、侧影和玻璃倒影把故事拼完。后来的《爵迹 2》更惨，跟着第一部一起拍完，上映前范冰冰又出了税务风波，整部片子硬生生搁置了两年，最后改名《冷血狂宴》转成网播，把主演的脸用技术重塑成了另一副模样。天塌下来的时候，干活的人终究得低头修房子，这是行业里早就发生过的事。&lt;/p&gt;
+&lt;p&gt;当然，这波操作大概率会换来不少路人的同情，大家会觉得主创团队真是无妄之灾，等电影真上映了，说不定还有人冲着这份不容易去买张票。我无意去吃谁的人血馒头，关于营销的猜测点到为止。如果《沙海之门》真的讲了一个好故事，它完全可以靠内容本身挽尊，没必要把自己绑在一场刑事案件的同情票上。&lt;/p&gt;
+&lt;p&gt;不过，比剧组怎么公关更让我觉得荒谬的，是藏在这场风波背后的另一条规则：为什么一个主演犯了法，整部电影就得跟着陪葬，甚至连以前已经播完的存量剧集和电影，都要在流媒体上被批量下架？&lt;/p&gt;
+&lt;p&gt;如果说是对涉事艺人「除名」，我完全赞成。犯了法的人，理应丧失作品的署名权，在片尾字幕里消失，在宣传物料里抹去，哪怕画面里还有他的身影，也只配降格成一个没有名字的群众演员。但把整部作品连根拔起，或者逼着一个已经完工的项目砸钱重拍，这就是赤裸裸的连坐。一部电影不是某一个演员的私产，它背后站着编剧、摄影、灯光、美术、剪辑几百号普通打工人。一个人突破了法律底线，凭什么让几百个人的心血跟着清零？这背后的逻辑，我至今想不明白。&lt;/p&gt;
+&lt;p&gt;换个领域看，这种做法的荒诞感会更明显。1976 年的诺贝尔生理学或医学奖得主盖杜谢克，后来因为性虐待儿童被美国法院判刑入狱，名声彻底扫地。可医学界并没有因为他坐了牢，就把他在库鲁病和慢病毒领域的奠基性研究从教科书里全删了。再比如发明合成氨的化学家弗里茨·哈伯，一战期间亲自指挥过毒气战，背负着「化学武器之父」的骂名，但全球农业也没有因此停用哈伯法生产的化肥。人归人，成果归成果，法律负责惩罚犯错的个体，而不是销毁他经手过的一切产物。怎么一到影视行业，就非得搞成一颗老鼠屎倒掉整锅汤？&lt;/p&gt;
+&lt;p&gt;看完了这几天的热闹，我反而更明确了自己做事的两条底线。一是对所有借着热点放大悲情的叙事保持距离。同情心很贵，一个团队值不值得尊重，看它交出来的作品，不看它流了多少眼泪。二是坚持把「人的责任」和「事的价值」拆开看，不搞情绪化的连坐，也不在遇到意外时急着向外界索取安慰。真撞上倒霉事，安静止损、把该补的坑填上，比把崩溃拍给别人看体面得多。&lt;/p&gt;
+</content>
+    <category term="daily"/>
+  </entry>
+  <entry xml:lang="zh-CN">
+    <id>https://blog.solazy.me/20261216/</id>
+    <title>3D 电影的退场</title>
+    <link href="https://blog.solazy.me/20261216/" rel="alternate" type="text/html"/>
+    <published>2026-12-16T15:30:00+00:00</published>
+    <updated>2026-12-17T13:14:00.912446+00:00</updated>
+    <summary>今天想聊聊这几年突然从商业电影上消失的 3D</summary>
+    <content type="html" xml:base="https://blog.solazy.me/20261216/">&lt;p&gt;&lt;img src="https://bear-images.sfo2.cdn.digitaloceanspaces.com/sol/tim-ly-keb1i7i294k-unsplash.webp" alt="tim-ly-keB1i7I294k-unsplash" /&gt;&lt;/p&gt;
+&lt;p&gt;今天去电影院看了《复仇者联盟 5》。散场走出来的时候，我其实没怎么在想剧情，反而突然意识到一个很具体的细节：从检票、落座到离场，全程我手里都没拿那副塑料 3D 眼镜。&lt;/p&gt;
+&lt;p&gt;往前倒推十年，这几乎是不可想象的。那会儿进电影院看大片，轻则普通厅配 3D 眼镜，重则杜比、IMAX 也要架着一副更沉的镜框。近视的人还得在自己眼镜外面再套一层，两三个小时看下来，鼻梁被压出两道红印，画面还暗得像蒙了一层灰。但这两年再去电影院，你会发现一个挺残酷的现实：几乎没有 3D 电影了。就连今年《奥德赛》这种顶级规格的大制作，排出来的也是实打实的 2D IMAX。&lt;/p&gt;
+&lt;p&gt;回来路上我顺手查了点数据，想确认这是我个人的错觉，还是商业 3D 电影真的已经宣告失败了。结果数字比我的体感还要直接。2010 年《阿凡达》把 3D 推上神坛，那一年北美 3D 票房冲到了 22 亿美元左右。国内的狂热来得稍晚，但更猛烈，2015 到 2016 年前后，年度票房前十的影片里九成以上都有 3D 版本，3D 电影一度吃掉了全年大盘的 60% 到 70%。可拐点来得极快。北美 3D 票房到 2017 年就跌到了 13 亿美元，比高点缩水了四成。国内在 2020 年前后，3D 占比就已经掉到 15% 以下，到了最近这两年，除了极少数像《阿凡达》续集这种为 3D 定制的项目和部分亲子动画，3D 在整个市场里已经缩到了个位数。&lt;/p&gt;
+&lt;p&gt;老实讲，我觉得不用给它留什么体面，作为一种主流商业模式，3D 电影就是失败了。&lt;/p&gt;
+&lt;p&gt;我之所以这么笃定，是因为它从一开始就跑偏了。真正把观众推走的，其实不是立体视觉本身，而是行业把一项本该服务于表达的技术，当成了理所当然的涨价借口。那几年太常见了，一部明明平拍的商业片，后期花点钱转制成「中国特供 3D」，只有字幕浮在空中，画面亮度掉一半，票价就能顺理成章贵出十几块钱。更让人反感的是，影院为了吃这波溢价，会刻意压缩普通 2D 场次，甚至干脆不给选择权，后来连 3D 眼镜都要单独收费。你花更多的钱，买到的却是更暗的画面、更累的眼睛和更糟糕的观影姿势。&lt;/p&gt;
+&lt;p&gt;有人会把 3D 的退潮归结为消费降级，觉得大家现在不想多花钱了。我不认同这个判断。你看另一组数据就知道，高端特效厅的份额反而在往上涨，北美这边 IMAX、杜比影院这类高规格银幕已经占到总票房的 16% 以上，国内观众遇到《奥德赛》或者真正的视效大片，也照样愿意抢 2D IMAX 和高亮度激光厅的票。大家从来不是不愿意为好体验付钱，大家只是不愿意为「自找罪受的升级」买单。2D IMAX 给你的是更大的画幅、更干净的亮度和更扎实的声场，你坐在那里不需要付出任何额外的身体代价，而大多数商业 3D 是在透支你的舒适度，换一个压根用不上的立体噱头。&lt;/p&gt;
+&lt;p&gt;往深了看，商业 3D 的退场，本质上是一次关于工具与人的关系的清算。我们日常碰到的「伪升级」其实到处都是。不管是电影里的转制 3D，还是现在很多软硬件打着「智能」「沉浸」的旗号硬塞进来的复杂交互，它们都有一个共同的毛病：先盘算怎么制造溢价、怎么显得高级，却把使用门槛、学习成本和生理不适悄悄甩给用户。短期内，靠信息差和排片垄断，这种东西确实能赚到快钱，就像 2015 年的电影院一样。但只要用户的耐心被磨光，或者出现了更诚实的替代品，它掉头向下的速度会比所有人预想的都快。&lt;/p&gt;
+&lt;p&gt;这件事对我自己也是个挺直接的提醒。无论是挑工具、做消费决策，还是自己写东西、做项目，我现在越来越警惕那种需要对方「忍一忍才能享受到好处」的设计。真正立得住的体验，应该是在减少阻力的前提下把核心做到极致，而不是给人套上一副沉重的眼镜，再告诉他这样看世界才叫高级。&lt;/p&gt;
+&lt;p&gt;离场经过影院门口那个早就空着不再发眼镜的回收筐时，我突然有点好奇：如果以后没有了《阿凡达》，或者某天裸眼 3D 真的成熟了，我们还会怀念那个全员戴着黑框眼镜看电影的十年吗？至少对我来说，不用再往鼻梁上架第二副眼镜，就已经是电影院这几年做过最诚实的一次进步了。&lt;/p&gt;
+</content>
+    <category term="daily"/>
+  </entry>
+  <entry xml:lang="zh-CN">
+    <id>https://blog.solazy.me/20261215/</id>
+    <title>买包子</title>
+    <link href="https://blog.solazy.me/20261215/" rel="alternate" type="text/html"/>
+    <published>2026-12-15T15:00:00+00:00</published>
+    <updated>2026-12-16T09:11:15.142417+00:00</updated>
+    <summary>今天几个发生在我和我妈之间的生活小事儿</summary>
+    <content type="html" xml:base="https://blog.solazy.me/20261215/">&lt;p&gt;&lt;img src="https://bear-images.sfo2.cdn.digitaloceanspaces.com/sol/rasmus-gundorff-saederup-797ox67rnwe-unsplash.webp" alt="rasmus-gundorff-saederup-797ox67rNWE-unsplash" /&gt;&lt;/p&gt;
+&lt;p&gt;熟悉我的人大都知道，我跟我妈的相处模式不算特别兼容。倒也不是有什么深仇大恨，就是两代人在边界感、表达方式和生活习惯上经常对不上频，聊久了容易互相消耗。所以我平时回家的频率不算高，联系也多半停留在报个平安的层面。&lt;/p&gt;
+&lt;p&gt;但今天下午，她突然给我发了一条微信：「xx（我的小名），你明天能不能给我定几个台东野菜大包？我晚上吃，好像他下午关门很早，可能就是买到中午结束。」&lt;/p&gt;
+&lt;p&gt;看到这条消息的时候，我愣了几秒。那家包子铺我太熟了，上初高中的时候就开在我家附近，皮薄馅大，是那种很扎实的老味道。差不多 10 年前，店搬去了台东。我爸妈现在年纪大了，腿脚不太利索，平时极少往台东那片跑，更不可能专门为了几个包子折腾一趟。最近家里刚装修完，老两口天天在屋里搞卫生，估计是累着了，人一累，就容易惦记起以前吃惯的某一口东西。&lt;/p&gt;
+&lt;p&gt;让我心里动了一下的，倒不是包子本身，而是发消息的这个动作。我小时候其实算不上那种索取欲很强的小孩，很少缠着家里要这要那，但无论怎么说，当我还是小孩子的时候，我始终是那个被托着、理所当然接收照顾的人。直到今天收到这条小心翼翼的微信，我才很具体地意识到，位置真的倒过来了。现在轮到我妈在疲惫的时候，试探着向我求助。&lt;/p&gt;
+&lt;p&gt;按理说，帮父母买顿吃食听起来跟点个外卖差不多，动动手指就行。但真上手才发现，这事没那么顺手。一来是那家包子铺压根没上外卖平台，在青岛呆久了都知道，不少生意够好、只做街坊回头客的老店，根本不屑于去外卖软件里交抽成、卷评分；二来我人还在异地，既没法自己跑一趟，也没法托顺路的朋友捎带。&lt;/p&gt;
+&lt;p&gt;好在我对处理这种「标准流程之外」的事情一向不怵。先上大众点评翻出店铺信息，照着上面的电话打过去，响了半天没人接。我也没干等，直接拿那个手机号去搜微信，果然搜到了，立刻发了好友申请。没过几分钟，老板就通过了。&lt;/p&gt;
+&lt;p&gt;加上之后，我没一上来就公事公办地问能不能买，而是先跟老板寒暄了几句，顺带提了提以前店还在我家附近时我常去吃，现在爸妈年纪大了搬得远，刚收拾完屋子特别馋这一口。可能现在大家习惯了在软件里冷冰冰地下单，突然遇到这么一个从外地绕路找过来、诚诚恳恳聊天的老顾客，老板的反应比我想象中热情得多，听完挺感动的，当场就答应帮我这个忙。他先拍了张店里的菜单发过来，又很实在地提醒我，他们只做早午餐，过了中午 12 点很多馅儿就不全了，这会儿是下午，店里早就卖空了。&lt;/p&gt;
+&lt;p&gt;我把菜单转给爸妈，顺手拨了个电话过去，让他们挑自己想吃的口味。老两口商量了一阵，最后定了 10 个包子。我这边再转回微信，跟老板把品种和数量敲定，拜托他明天上午帮我留出 10 个刚出锅的，又提前约好了明早取货的跑腿。前前后后花了不到半小时，整件事就这么落定了。&lt;/p&gt;
+&lt;p&gt;很多时候，我们在生活里觉得一件事「办不成」，并不是它真的有多难，而是我们太习惯被平台和规则驯化了。软件里搜不到这家店，或者店里不支持配送，大多数人到这一步可能就放弃了，转头跟父母说「网上买不到，换一家吧」。但工具只能覆盖最标准化的那部分生活，一旦遇到一点非标的缝隙，比如一家不上外卖的老店，或者父母一个不太合时宜的念想，真正管用的还是最原始的办法：找到具体的人，说句实在话，把事情一件件对接清楚。&lt;/p&gt;
+&lt;p&gt;顺着这件事，我也重新看了一遍自己跟父母的关系。以前我总觉得，家人之间要么得三观契合、无话不谈，要么就只能保持礼貌的距离，不然相处起来太别扭。可现在我觉得，这种想法其实有点太理想化，甚至有点傲慢。两代人各自活了几十年，不兼容本来就是常态，非要强求彼此理解、在观念上达成一致，往往只会制造更多无意义的争吵。&lt;/p&gt;
+&lt;p&gt;成年之后对父母的责任，未必体现在每天嘘寒问暖，或者勉强自己去迎合他们的每一句话。更多时候，它就是一种很具体的兜底能力。平时各过各的，保持彼此舒服的边界；但当他们真的累了、搞不定了、开口向你伸手的时候，你能稳稳地接住，不抱怨、不敷衍，用你的效率和办法把这件事办漂亮。&lt;/p&gt;
+&lt;p&gt;明天上午，那 10 个刚出锅的野菜大包应该会准时送到他们手里，我能想象老两口拆开袋子时高兴的样子。当然，这不代表以后我跟我妈就不会再因为别的琐事起摩擦，大概率还是会的。不过没关系，关系里的别扭归别扭，能把热乎的包子准时送到他们手上，对我来说，这就够实在了。&lt;/p&gt;
+</content>
+    <category term="daily"/>
+  </entry>
+  <entry xml:lang="zh-CN">
+    <id>https://blog.solazy.me/20261214/</id>
+    <title>不承认，不代表不存在</title>
+    <link href="https://blog.solazy.me/20261214/" rel="alternate" type="text/html"/>
+    <published>2026-12-14T15:00:00+00:00</published>
+    <updated>2026-12-15T03:55:37.654407+00:00</updated>
+    <summary>今天通过我爸戒烟这个事儿来引出一个更值得探讨的话题</summary>
+    <content type="html" xml:base="https://blog.solazy.me/20261214/">&lt;p&gt;&lt;img src="https://bear-images.sfo2.cdn.digitaloceanspaces.com/sol/tsuyoshi-kozu-fk_2yoqn6kk-unsplash.webp" alt="tsuyoshi-kozu-Fk_2YOqn6Kk-unsplash" /&gt;&lt;/p&gt;
+&lt;p&gt;去年底写过一篇&lt;a href='https://blog.solazy.me/20251126/'&gt;《和母亲通电话 III》&lt;/a&gt;，聊的是我爸戒烟又失败的事。我妈好几次推开厨房门，里面早已烟雾缭绕，我爸手忙脚乱地把烟藏起来，可面对一屋子散不掉的烟味，他还是死鸭子嘴硬，咬死了说自己没抽。我妈被气得把剩下的戒烟贴全撕了，在电话里跟我抱怨了半天，那种无力感隔着听筒都能听出来，好像只要我爸不松口，她就真拿他一点办法没有。&lt;/p&gt;
+&lt;p&gt;当时我只把这当成老两口循环播放的家庭剧本，最近翻出来重新琢磨，反倒看出另一层意思。我爸之所以敢在证据确凿的情况下硬扛，潜意识里藏着一种特别普遍的错觉：只要我嘴上不承认，这件事就不算坐实。仿佛只要他不点头，那根烟就没抽过，戒烟失败这个现实就能被他硬生生按回去。&lt;/p&gt;
+&lt;p&gt;可真实生活又不是公堂审犯人，非得等当事人画押认罪才能结案。&lt;/p&gt;
+&lt;p&gt;绝大多数时候，一件事是不是事实，压根不取决于当事人的表态。厨房里的烟味摆在那里，我妈心里早就清清楚楚，旁观者也一目了然。她非要追着问、逼着我爸认错，并不是为了确认「你到底抽没抽」，而是咽不下那口气，想讨一个诚实的态度。但问题就在这里：一旦你掉进「必须让他亲口承认」的执念里，主动权反而拱手交到了对方手里。只要他一直装傻、一直否认，你就会被拖进无休止的举证和拉扯里，最后气得半死，还真觉得拿他没招。&lt;/p&gt;
+&lt;p&gt;这种逻辑在职场和日常社交里其实见得太多了。项目明显延期了，或者交上来的方案漏洞百出，当事人偏要兜着圈子找一堆客观理由，甚至反过来挑刺说需求没写清、排期太紧，就是不肯吐出那句「这块确实是我没做好」。朋友之间也是，明明已经敷衍得不加掩饰了，只要嘴上还挂着「我最近实在太忙了」「你误会我的意思了」，就好像能把肉眼可见的裂痕抹平。他们似乎真的相信，只要自己不认账，别人脑子里的判断就会跟着失效。&lt;/p&gt;
+&lt;p&gt;我一直觉得，这种想法最荒唐的地方，在于把「主观态度」和「客观后果」混为一谈了。打个不那么好听的比方：一个人如果得了癌症，他死活不去医院检查，也坚决不承认自己生了病，每天该吃吃该喝喝，逢人就说自己身体好得很。那癌细胞会因为他的否认就停下来吗？病情会因为他没在诊断书上签字，就不恶化、不发作了吗？当然不会。物理世界的因果从来不看人的脸色，更不会因为你嘴硬就网开一面。&lt;/p&gt;
+&lt;p&gt;所以很多时候，外界并不是需要靠你的承认来「认证」某个事实存不存在。事情已经发生了，大家心里也早就有了各自的账本。你承不承认，左右不了已经注定的结果，唯一能改变的，只是你在别人眼里的信用和分量。痛痛快快认下来，至少说明你具备面对现实的诚实，事情还有往下聊、去修补的余地；死扛着不认，别人也不会因此就觉得你是无辜的，只会顺手给你贴上一个「既不靠谱、又没担当」的标签，然后默默把你从值得信赖的名单里划掉。&lt;/p&gt;
+&lt;p&gt;想透了这层，我自己在处理类似的人和事时，确实省下了不少力气。前些年遇到那种睁眼说瞎话、或者明摆着把事做砸了却死不认账的人，我很容易上头，总想着把聊天记录翻出来、把时间线一条条捋清楚，非要按着对方的头让他承认「你就是错了」。现在我基本不干这种事了。我既不是法官，也不需要靠他的口供来给自己确权，花精力去撬开一个装睡者的嘴，实在太不划算。&lt;/p&gt;
+&lt;p&gt;事实在我这里已经成立了，这就足够支撑我做下一步决定。工作上该止损就止损，该收回权限就收回权限；生活里该降低预期就降低预期，该拉远距离就拉远距离。至于对方愿不愿意面对现实、肯不肯低头承认，那是他自己的课题。毕竟，捂着眼睛往前走的人，最后掉进坑里的时候，大地可不会替他讲理。&lt;/p&gt;
+</content>
+    <category term="daily"/>
+  </entry>
+</feed>

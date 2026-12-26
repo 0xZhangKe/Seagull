@@ -1,0 +1,11 @@
+{
+  "id": "5ce6939fecfa1fd447d960d6",
+  "title": "datasette-unsafe-root-for-all 0.1a0",
+  "summary": "Release: datasette-unsafe-root-for-all 0.1a0 A really simple Datasette plugin - here's the full implementation: from datasette import hookimpl @ hookimpl def actor_from_request (): return { \"id\" : \"root\" } I found myself wanting this for my local development servers - running this to get a root session for all requests is useful for testing new plugins: uvx…",
+  "content": "<p><strong>Release:</strong> <a href=\"https://github.com/datasette/datasette-unsafe-root-for-all/releases/tag/0.1a0\" target=\"_blank\" rel=\"noopener noreferrer\">datasette-unsafe-root-for-all 0.1a0</a></p>\n        <p>A really simple Datasette plugin - here&#x27;s the full implementation:</p>\n<pre><span>from</span> <span>datasette</span> <span>import</span> <span>hookimpl</span>\n\n<span>@<span>hookimpl</span></span>\n<span>def</span> <span>actor_from_request</span>():\n    <span>return</span> {<span>&quot;id&quot;</span>: <span>&quot;root&quot;</span>}</pre>\n\n<p>I found myself wanting this for my local development servers - running this to get a root session for all requests is useful for testing new plugins:</p>\n<pre><code>uvx --with datasette-unsafe-root-for-all datasette --root\n</code></pre>\n    \n    \n        <p>Tags: <a href=\"https://simonwillison.net/tags/datasette\" target=\"_blank\" rel=\"noopener noreferrer\">datasette</a>, <a href=\"https://simonwillison.net/tags/uv\" target=\"_blank\" rel=\"noopener noreferrer\">uv</a></p>",
+  "image": null,
+  "publishedAt": "2026-12-18T15:33:37Z",
+  "sourceId": "052434531db837d6",
+  "sourceTitle": "Simon Willison's Weblog",
+  "link": "https://simonwillison.net/2026/Dec/18/datasette-unsafe-root-for-all/"
+}

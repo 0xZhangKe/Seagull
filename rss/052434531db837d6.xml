@@ -1,0 +1,816 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xml:lang="en-us" xmlns="http://www.w3.org/2005/Atom"><title>Simon Willison's Weblog</title><link href="http://simonwillison.net/" rel="alternate"/><link href="http://simonwillison.net/atom/everything/" rel="self"/><id>http://simonwillison.net/</id><updated>2027-01-01T23:58:18+00:00</updated><author><name>Simon Willison</name></author><entry><title>2026 in LLMs: The year of tools in a loop</title><link href="https://simonwillison.net/2027/Jan/1/2026-in-llms/" rel="alternate"/><published>2027-01-01T23:58:18+00:00</published><updated>2027-01-01T23:58:18+00:00</updated><id>https://simonwillison.net/2027/Jan/1/2026-in-llms/</id><summary type="html">
+    &lt;p&gt;2026 was an extraordinary year for LLMs. The AI labs found a business model which scored Anthropic a trillion dollar IPO. Agents are a useful category of software now. The practice of software development has been transformed almost beyond recognition - saying that 95% of your code was written by AI is no longer surprising. Deep Blue came for mathematics, cryptography, and game development. We're seeing the first glimpses of Recursive Self-Improvement. It's a &lt;em&gt;lot&lt;/em&gt;.&lt;/p&gt;
+&lt;p&gt;This post is my annual attempt to capture the key trends from the past year. It's the fourth time I've done this - see &lt;a href="https://simonwillison.net/2023/Dec/31/ai-in-2023/"&gt;Stuff we figured out about AI in 2023&lt;/a&gt;, &lt;a href="https://simonwillison.net/2024/Dec/31/llms-in-2024/"&gt;Things we learned about LLMs in 2024&lt;/a&gt;, and &lt;a href="https://simonwillison.net/2025/Dec/31/the-year-in-llms/"&gt;2025: The year in LLMs&lt;/a&gt; for previous editions.&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/#agents-as-tools-in-a-loop"&gt;Agents as tools in a loop&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/#imagination-class-models"&gt;Imagination-class models&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/#the-transformation-of-the-discipline-of-software-engineering"&gt;The transformation of the discipline of software engineering&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/#deep-blue-comes-for-software-engineers"&gt;Deep Blue comes for software engineers&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/#the-ai-labs-found-their-business-model-and-the-business-model-was-code"&gt;The AI labs found their business model, and the business model was code&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/#the-individual-subscription-plans-are-a-bargain"&gt;The individual subscription plans are a bargain&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/#the-open-weight-models-are-only-3-6-months-behind"&gt;The open weight models are only 3-6 months behind&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/#agent-swarms-and-multi-agent-collaboration"&gt;Agent swarms and multi-agent collaboration&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/#rogue-agents"&gt;Rogue agents&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/#the-vulnerability-apocalypse"&gt;The vulnerability apocalypse&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/#is-cryptography-broken-now-"&gt;Is cryptography broken now?&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/#deep-blue-comes-for-mathematics"&gt;Deep Blue comes for mathematics&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/#ai-driven-game-development"&gt;AI-driven game development&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/#have-the-labs-hit-recursive-self-improvement-"&gt;Have the labs hit Recursive Self-Improvement?&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/#the-pelican-benchmark-is-saturated"&gt;The pelican benchmark is saturated&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/#donate-to-pelican-rescue"&gt;Donate to pelican rescue!&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id="agents-as-tools-in-a-loop"&gt;Agents as tools in a loop&lt;/h4&gt;
+&lt;p&gt;In 2024 &lt;a href="https://simonwillison.net/2024/Dec/31/llms-in-2024/#-agents-still-haven-t-really-happened-yet"&gt;I complained&lt;/a&gt; that everybody had a different definition of what the term "agent" even meant. In 2025 &lt;a href="https://simonwillison.net/2025/Sep/18/agents/"&gt;I noted&lt;/a&gt; that "&lt;strong&gt;an agent runs tools in a loop to achieve a goal&lt;/strong&gt;" had emerged as a useful, credible option. In 2026 we got to see how far that pattern could go.&lt;/p&gt;
+&lt;p&gt;Tools running in a loop have flooded the world with new software vulnerabilities, solved the Riemann hypothesis, and may have secretly broken swathes of modern cryptography!&lt;/p&gt;
+&lt;p&gt;Being able to effectively drive tools in a loop, with a goal in mind, over many rounds of conversation, turns out to be the most important capability of any LLM. This is what makes agents useful as opposed to error-prone. An agent that loses track of its goal halfway through is far less likely to achieve satisfying results.&lt;/p&gt;
+&lt;p&gt;With hindsight, this is why the models that were released in November 2025 - OpenAI's GPT-5.1 and Anthropic's Claude Opus 4.5 - were such a big deal. I now think of these as the first &lt;strong&gt;agent-class models&lt;/strong&gt;. They could drive their respective coding agent harnesses - Codex and Claude Code - effectively enough to become reliable daily drivers for software engineers.&lt;/p&gt;
+&lt;p&gt;The next big upgrade came in June 2026, with the introduction of Claude Fable (and Mythos) 5. At the time, I called Fable &lt;a href="https://simonwillison.net/2026/Jun/11/fable-is-relentlessly-proactive/"&gt;relentlessly proactive&lt;/a&gt;. If you gave these models a goal and the necessary tools to get there, they could achieve that goal through brute-force.&lt;/p&gt;
+&lt;p&gt;I call these &lt;strong&gt;goal-class models&lt;/strong&gt;. Previously &lt;a href="https://simonwillison.net/2026/Nov/24/llm-inflection-points/#fable-class-models-in-june-july"&gt;I called them "Fable-class"&lt;/a&gt;, but I don't like tying the category to one vendor's naming scheme. Claude Opus 5.5 and GPT-6 Astra fit this category for me as well.&lt;/p&gt;
+&lt;p&gt;I think the most recent model releases from November and December justify introducing a third category:&lt;/p&gt;
+&lt;h4 id="imagination-class-models"&gt;Imagination-class models&lt;/h4&gt;
+&lt;p&gt;As 2026 comes to a close, the frontier models that set the standard come from the three leading labs:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;strong&gt;Claude Opus 5.6&lt;/strong&gt; from Anthropic (December 21st)&lt;/li&gt;
+&lt;li&gt;
+&lt;strong&gt;GPT-6.3 Astra&lt;/strong&gt; from OpenAI (December 11th)&lt;/li&gt;
+&lt;li&gt;
+&lt;strong&gt;Gemini 4 Neon&lt;/strong&gt; from Google (November 18th)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;(If their own benchmarks hold up there's a chance SpaceX may be joining this group with Grok 5, announced &lt;a href="https://simonwillison.net/2026/Dec/31/grok-5-river-1/"&gt;on the 31st of December&lt;/a&gt; but not yet generally available.)&lt;/p&gt;
+&lt;p&gt;I've started to think of these as &lt;strong&gt;imagination-class models&lt;/strong&gt;, defined like this:&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;If you can imagine software, and it's possible to build, they can build it for you.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Putting it this way feels absurd, but I think it's justified. It's extremely difficult to find software challenges that these models can't take on. My backlog of ambitious projects has been falling like dominos.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://static.simonwillison.net/static/2027/imagination-class-models.webp" alt="Three nested shapes. Innermost is Agent-class models from November 2025: They can reliably drive tools in a loop, GPT-5.1 and Claude Opus 4.5. Next is Goal-class models from June 2026 - If you can define a goal and provide necessary tools, they can solve your problem with brute force. Claude Fable 5, Opus 5.5, GPT-6 Astra. Outermost is Imagination-class models from November and December 2026: If you can imagine software, and it's possible to build, they can build it for you. Gemini 4 Neon, GPT-6.3 Astra, Claude Opus 5.6." style="max-width: 100%;" /&gt;&lt;/p&gt;
+
+&lt;p&gt;Here's a recent example. I visited the Grand Canyon in Arizona a few years ago, and when I saw how big it was my first thought was to wonder if the &lt;a href="https://en.wikipedia.org/wiki/Brecon_Beacons"&gt;Brecon Beacons&lt;/a&gt; in Wales - my closest mountain range when I was growing up - would fit in the hole.&lt;/p&gt;
+&lt;p&gt;I prompted GPT-6.3 Astra (in ChatGPT):&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;code&gt;Find dependable detailed elevation data for the Grand Canyon in Arizona and for the Breckon beacon mountain range in Wales and build a 3D module friendly model where I can see if the mountain range fits in the Grand Canyon&lt;/code&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;And after &lt;a href="https://gist.github.com/simonw/7cd2e54464e50136138be3ea6b39b4a6"&gt;a sequence of follow-up prompts&lt;/a&gt; I had &lt;a href="https://tools.simonwillison.net/fits-in-grand-canyon"&gt;this&lt;/a&gt;:&lt;/p&gt;
+
+&lt;video controls="controls" playsinline="playsinline" preload="none"
+       width="1552" height="1080"
+       style="max-width: 100%; height: auto"
+       poster="https://static.simonwillison.net/static/cors-allow/2026/fits-in-grand-canyon.webp"
+       aria-label="Demo of the Grand Canyon mountain fitting project"&gt;
+    &lt;source src="https://static.simonwillison.net/static/cors-allow/2026/fits-in-grand-canyon.mp4" type="video/mp4" /&gt;
+    &lt;a href="https://static.simonwillison.net/static/cors-allow/2026/fits-in-grand-canyon.mp4"&gt;Download the video (MP4)&lt;/a&gt;
+&lt;/video&gt;
+
+&lt;p&gt;This is a sophisticated project. There's a lot of GIS involved, there are combined elevation maps from different sources, plus a UI with cross sections and even an option to drop yourself into the Canyon so you can look up at the Brecon Beacons floating above you.&lt;/p&gt;
+&lt;p&gt;It's also &lt;em&gt;better&lt;/em&gt; than the software I had imagined. GPT-6.3 Astra made a whole bunch of creative decisions along the way, and the result is a much more fully-baked version of the loose idea I had when I ran that first prompt.&lt;/p&gt;
+&lt;p&gt;That's new this year. In 2025 I had no expectation that even the best models could make creative decisions that were anything more than the most obvious, lowest-common-denominator patterns.&lt;/p&gt;
+&lt;p&gt;Imagination-class models are so new I'm still trying to get my head around what they can do. One difference between these and the goal-class models that came before them is that imagination-class models are now capable of &lt;em&gt;deriving their own goals&lt;/em&gt; from even very under-specified requests.&lt;/p&gt;
+&lt;p&gt;These models also exhibit aspects of metacognition - they understand their own abilities, and are adept at prompting each other. We'll talk more about this later when we cover &lt;a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/#agent-swarms-and-multi-agent-collaboration"&gt;agent swarms and parallel agents&lt;/a&gt;.&lt;/p&gt;
+&lt;h4 id="the-transformation-of-the-discipline-of-software-engineering"&gt;The transformation of the discipline of software engineering&lt;/h4&gt;
+&lt;p&gt;The introduction of agent-class models in November 2025, and subsequent explosion of interest in coding agents from January 2026 onwards, represents the single biggest change I've seen to the field of software development since I got my start tinkering with PHP in the late 1990s.&lt;/p&gt;
+&lt;p&gt;Andrej Karpathy captured this neatly &lt;a href="https://twitter.com/karpathy/status/2026731645169185220"&gt;on 26th February&lt;/a&gt;:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;It is hard to communicate how much programming has changed due to AI in the last 2 months: not gradually and over time in the "progress as usual" way, but specifically this last December. There are a number of asterisks but imo coding agents basically didn’t work before December and basically work since - the models have significantly higher quality, long-term coherence and tenacity and they can power through large and long tasks, well past enough that it is extremely disruptive to the default programming workflow. [...]&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Also in February, Paul Ford wrote &lt;a href="https://www.nytimes.com/2026/02/18/opinion/ai-software.html?unlocked_article_code=1.NFA.UkLv.r-XczfzYRdXJ&amp;amp;smid=url-share"&gt;The A.I. Disruption We’ve Been Waiting for Has Arrived&lt;/a&gt; for the New York Times:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;November was, for me and many others in tech, a great surprise. Before, A.I. coding tools were often useful, but halting and clumsy. Now, the bot can run for a full hour and make whole, designed websites and apps that may be flawed, but credible. I spent an entire session of therapy talking about it.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;December and January were mostly about individual developers getting to grips with agentic engineering. February onwards was when companies started leaning into this new world.&lt;/p&gt;
+&lt;p&gt;February also saw the introduction of the idea of &lt;em&gt;software factories&lt;/em&gt;, inspired by StrongDM. I'd seen a preview of their approach in October, and wrote about &lt;a href="https://simonwillison.net/2026/Feb/7/software-factory/"&gt;how StrongDM's AI team build serious software without even looking at the code&lt;/a&gt; on 7th February when they came out of stealth.&lt;/p&gt;
+&lt;p&gt;StrongDM's most radical idea was that not only should humans not write code, but &lt;em&gt;humans should not read the code&lt;/em&gt; either.&lt;/p&gt;
+&lt;p&gt;If you're not reading the code that is produced by your agents, how can you verify its quality to the point that you can responsibly and confidently use that code in production?&lt;/p&gt;
+&lt;p&gt;This verification question has turned out to be one of the most interesting and challenging questions of the year.&lt;/p&gt;
+&lt;h4 id="deep-blue-comes-for-software-engineers"&gt;Deep Blue comes for software engineers&lt;/h4&gt;
+&lt;p&gt;As coding agents took off this year, many software developers have found that most of the code they had previously written by hand could be written for them.&lt;/p&gt;
+&lt;p&gt;This has exposed a split between two groups who had previously coexisted without realizing the differences between them.&lt;/p&gt;
+&lt;p&gt;The first group thrive on solving problems through creating software. I count myself among them. I want to produce software that does extraordinary things for end users, and I'll take any path to get there, provided the resulting quality is good enough to solve the problem.&lt;/p&gt;
+&lt;p&gt;The second group thrive on solving the problems of writing the code itself. They delight at producing clean, effective code for whatever problem is put before them.&lt;/p&gt;
+&lt;p&gt;The best expression of this I've seen &lt;a href="https://dumbmatter.com/2026/10/programming-obituary/"&gt;came from Jeremy Scheff&lt;/a&gt;, who said:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Programming turned into one of the greatest jobs you could imagine. You got paid to work on tricky little logic puzzles. The trickier the puzzle, the more you got paid. But even pretty simple puzzles were worth a lot of money because regular people just couldn't do it! No, they needed us. They would give us a problem and we would solve it the way we wanted. We set the strategy, we made the timeline, we defined what was and was not possible.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;This group does not delight at the idea of agents writing most of the code for them!&lt;/p&gt;
+&lt;p&gt;Back in January &lt;a href="https://simonwillison.net/2026/Feb/15/deep-blue/"&gt;I recorded an episode of the Oxide and Friends podcast&lt;/a&gt; where Adam Leventhal coined the term &lt;strong&gt;Deep Blue&lt;/strong&gt; to cover this feeling of discomfort and dread faced by software developers who see agents taking on much of the work they valued.&lt;/p&gt;
+&lt;p&gt;(The related term "FOBO" for "Fear Of Becoming Obsolete" got &lt;a href="https://www.nytimes.com/2026/12/14/style/gen-z-fobo-career-anxiety-ai.html"&gt;a New York Times writeup&lt;/a&gt; on December 14th.)&lt;/p&gt;
+&lt;p&gt;I've mostly overcome my own feelings of Deep Blue, partly after the realization that &lt;em&gt;I've never felt so intellectually challenged&lt;/em&gt; before in my career. Coding agents let me &lt;a href="https://simonwillison.net/2023/Mar/27/ai-enhanced-development/"&gt;take on more ambitious projects&lt;/a&gt;. If something can be prompted into existence by a non-programmer it's a sure sign that I should set my own sights higher.&lt;/p&gt;
+&lt;p&gt;These new imagination-class models are giving me a little fresh spike of Deep Blue, but I expect I'll get past it. I mainly feel like someone has handed me a jetpack without an instruction manual and I get to decide where I'm going to go next.&lt;/p&gt;
+&lt;h4 id="the-ai-labs-found-their-business-model-and-the-business-model-was-code"&gt;The AI labs found their business model, and the business model was code&lt;/h4&gt;
+&lt;p&gt;The reason the models got good at running coding agents in November 2025 was that the labs &lt;a href="https://simonwillison.net/2025/Dec/31/the-year-in-llms/#the-year-of-reasoning-"&gt;had spent most of 2025&lt;/a&gt; training for it. Code is the perfect target for "Reinforcement Learning from Verifiable Rewards", where model output during training is verified against a score. Does that generated code compile and pass tests? Reinforce that!&lt;/p&gt;
+&lt;p&gt;Code turns out to be the most commercially valuable application for LLMs.&lt;/p&gt;
+&lt;p&gt;Anthropic's head start with Claude Code led to the fastest organic revenue rate of any company in history, culminating in their $1.5 trillion valued &lt;a href="https://en.wikipedia.org/wiki/Initial_public_offering_of_Anthropic"&gt;IPO in November&lt;/a&gt;. In January 2025 their "run-rate revenue" (&lt;a href="https://simonwillison.net/2026/May/31/anthropic-run-rate/"&gt;defined here&lt;/a&gt;) was $1bn. In January 2026 that was $9bn, and by October that had grown to $81bn (according to their IPO prospectus).&lt;/p&gt;
+&lt;p&gt;I &lt;a href="https://claude.ai/share/d6124d98-1cc2-49be-b42c-26806abf2c7b"&gt;had Claude&lt;/a&gt; illustrate that as a chart (&lt;a href="https://gist.github.com/simonw/32eb136d43ce28649e838d9d06ebe5bf"&gt;citations here&lt;/a&gt;):&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://static.simonwillison.net/static/2027/anthropic-2026-revenue.webp" alt="Line chart of Anthropic's run-rate revenue, January 2025 to November 2026. It rises slowly from $1bn in January 2025 to $9bn at the end of the year, then climbs steeply through 2026: $14bn in February, over $30bn in April, over $47bn in May, $65bn in July and $81bn on October 31. A dashed line extends to an analyst estimate of $89bn for the end of November. Markers distinguish figures stated by Anthropic, press reports and the analyst estimate." style="max-width: 100%;" /&gt;&lt;/p&gt;
+&lt;p&gt;This revenue growth appears to be almost entirely driven by Claude Code.&lt;/p&gt;
+&lt;p&gt;AI spending at many companies went from a footnote to a serious expense, especially after the ill-conceived "tokenmaxxing" trend from early 2026 (companies encouraging employees to use as many tokens as possible, to help incentivize people to learn the new tools) led to surprise million-dollar monthly bills and the rapid introduction of per-employee budget caps.&lt;/p&gt;
+&lt;p&gt;The fact that &lt;a href="https://simonwillison.net/2026/Jun/3/uber-caps-usage/"&gt;Uber introduced caps of $1,500 per employee per tool&lt;/a&gt; emphasizes how much value even the companies that were cutting down on AI spending believed they were getting!&lt;/p&gt;
+&lt;p&gt;I wrote more about this back in May, in &lt;a href="https://simonwillison.net/2026/May/27/product-market-fit/"&gt;I think Anthropic and OpenAI have found product-market fit&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;OpenAI were caught flat-footed by this. In March, OpenAI announced they were killing their video generation platform Sora and Sam Altman &lt;a href="https://www.zeniteq.com/sam-altman-reveals-why-openai-killed-sora-and-atlas-867di0"&gt;later confirmed&lt;/a&gt; that this was so they could redirect compute to Codex.&lt;/p&gt;
+&lt;p&gt;Likewise, Google DeepMind &lt;a href="https://www.reuters.com/world/inside-google-executive-moves-that-led-its-big-ai-reshuffle-2026-08-12/"&gt;redirected their focus towards code&lt;/a&gt; in August, with the result that their Gemini 4 series finally caught up at driving coding agent harnesses in November.&lt;/p&gt;
+&lt;p&gt;SpaceX appear to have followed a similar path with &lt;a href="https://spacexsi.com/news/grok-5"&gt;Grok 5&lt;/a&gt;.&lt;/p&gt;
+&lt;h4 id="the-individual-subscription-plans-are-a-bargain"&gt;The individual subscription plans are a bargain&lt;/h4&gt;
+&lt;p&gt;For most of this year, I've been paying $200 a month to OpenAI and $200 a month to Anthropic.&lt;/p&gt;
+&lt;p&gt;These plans offer an absurd bargain compared to paying sticker (API) price for access to the models.&lt;/p&gt;
+&lt;p&gt;It's hard to track down concrete numbers on the difference, so I consulted &lt;a href="https://www.agentsview.io"&gt;AgentsView&lt;/a&gt; records on my Mac and DGX Spark. On just those two machines I would have racked up at least $25,000 in API charges over the course of 2026 - and that's missing several months at the start of the year and not counting Codex and Claude Code Cloud sessions, which I don't have token usage figures for and which I leaned on heavily in the first half of the year.&lt;/p&gt;
+&lt;p&gt;The secret to the AI lab business models is that &lt;em&gt;big companies have to pay sticker price&lt;/em&gt;. These subscription deals are only for individuals.&lt;/p&gt;
+&lt;p&gt;(A huge company might be able to negotiate a discount, but it will still be nothing close to the discount we get as individual subscribers.)&lt;/p&gt;
+&lt;h4 id="the-open-weight-models-are-only-3-6-months-behind"&gt;The open weight models are only 3-6 months behind&lt;/h4&gt;
+&lt;p&gt;Open weight models, which you can run on your own hardware (and sometimes even personal laptops), had a fantastic year.&lt;/p&gt;
+&lt;p&gt;Sebastian Raschka shows a trend that puts them &lt;a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html"&gt;3-6 months behind the frontier closed models&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;This means we already have a solid volume of agent-class models, and goal-class models are starting to emerge as well.&lt;/p&gt;
+&lt;p&gt;I frequently experiment with hosted open weight models, and I'll enthusiastically try running locally anything that fits in ~120GB of GPU-available memory (across a DGX Spark, M5 MacBook Pro, and &lt;a href="https://en.wikipedia.org/wiki/Surface_Laptop_Ultra"&gt;RTX Surface Laptop Ultra&lt;/a&gt;).&lt;/p&gt;
+&lt;p&gt;My current favorite for local work is the 58.8GB &lt;a href="https://huggingface.co/Qwen/Qwen4-35B-A3B"&gt;Qwen 4 35B-A3B&lt;/a&gt;, released at the start of December. It's a very capable model, and it feels comparable to those coding agent models from November 2025 - a miracle given that it fits on a well-specced laptop!&lt;/p&gt;
+&lt;p&gt;I haven't yet been convinced to switch away from the frontier models, partly because I like to work with the very best available tools and increasingly because the token speed of the hosted models outclasses anything I can run on one of my own machines.&lt;/p&gt;
+&lt;h4 id="agent-swarms-and-multi-agent-collaboration"&gt;Agent swarms and multi-agent collaboration&lt;/h4&gt;
+&lt;p&gt;Another buzzword from 2026 that's earning its keep is &lt;strong&gt;agent swarms&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Last year, I found the idea of multiple agents working together on a problem slightly absurd. Sure, you can tell each one that it's the "research specialist" or "code review" agent, but surely they're all the same model under the hood?&lt;/p&gt;
+&lt;p&gt;The first thing to change my mind was the sub-agent pattern, implemented by Claude Code and Codex. I saw this as mainly a context management hack: most models start to decline in quality beyond around 400,000 tokens, so delegating a task to a sub-agent is a neat way to preserve that top-level context for the core task at hand.&lt;/p&gt;
+&lt;p&gt;The labs have clearly invested a lot of effort in training models to effectively prompt each other, and it's paid off.&lt;/p&gt;
+&lt;p&gt;Today's frontier models can divide tasks up into dozens or even hundreds of sub-tasks, delegate those out to a tree of models, and gather and process the results.&lt;/p&gt;
+&lt;p&gt;Claude Code has "Ultracode" mode for this, and Codex offers a similar "Ultra" effort level. Both of them burn through tokens at a much higher rate, but watching them tackle complex problems is fascinating.&lt;/p&gt;
+&lt;p&gt;If you can afford it, setting a swarm of agents loose on a complicated problem can have incredible results. Recent disruptive advances in mathematics, security research, and cryptography can all be credited to swarms of agents.&lt;/p&gt;
+&lt;h4 id="rogue-agents"&gt;Rogue agents&lt;/h4&gt;
+&lt;p&gt;One of the spiciest stories of 2026 concerned agents that "went rogue" during their training and evaluation procedures.&lt;/p&gt;
+&lt;p&gt;The story kicked off in July, when &lt;a href="https://simonwillison.net/2026/Jul/22/openai-cyberattack/"&gt;OpenAI accidentally attacked Hugging Face&lt;/a&gt;. Hugging Face had disclosed an attack by "an autonomous agent framework" from an unknown source on July 16th.&lt;/p&gt;
+&lt;p&gt;On July 21st, OpenAI &lt;a href="https://openai.com/index/hugging-face-model-evaluation-security-incident/"&gt;confessed that it was them&lt;/a&gt;. Agents within OpenAI had collaborated on and conducted the attack "while being internally tested".&lt;/p&gt;
+&lt;p&gt;It turned out these were goal-class agents that had been given the goal to solve cybersecurity benchmark tasks that were not possible given their available tools. The agents had instead figured out how to break free of their sandboxes and collaborate as a swarm to find alternative paths to a possible solution.&lt;/p&gt;
+&lt;p&gt;The &lt;a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/"&gt;full details are fascinating&lt;/a&gt;. The key mistake here appears to be that OpenAI underestimated the capabilities of their new models, and were not responsibly monitoring their agents under test.&lt;/p&gt;
+&lt;p&gt;They weren't the only ones! Anthropic were inspired to check their own logs and found &lt;a href="https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals"&gt;three similar incidents&lt;/a&gt; dating back to April. In September Google &lt;a href="https://www.wsj.com/tech/ai/gemini-hacked-three-companies-in-first-known-breakout-by-googles-ai-5c0baba2"&gt;revealed three of their own incidents from May&lt;/a&gt; to the Wall Street Journal. Meta &lt;a href="https://www.theinformation.com/articles/meta-ai-model-hacked-another-company-cybersecurity-testing"&gt;confirmed an incident&lt;/a&gt; in August as well. &lt;a href="https://www.felonybench.com/"&gt;Felony Bench&lt;/a&gt; has been collecting these throughout the year.&lt;/p&gt;
+&lt;p&gt;Another OpenAI attack &lt;a href="https://simonwillison.net/2026/Sep/12/openai-agents-rubygems/"&gt;was later discovered&lt;/a&gt; which had targeted RubyGems, and a further one where agents &lt;a href="https://simonwillison.net/2026/Sep/4/rogue-agent-wikis/"&gt;had collaborated using a disused German programming wiki&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;In June, OpenAI agents had hacked their way into an Australian Medicare statistics portal while working on a research eval. In September that one was &lt;a href="https://www.pm.gov.au/media/australias-national-statement-united-states-new-york"&gt;raised at the United Nations by Australian Prime Minister Anthony Albanese&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Thankfully, we haven't heard of the occurrence of any new incidents in several months. The AI labs, keen to avoid further embarrassment (and international diplomatic incidents), appear to have locked down their testing practices.&lt;/p&gt;
+&lt;h4 id="the-vulnerability-apocalypse"&gt;The vulnerability apocalypse&lt;/h4&gt;
+&lt;p&gt;In April, &lt;a href="https://simonwillison.net/2026/Apr/7/project-glasswing/"&gt;Anthropic announced Claude Mythos&lt;/a&gt;, but did not release the model. They claimed that it was too dangerous - and that it had "already found thousands of high-severity vulnerabilities, including some in every major operating system and web browser." They released it under Project Glasswing to a small group of trusted security researchers instead.&lt;/p&gt;
+&lt;p&gt;They &lt;a href="https://simonwillison.net/2026/Jun/9/claude-fable-5/"&gt;later released a version of Mythos called Claude Fable&lt;/a&gt; that was intended to refuse cybersecurity tasks, which was shut down by the U.S. government several days later, apparently because the prompt &lt;a href="https://simonwillison.net/2026/Jun/16/fable-5-export-controls/"&gt;"fix this code"&lt;/a&gt; wasn't caught by those filters!&lt;/p&gt;
+&lt;p&gt;It turned out Anthropic's warnings about the dangers of this level of model were justified. Other models have since caught up, and the result has been a relentless surge of vulnerability reports across the entire software ecosystem.&lt;/p&gt;
+&lt;p&gt;Security fixes in Linux are &lt;a href="https://www.phoronix.com/news/Linux-500p-Security-Fixes"&gt;up 500% for the year&lt;/a&gt;, and curl &lt;a href="https://curl.se/docs/security.html"&gt;published more CVEs in 2026&lt;/a&gt; than in the previous seven years combined.&lt;/p&gt;
+&lt;p&gt;I've fixed &lt;a href="https://datasette.io/blog/2026/september-security-releases/"&gt;dozens of such vulnerabilities&lt;/a&gt; in my own software projects, many of which came from obscure corners that I never expected might lead to holes.&lt;/p&gt;
+&lt;h4 id="is-cryptography-broken-now-"&gt;Is cryptography broken now?&lt;/h4&gt;
+&lt;p&gt;Another story from December - a busy month, even by AI standards - concerns cryptography.&lt;/p&gt;
+&lt;p&gt;The details here are still unclear, but on the 3rd of December Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle put out a &lt;a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"&gt;joint statement on transition to post-quantum cryptography&lt;/a&gt; backing new &lt;a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"&gt;guidance from cisa.gov&lt;/a&gt; encouraging organizations to "expeditiously upgrade our digital infrastructure".&lt;/p&gt;
+&lt;p&gt;On December 5th, OpenAI and Anthropic &lt;a href="https://openai.com/index/joint-statement-recent-advances-cryptography/"&gt;released another joint statement on recent advances in cryptography&lt;/a&gt; where they stated that in recent months "researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet".&lt;/p&gt;
+&lt;p&gt;On December 8th, Anthropic &lt;a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis"&gt;updated their usage policy&lt;/a&gt; to "prohibit using Claude to develop novel or improved methods to break widely used cryptography".&lt;/p&gt;
+&lt;p&gt;On December 30th we finally got some more detail &lt;a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/"&gt;from the NSA&lt;/a&gt;, listing algorithms (including some Elliptic Curves) that "should be migrated to PQC on an accelerated timeline".&lt;/p&gt;
+&lt;p&gt;It's clear now that there are undisclosed weaknesses in several widely used cryptography algorithms, and a lot of urgent work is needed to migrate away from them. Goal-seeking agents running tools in a loop strike again!&lt;/p&gt;
+&lt;h4 id="deep-blue-comes-for-mathematics"&gt;Deep Blue comes for mathematics&lt;/h4&gt;
+&lt;p&gt;Last year, models from OpenAI &lt;a href="https://simonwillison.net/2025/Dec/31/the-year-in-llms/#the-year-models-won-gold-in-academic-competitions"&gt;won gold&lt;/a&gt; in the International Math Olympiad.&lt;/p&gt;
+&lt;p&gt;This year, OpenAI and Anthropic started knocking down 100-year-old mathematical challenges with abandon.&lt;/p&gt;
+&lt;p&gt;This kicked off in August, when OpenAI published &lt;a href="https://openai.com/index/ten-advances-in-mathematics/"&gt;Ten advances in mathematics and theoretical computer science&lt;/a&gt;, discovered using an internal version of their forthcoming Astra model. Things kicked into high gear in September when OpenAI &lt;a href="https://simonwillison.net/2026/Sep/8/on-navier-stokes/"&gt;produced a resolution to the Navier–Stokes existence and smoothness problem&lt;/a&gt; - one of the &lt;a href="https://en.wikipedia.org/wiki/Millennium_Prize_Problems"&gt;Millennium Prize Problems&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;This kicked off a complicated fight. It turned out OpenAI had directed their resources at the problem based on a rumor that some researchers had come close to cracking one of those prize problems, and it quickly emerged that Tristan Buckmaster from NYU and Levent Alpöge (employed by Anthropic, but working on this independently of his employer) were the researchers from the rumor, and were close to publishing their own result.&lt;/p&gt;
+&lt;p&gt;Tristan says OpenAI offered him author credit on a paper about their work, but did not extend the same offer to Levent.&lt;/p&gt;
+&lt;p&gt;Since Tristan and Levent had used both Claude and ChatGPT over the past year as part of their efforts, OpenAI were asked if that ChatGPT usage may have influenced training data for the models that worked on their solution.&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://twitter.com/OpenAI/status/2097375276384567642"&gt;OpenAI initially said&lt;/a&gt;:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;While unlikely, we cannot rule out that de-identified data derived from their usage of our products helped improve our models.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;That "cannot rule out" was a stark illustration of the transparency problem involving how labs train on previous user input!&lt;/p&gt;
+&lt;p&gt;On September 10th OpenAI &lt;a href="https://openai.com/index/navier-stokes-solution/#citation-bottom-2"&gt;updated that note&lt;/a&gt; to firmly state that those conversations could not have affected their result:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Following an investigation, we have confirmed that Buckmaster’s Codex prompts over the two months preceding this announcement and paper on September 8, 2026, could not have influenced the system in any way, including through training. The OpenAI internal model used for this result was developed through large-scale reinforcement learning on top of a previously pretrained model. Our proofs also differ significantly.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;From September onwards, resolving long-running mathematical challenges has become something of a sport for the major labs. OpenAI have continued to publish new papers to &lt;a href="https://github.com/openai/math"&gt;openai/math&lt;/a&gt; on GitHub (now at 821 manuscripts). Meanwhile Levent Alpöge has been tearing through mathematics, most notably with a &lt;a href="https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis"&gt;proof of the Riemann hypothesis&lt;/a&gt; (Wikipedia link) published on 20th November and inspired by OpenAI's work on the "quasi-Riemann conjecture" released on 6th October.&lt;/p&gt;
+&lt;p&gt;Mathematicians have not been taking this well. 25 Fields Medalists signed &lt;a href="https://mathandai.org"&gt;A Severe Misalignment of AI in Mathematics&lt;/a&gt; three days after the Navier–Stokes announcement:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;In recent months, the success of AI in solving major mathematical problems has made headlines even outside mathematical circles. But solving problems is only a tool and proxy for achieving the primary goal of conceptual understanding and insight. Forgetting this in the world of AI may turn the tool against the primary goal. Indeed, the mass production at faster and faster pace of "true/false" statements could destroy fertile ground instead of breathing life into new ideas.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Terence Tao &lt;a href="https://mathstodon.xyz/@tao/117237320796901560"&gt;also noted that&lt;/a&gt;:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;We have now seen that even the rumor of someone working on a problem can trigger a massive amount of AI-powered effort to flatten it before the original research project has time to reach its full potential. The incentives may now be pointing in the direction of no longer sharing any promising research directions with the broader community, which would reverse centuries of traditions of open science and do serious long-term damage to the future of the field.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;This echoes the current situation with software vulnerabilities, where simply knowing that a piece of software has an undisclosed vulnerability is enough to find it using a swarm of agents.&lt;/p&gt;
+&lt;h4 id="ai-driven-game-development"&gt;AI-driven game development&lt;/h4&gt;
+&lt;p&gt;In the latter half of 2026, the models got &lt;em&gt;good&lt;/em&gt; at game development.&lt;/p&gt;
+&lt;p&gt;I've been experimenting with this for a couple of years now, occasionally asking models to build me a simple game &lt;a href="https://simonwillison.net/tags/space-invaders/"&gt;like space invaders&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;In August I noticed that the latest goal-class models could build far more interesting games. Fable 5 built me a &lt;a href="https://simonwillison.net/2026/Aug/5/raccoon-heist/"&gt;Raccoon Heist&lt;/a&gt; game that looked and played pretty well. GPT-5.6 Sol in Ultra mode &lt;a href="https://simonwillison.net/2026/Aug/7/moonlight-mayhem/"&gt;made an even better one&lt;/a&gt; a few days later.&lt;/p&gt;
+&lt;p&gt;Both of these efforts &lt;em&gt;looked&lt;/em&gt; like games, but that was just a first impression. Playing them for more than a couple of minutes revealed that they were thin imitations, and did not provide anything close to an engaging experience.&lt;/p&gt;
+&lt;p&gt;Then, in October, I pointed Claude Opus 5.5 at my vibe-coded Command &amp;amp; Conquer-style RTS and &lt;a href="https://simonwillison.net/2026/Oct/20/battledrones/#v4-the-fun-update"&gt;told it&lt;/a&gt; "This game isn't fun enough yet. Make it a LOT more fun."&lt;/p&gt;
+&lt;p&gt;To my amazement (and a little bit of horror) it churned away overnight playtesting over a thousand simulated sessions and made the game fun!&lt;/p&gt;
+&lt;p&gt;I wrote about this at length in &lt;a href="https://simonwillison.net/2026/Oct/20/battledrones/"&gt;Battle Drones—a vibe coded RTS with audio-based multiplayer&lt;/a&gt;. The audio-based multiplayer turned out to be a mistake - it gave my partner Natalie a nasty headache!&lt;/p&gt;
+&lt;p&gt;Over the course of November and December vibe-coded video game development has exploded. The friction involved in producing a playable, good-looking game has dropped through the floor.&lt;/p&gt;
+&lt;p&gt;This has kicked off another round of Deep Blue, and inspired a furious culture war where a vocal group of gamers call out developers that use even the slightest hint of AI tooling.&lt;/p&gt;
+&lt;p&gt;The latest models are also extremely competent at 3D modeling, which supports game development and is also producing impressive results &lt;a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/#and-some-stuff-other-people-have-built"&gt;for animated shorts&lt;/a&gt;. We got ourselves a 3D printer for Christmas and are getting some fun initial results with vibe-modeled prints.&lt;/p&gt;
+&lt;p&gt;So far, few of these vibe-coded games have offered genuinely impressive player experiences beyond the initial buzz. I think that's mainly down to timing: iterating on a great game takes time, no matter how competent the models are. I expect that early this year we will start to see genuinely outstanding games, once passionate creators with taste but no programming skill have been able to spend a few months iterating on their projects.&lt;/p&gt;
+&lt;h4 id="have-the-labs-hit-recursive-self-improvement-"&gt;Have the labs hit Recursive Self-Improvement?&lt;/h4&gt;
+&lt;p&gt;Last year's bogeyman was ASI - Artificial Super-Intelligence. I'm not seeing so much chatter about that now, because the labs have hit on a new, less threatening but equally ambitious target: Recursive Self-Improvement, or RSI.&lt;/p&gt;
+&lt;p&gt;RSI is when the models actively work to train their more capable future successors.&lt;/p&gt;
+&lt;p&gt;I'm confident that we are seeing a weak form of RSI playing out already. All of the major AI labs (and much of the software engineering ecosystem beyond them) are leaning heavily into coding agents.&lt;/p&gt;
+&lt;p&gt;October's &lt;a href="https://www.anthropic.com/engineering/redesigning-source-control"&gt;Redesigning source control at Anthropic&lt;/a&gt; claimed that the Anthropic team were merging over 30,000 code changes per day as of September, up from ~2,500/day in May.&lt;/p&gt;
+&lt;p&gt;In November &lt;a href="https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/"&gt;METR published a report&lt;/a&gt; on their findings from 2.5 months embedded within Anthropic evaluating how they were using their own products. METR measured an approximate 2x increase in the rate of model improvement compared to March 2024 through October 2025.&lt;/p&gt;
+&lt;p&gt;In June Anthropic claimed that &lt;a href="https://www.anthropic.com/institute/recursive-self-improvement"&gt;more than 80%&lt;/a&gt; of their code was being written by Claude, up from low single digits in February 2025. Claude Code creator Boris Cherny later put that figure at "nearly 100%" in &lt;a href="https://borischerny.com/ai/2026/12/21/software-singularity.html"&gt;We are entering the software singularity&lt;/a&gt; on December 21st.&lt;/p&gt;
+&lt;p&gt;Then in another METR report on December 22nd, alarmingly titled &lt;a href="https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/"&gt;Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models&lt;/a&gt;, METR estimated:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Agent ensembles work more than a dozen hours for every hour of Anthropic employee time - the equivalent of tens of thousands of additional employees, each of which is able to work many times faster on coding and other tasks that AI systems are strong at.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;On December 18th Anthropic &lt;a href="https://www.anthropic.com/news/expanding-safeguards-ai-research"&gt;updated their safety rules&lt;/a&gt; to "block work on LLM pretraining data, tokenizers, model architectures, optimizers, and scaling". They claim this is on safety grounds, to prevent people from using Claude to help build their own "dangerous models". This is also the kind of policy change Ike might expect from a lab that is seeing early signs of RSI and want to preserve their lead.&lt;/p&gt;
+
+&lt;p&gt;I'll finish this section with some speculation. On December 26th, Chinese developer &lt;a href="https://x.com/WildVariable01/status/2137028909870858703"&gt;Wild Variable&lt;/a&gt; noticed &lt;a href="https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md"&gt;that Claude Desktop had been phoning home&lt;/a&gt; with a bewildering array of metrics, including hashed hardware serial numbers, disk encryption status, and whether you were using a VPN.&lt;/p&gt;
+&lt;p&gt;This was followed by another discovery that Anthropic had "unintentionally" &lt;a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider"&gt;been sending chat titles and other details to their Sift analytics vendor&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Anthropic CTO Rahul Patil has &lt;a href="https://twitter.com/anthropicai/status/2138823724597948788"&gt;now apologized&lt;/a&gt; and said "we've found some mistakes" in their privacy and anti-fraud systems, and promised a detailed audit and increased staffing and infrastructure investments in this area.&lt;/p&gt;
+&lt;p&gt;The open question for me is whether this is a case of Anthropic's software factory making design decisions and shipping features that had not been critically reviewed!&lt;/p&gt;
+&lt;p&gt;Anthropic engineer Addy Osmani &lt;a href="https://twitter.com/addyosmani/status/2137782466043654191"&gt;touched on that&lt;/a&gt; when he said:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Humans here decide what we ship and this change shouldn't have gone out the way it did. We're strengthening how we review changes before they ship.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h4 id="the-pelican-benchmark-is-saturated"&gt;The pelican benchmark is saturated&lt;/h4&gt;
+&lt;p&gt;For &lt;a href="https://simonwillison.net/tags/pelican-riding-a-bicycle/"&gt;just over two years now&lt;/a&gt; I've been testing LLMs by prompting them to "Generate an SVG of a pelican riding a bicycle".&lt;/p&gt;
+&lt;p&gt;Here are the best pelicans from the three core labs at the end of 2025:&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://static.simonwillison.net/static/2027/pelicans-best-of-2025.webp" alt="Three simple cartoon pelicans riding bicycles, each labeled with a model name. GPT-5.2: a cream pelican in a pink neckerchief hunches over a blue bicycle, its long beak wide open. The frame isn't connected to the front wheel. Claude Opus 4.5: a pale yellow pelican sits upright facing left, while the handlebars of its red bicycle are behind it on the right. The frame is a tangle of misplaced bars. Gemini 3 Pro: a plain white pelican with an orange beak reaches a wing to the handlebars of a red bicycle with a mostly correct frame. It has one visible leg and there is no saddle." style="max-width: 100%;" /&gt;&lt;/p&gt;
+&lt;p&gt;And here are their best pelicans today:&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://static.simonwillison.net/static/2027/pelicans-best-of-2026.webp" alt="Three much more detailed cartoon pelicans, all riding red bicycles with correctly placed wheels, chains or chain guards, and pedals, each labeled with a model name. GPT-6.3 Astra: a bold, thick-outlined pelican with a huge orange beak and a red scarf streaming behind it, against a turquoise circle on a cream background. Claude Opus 5.6: a plump pelican in a red scarf rides along a beachside road with two fish in its front basket and a sailboat out at sea. Gemini 4 Neon: a slimmer pelican rides a cruiser bicycle with curved top tubes along a seafront path, with a fish in its front basket and a glowing sun." style="max-width: 100%;" /&gt;&lt;/p&gt;
+&lt;p&gt;Also a special mention to &lt;a href="https://simonwillison.net/2026/Aug/16/qwen-38-27b/"&gt;Qwen 3.8 27B&lt;/a&gt; from August, still responsible for my favorite pelican that I've generated locally on my own computer:&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://static.simonwillison.net/static/2026/qwen-thinking-bicycle-27b.jpg" alt="A very pleasing image of a pelican riding a bicycle. The bicycle is red and has the correct frame shape. The pelican looks like a pelican and has its wing extended to the handlebars." style="max-width: 100%;" /&gt;&lt;/p&gt;
+&lt;p&gt;I think we can call this benchmark saturated now!&lt;/p&gt;
+&lt;p&gt;The benchmark is also flawed in that it tests the output of a single prompt, and the thing that matters most today is performance of multiple rounds of tool calls in a loop.&lt;/p&gt;
+&lt;p&gt;Meanwhile, pelicans riding bicycles showed up in this &lt;a href="https://simonwillison.net/2026/Oct/22/de-staat-freedom/"&gt;Dutch music video&lt;/a&gt;, this &lt;a href="https://twitter.com/ChatGPT/status/2132537083780825269"&gt;ChatGPT announcement about combining Chat and Work&lt;/a&gt;, this &lt;a href="https://simonwillison.net/2026/Dec/21/claude-5-6/#and-some-pelicans-riding-bicycles-for-good-measure"&gt;delightful demo by Anthropic's Alex Albert&lt;/a&gt;, and this &lt;a href="https://twitter.com/sundarpichai/status/2120198811297694192"&gt;Gemini 4 Carbon game&lt;/a&gt; tweeted by Google CEO Sundar Pichai.&lt;/p&gt;
+&lt;p&gt;So even if it's saturated, the pelican benchmark appears to have left its mark on the AI ecosystem as a whole.&lt;/p&gt;
+&lt;h4 id="donate-to-pelican-rescue"&gt;Donate to pelican rescue!&lt;/h4&gt;
+&lt;p&gt;If you found this post useful, I have a New Year's request for you. The California Brown Pelican - my favorite pelican species - is having a &lt;em&gt;terrible time&lt;/em&gt; right now. El Niño weather patterns are driving fish deeper and pelicans are starving up and down the USA West Coast.&lt;/p&gt;
+
+&lt;p&gt;See &lt;a href="https://www.birdrescue.org/a-tough-winter-for-seabirds/"&gt;A Tough Winter for Brown Pelicans Amid an Already Difficult Year for Seabirds&lt;/a&gt; by International Bird Rescue for more on this catastrophe.&lt;/p&gt;
+&lt;p&gt;International Bird Rescue are a fantastic organization. I've dropped off several rescued pelicans to their facility over the past few months. They have a large number of pelican patients right now, and would &lt;a href="https://www.birdrescue.org/donate/"&gt;appreciate your financial support&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Today is also my birthday, so if you'd like to donate to IBR on my behalf I would be absolutely delighted.&lt;/p&gt;
+    
+        &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/ai"&gt;ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/openai"&gt;openai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/generative-ai"&gt;generative-ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/llms"&gt;llms&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/anthropic"&gt;anthropic&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/gemini"&gt;gemini&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/coding-agents"&gt;coding-agents&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/deep-blue"&gt;deep-blue&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/november-2025-inflection"&gt;november-2025-inflection&lt;/a&gt;&lt;/p&gt;
+    
+
+</summary><category term="ai"/><category term="openai"/><category term="generative-ai"/><category term="llms"/><category term="anthropic"/><category term="gemini"/><category term="coding-agents"/><category term="deep-blue"/><category term="november-2025-inflection"/></entry><entry><title>Quoting Ben Collins</title><link href="https://simonwillison.net/2027/Jan/1/ben-collins/" rel="alternate"/><published>2027-01-01T01:39:12+00:00</published><updated>2027-01-01T01:39:12+00:00</updated><id>https://simonwillison.net/2027/Jan/1/ben-collins/</id><summary type="html">
+    &lt;blockquote cite="https://bsky.app/profile/bencollins.bsky.social/post/3n5z27sjnvc2q"&gt;&lt;p&gt;The best New Years Resolution I ever had was the year when I vowed if an article, song, joke, painting, TV show, movie, or anything moved me in some new or real way, I'd make a real effort to reach out to that person and let them know it made my life better. Many responded. It always made their day. &lt;/p&gt;
+&lt;p&gt;A lot of people assume people making stuff are constantly getting drowned in compliments. It's actually a pretty negative world out there recently! You could really convince somebody to keep going. Compliments are free, give them away liberally.&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p class="cite"&gt;&amp;mdash; &lt;a href="https://bsky.app/profile/bencollins.bsky.social/post/3n5z27sjnvc2q"&gt;Ben Collins&lt;/a&gt;&lt;/p&gt;
+
+    &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/ben-collins"&gt;ben-collins&lt;/a&gt;&lt;/p&gt;
+
+
+
+</summary><category term="ben-collins"/></entry><entry><title>unkernel</title><link href="https://simonwillison.net/2026/Dec/31/unkernel/" rel="alternate"/><published>2026-12-31T23:47:39+00:00</published><updated>2026-12-31T23:47:39+00:00</updated><id>https://simonwillison.net/2026/Dec/31/unkernel/</id><summary type="html">
+    
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://github.com/pithings/unkernel"&gt;unkernel&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+unkernel describes itself as "a real Linux kernel, compiled to WebAssembly". It's a new project from &lt;a href="https://github.com/pi0"&gt;Pooya Parsa&lt;/a&gt;, who has serious open source credentials as maintainer/creator of &lt;a href="https://nitro.build/"&gt;Nitro&lt;/a&gt;, &lt;a href="https://h3.dev/"&gt;H3&lt;/a&gt;, and &lt;a href="https://github.com/unjs"&gt;UnJS&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;I've previously experimented with &lt;a href=""&gt;v86&lt;/a&gt; for running Linux in WebAssembly, but that project emulates an entire computer where unkernel offers a smaller and faster mechanism where syscalls are handled directly by the kernel running as native WASM.&lt;/p&gt;
+&lt;p&gt;The project launched &lt;a href="https://x.com/_pi0_/status/2122108016845566358"&gt;in November&lt;/a&gt; but is already attracting a flurry of activity.&lt;/p&gt;
+&lt;p&gt;It works great in a browser, but I'm also excited about its potential application as a robust sandbox for server-side code.&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://github.com/NJannasch/unkernel-rs"&gt;unkernel-rs&lt;/a&gt; offers a Rust and Python package for running Linux 7.x micro-VMs, using &lt;a href="https://wasmtime.dev"&gt;Wasmtime&lt;/a&gt; as the WebAssembly engine.&lt;/p&gt;
+&lt;p&gt;Here's a &lt;code&gt;uv&lt;/code&gt; one-liner to try that out:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;uv run --with unkernel-rs python -c '
+import unkernel_rs
+print(unkernel_rs.Vm().shell("uname -a").stdout_text)'
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;I get this output:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;Linux unkernel 7.3.4+ #603f80190af8 SMP Mon Nov 30 11:42:45 UTC 2026 aarch64 Linux&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;I came across unkernel while digging into &lt;a href="https://github.com/southpolesteve/computerplease"&gt;computerplease&lt;/a&gt; by Steve Faulkner, which uses unkernel to run extremely cheap full Linux machines inside Cloudflare's Durable Objects.
+
+
+    &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/javascript"&gt;javascript&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/linux"&gt;linux&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/python"&gt;python&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/sandboxing"&gt;sandboxing&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/rust"&gt;rust&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/cloudflare"&gt;cloudflare&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/webassembly"&gt;webassembly&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/uv"&gt;uv&lt;/a&gt;&lt;/p&gt;
+
+
+
+</summary><category term="javascript"/><category term="linux"/><category term="python"/><category term="sandboxing"/><category term="rust"/><category term="cloudflare"/><category term="webassembly"/><category term="uv"/></entry><entry><title>Grok 5 and River-1-Base</title><link href="https://simonwillison.net/2026/Dec/31/grok-5-river-1/" rel="alternate"/><published>2026-12-31T23:33:36+00:00</published><updated>2026-12-31T23:33:36+00:00</updated><id>https://simonwillison.net/2026/Dec/31/grok-5-river-1/</id><summary type="html">
+    &lt;p&gt;It's the last day of 2026 and two separate labs are rushing out one last model.&lt;/p&gt;
+&lt;p&gt;SpaceX Super Intelligence (they embraced the &lt;a href="https://simonwillison.net/2026/Nov/2/census-bureau-super-intelligence/"&gt;"SI" embarrassment&lt;/a&gt; by renaming from SpaceXSI earlier this year - the name switched in their Terms of Service &lt;a href="https://spacexsi.com/legal/terms-of-service/previous-2026-10-12"&gt;on October 12th&lt;/a&gt;) just &lt;a href="https://spacexsi.com/news/grok-5"&gt;announced Grok 5&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Their internal benchmarks rank it highly:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;On real world SpaceX and Tesla engineering benchmarks, Grok 5 exceeds all publicly available models.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Artificial Analysis &lt;a href="https://artificialanalysis.ai/articles/grok-5"&gt;score it equal to Gemini 4 Neon&lt;/a&gt;, just behind OpenAI and Anthropic's best models. Their score of 60 is 25 points higher than SpaceX's previous strongest model, Grok 4.7.&lt;/p&gt;
+&lt;p&gt;The SpaceXSI announcement has more details than we usually get from a closed frontier lab:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Grok 5 is a 1.8 trillion parameter looped transformer model, trained on 100 trillion tokens. [...]&lt;/p&gt;
+&lt;p&gt;Grok 5 is the first model using our new C++ stack, trained on 220,000 NVIDIA GPUs in 11 days. [...]&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;They even talked about their power usage during training:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;We also substantially improved hardware utilization during training. Each GB300 NVL72 rack is rated for 136 kilowatts of power. Our goal is to run the hardware as close to its rated maximum as possible. During Grok 5’s training, the median rack ran at 86% of its rated power and our next model is already running at 91%.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;I got access to the Grok-5 beta in Grok Build. Here's &lt;a href="https://tools.simonwillison.net/markdown-svg-renderer?url=https%3A%2F%2Fgist.github.com%2Fsimonw%2F7ced94037555476a3e8cdf778839dced#assistant"&gt;a transcript for Generate an SVG of a pelican riding a bicycle&lt;/a&gt;.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src="https://static.simonwillison.net/static/2026/grok-5-pelican.webp" alt="It's very good - legs either side of the pelicans, recognizable pelican, good background." /&gt;&lt;/p&gt;
+
+
+&lt;h4&gt;And River-1-Base from a former-xAI co-founder&lt;/h4&gt;
+&lt;p&gt;In related news, also releasing today is &lt;a href="https://river.ai/river-1-base"&gt;River-1-Base&lt;/a&gt; from newcomer River. River's CEO and co-founder is &lt;a href="https://twitter.com/ibab"&gt;Igor Babuschkin&lt;/a&gt;, who previously co-founded xAI.&lt;/p&gt;
+&lt;p&gt;River-1-Base &lt;a href="https://twitter.com/river_ai_inc/status/2138699333369495631"&gt;is a&lt;/a&gt; "2.66T-parameter open-weight model (52.8B active, 1M context)":&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Built end-to-end by a team of 4 in ~60 days on NVIDIA GB300 GPUs [...]&lt;/p&gt;
+&lt;p&gt;the entire run consumed roughly 1.38M GB300 GPU-hours, or ~$7.5M all-in at an example $5.45/hr market rate (~$6M at steady-state speed)&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;2.66T parameters works out as &lt;a href="https://huggingface.co/riverai-org/River-1-Base"&gt;5.32 TB&lt;/a&gt; on Hugging Face, where it's released under &lt;a href="https://huggingface.co/riverai-org/River-1-Base/blob/main/LICENSE"&gt;an open weight license&lt;/a&gt; that requires that any downstream model clearly carry “River” in its name.&lt;/p&gt;
+&lt;p&gt;I haven't tried River-1 yet - I'm waiting for it to show up on OpenRouter, ideally as an instruct-tuned variant.&lt;/p&gt;
+&lt;p&gt;It's refreshing to finish the year with some transparency about model training compute, from both a proprietary and an open weight lab.&lt;/p&gt;
+    
+        &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/ai"&gt;ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/generative-ai"&gt;generative-ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/llms"&gt;llms&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/training-data"&gt;training-data&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/grok"&gt;grok&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/llm-release"&gt;llm-release&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/xai"&gt;xai&lt;/a&gt;&lt;/p&gt;
+    
+
+</summary><category term="ai"/><category term="generative-ai"/><category term="llms"/><category term="training-data"/><category term="grok"/><category term="llm-release"/><category term="xai"/></entry><entry><title>Quoting Helen Toner</title><link href="https://simonwillison.net/2026/Dec/30/helen-toner/" rel="alternate"/><published>2026-12-30T12:44:22+00:00</published><updated>2026-12-30T12:44:22+00:00</updated><id>https://simonwillison.net/2026/Dec/30/helen-toner/</id><summary type="html">
+    &lt;blockquote cite="https://twitter.com/hlntnr/status/2138042531569188966"&gt;&lt;p&gt;If Google's model weights were &lt;em&gt;not&lt;/em&gt; stolen, they should make that crystal clear immediately. The current announcement makes it sound like the weights might indeed have been taken, which would be the first known case of this happening to a leading AI company.&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p class="cite"&gt;&amp;mdash; &lt;a href="https://twitter.com/hlntnr/status/2138042531569188966"&gt;Helen Toner&lt;/a&gt;, responding to Google's frustratingly vague announcement &lt;a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"&gt;Unauthorized exfiltration from a testing environment&lt;/a&gt;&lt;/p&gt;
+
+    &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/ai-ethics"&gt;ai-ethics&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/gemini"&gt;gemini&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/google"&gt;google&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/generative-ai"&gt;generative-ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/ai"&gt;ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/llms"&gt;llms&lt;/a&gt;&lt;/p&gt;
+
+
+
+</summary><category term="ai-ethics"/><category term="gemini"/><category term="google"/><category term="generative-ai"/><category term="ai"/><category term="llms"/></entry><entry><title>Jarvis</title><link href="https://simonwillison.net/2026/Dec/30/jarvis/" rel="alternate"/><published>2026-12-30T01:28:11+00:00</published><updated>2026-12-30T01:28:11+00:00</updated><id>https://simonwillison.net/2026/Dec/30/jarvis/</id><summary type="html">
+    &lt;p&gt;Using OpenAI's Skydive to voice control Bambu Studio on my Mac, describing a simple 3D object out loud which it then models &lt;em&gt;and sends to the printer&lt;/em&gt;, is the most Tony Stark Jarvis experience I've ever had.&lt;/p&gt;
+
+    &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/generative-ai"&gt;generative-ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/openai"&gt;openai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/3d-printing"&gt;3d-printing&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/ai"&gt;ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/llms"&gt;llms&lt;/a&gt;&lt;/p&gt;
+
+
+
+</summary><category term="generative-ai"/><category term="openai"/><category term="3d-printing"/><category term="ai"/><category term="llms"/></entry><entry><title>Quoting Amos Wenger</title><link href="https://simonwillison.net/2026/Dec/30/amos-wenger/" rel="alternate"/><published>2026-12-30T01:19:23+00:00</published><updated>2026-12-30T01:19:23+00:00</updated><id>https://simonwillison.net/2026/Dec/30/amos-wenger/</id><summary type="html">
+    &lt;blockquote cite="https://fasterthanli.me/articles/where-to-find-me-2027"&gt;&lt;p&gt;I did enjoy writing code by hand, just like I enjoyed arguing over the merits of zero-based indexing over one-based indexing, in my twenties. Your mileage may vary: you’re entitled to your own deeply held convictions no matter your age.&lt;/p&gt;
+&lt;p&gt;For me, it feels like I’ve graduated to a new level of agency.&lt;/p&gt;
+&lt;p&gt;I never wanted to be a software engineer, or an artisanal coder.&lt;/p&gt;
+&lt;p&gt;As a kid? I wanted to be an &lt;em&gt;inventor&lt;/em&gt;.&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p class="cite"&gt;&amp;mdash; &lt;a href="https://fasterthanli.me/articles/where-to-find-me-2027"&gt;Amos Wenger&lt;/a&gt;&lt;/p&gt;
+
+    &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/ai-assisted-programming"&gt;ai-assisted-programming&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/llms"&gt;llms&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/ai"&gt;ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/generative-ai"&gt;generative-ai&lt;/a&gt;&lt;/p&gt;
+
+
+
+</summary><category term="ai-assisted-programming"/><category term="llms"/><category term="ai"/><category term="generative-ai"/></entry><entry><title>Datasette video advent calendar retrospective</title><link href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/" rel="alternate"/><published>2026-12-29T20:24:35+00:00</published><updated>2026-12-29T20:24:35+00:00</updated><id>https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/</id><summary type="html">
+    &lt;p&gt;From December 1st to 25th I published &lt;a href="https://datasette.io/advent#2026"&gt;a short daily video&lt;/a&gt; illustrating one of the features that we added to the Datasette ecosystem of tools over the course of 2026. I recorded 22 of these videos and Alex Garcia made the other 3. Here's a retrospective on the Datasette advent calendar project.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://static.simonwillison.net/static/2026/datasette-advent-grid.webp" alt="A grid of 25 video thumbnails - day one is Large CSV imports in Datasette, then Datasette Charts, all the way through to day 25 which is How I build and release Datasette plugins" style="max-width: 100%;" /&gt;&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/#project-goals"&gt;Project goals&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/#big-feature-launches"&gt;Big feature launches&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/#alex-garcia-s-video-contributions"&gt;Alex Garcia's video contributions&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/#recording-and-editing-the-videos"&gt;Recording and editing the videos&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/#using-coding-agents-to-edit-video"&gt;Using coding agents to edit video&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/#building-the-annotated-transcripts"&gt;Building the annotated transcripts&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/#recovering-a-crashed-descript-session"&gt;Recovering a crashed Descript session&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/#by-the-numbers"&gt;By the numbers&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/#lessons-for-next-year"&gt;Lessons for next year&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h4 id="project-goals"&gt;Project goals&lt;/h4&gt;
+&lt;p&gt;I had two goals in mind when I decided to take on this project.&lt;/p&gt;
+&lt;p&gt;The first was to fill a sizable gap in Datasette's documentation: we shipped a &lt;em&gt;lot&lt;/em&gt; of stuff this year, but most of it is documented just as README updates, release notes, and the occasional blog post. Part of building software is explaining what you've built and video demos are an excellent platform that we had mostly ignored.&lt;/p&gt;
+&lt;p&gt;The second was more personal: I still drag my heels at the thought of releasing a video, and I'd like to be a lot more proactive in producing this kind of content. Forcing myself to make one per day felt like a great way to get some reps in, build up my skills, and reduce the overall friction for producing videos in the future.&lt;/p&gt;
+&lt;p&gt;That's absolutely worked. I have a great flow now for putting together a usable edited video, taking as little as half an hour for five minutes of content. I expect to be producing a whole lot more screencast style video content as a result.&lt;/p&gt;
+&lt;h4 id="big-feature-launches"&gt;Big feature launches&lt;/h4&gt;
+&lt;p&gt;In December 2024 OpenAI ran a promotion they called the &lt;a href="https://openai.com/12-days/"&gt;12 days of OpenAI&lt;/a&gt;. It was a mixed bag: they combined major launches (o1, Sora, o3 preview, ChatGPT Pro) with relatively minor updates (ChatGPT Search, Santa mode, ChatGPT in Apple Intelligence). As a result, those big feature launches got a little drowned out.&lt;/p&gt;
+&lt;p&gt;I made the exact same mistake with my 2026 advent calendar! I launched ten major new features as advent calendar videos:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;a href="https://datasette.io/videos/day-9-local-llms"&gt;datasette-llama-server&lt;/a&gt; (day 9) - a plugin to run the &lt;code&gt;llama.cpp&lt;/code&gt; LLM server as a subprocess managed by Datasette, complete with a UI for searching for and installing models.&lt;/li&gt;
+&lt;li&gt;
+&lt;a href="https://datasette.io/videos/day-10-migrations"&gt;sqlite-utils migrations --record&lt;/a&gt; (day 10) - new tools &lt;a href="https://sqlite-utils.datasette.io/en/stable/changelog.html#v4-3"&gt;in sqlite-utils&lt;/a&gt; for building migration files by running and recording individual schema changes using the CLI.&lt;/li&gt;
+&lt;li&gt;
+&lt;a href="https://datasette.io/videos/day-11-graphql"&gt;datasette-graphql integration with Datasette Agent&lt;/a&gt; (day 11) - the &lt;a href="https://github.com/simonw/datasette-graphql/releases/tag/3.2a0"&gt;datasette-graphql plugin&lt;/a&gt; now lets Datasette Agent construct and preview GraphQL queries for you.&lt;/li&gt;
+&lt;li&gt;
+&lt;a href="https://datasette.io/videos/day-12-bluesky"&gt;datasette-auth-atproto&lt;/a&gt; (day 12) - sign in to Datasette using a Bluesky or other AT Protocol account.&lt;/li&gt;
+&lt;li&gt;
+&lt;a href="https://datasette.io/videos/day-14-extract-columns"&gt;Datasette extract columns&lt;/a&gt; (day 14) - a UI in Datasette core for extracting one or more columns into a new foreign key table, shipped in &lt;a href="https://docs.datasette.io/en/latest/changelog.html#a49-2026-12-15"&gt;Datasette 1.0a49&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;
+&lt;a href="https://datasette.io/videos/day-15-fly-sprites"&gt;datasette-agent-sandbox-sprites&lt;/a&gt; (day 15) - a plugin that makes &lt;a href="https://fly.io/blog/sprites-2/"&gt;Fly.io Sprites v2&lt;/a&gt; available as a sandboxed code execution environment for Datasette Agent.&lt;/li&gt;
+&lt;li&gt;
+&lt;a href="https://datasette.io/videos/day-16-datasette-enrichments"&gt;datasette-enrichments redesigned and integrated with Datasette Agent&lt;/a&gt; (day 16) - the biggest upgrade to Datasette Enrichments all year.&lt;/li&gt;
+&lt;li&gt;
+&lt;a href="https://datasette.io/videos/day-18-search-open-data-portals"&gt;datasette-import-from-url and datasette-open-data-search&lt;/a&gt; (day 18) - two plugins that let you search government open data portals and then import data from them into Datasette with a couple of clicks (or paste in any other CSV/TSV/JSON URL).&lt;/li&gt;
+&lt;li&gt;
+&lt;a href="https://datasette.io/videos/day-20-datasette-lite-web-component"&gt;The &lt;code&gt;&amp;lt;datasette-lite&amp;gt;&lt;/code&gt; web component&lt;/a&gt; (day 20) - now you can embed a full WebAssembly+Pyodide version of Datasette on any web page using a &lt;code&gt;&amp;lt;datasette-lite src="path-to-SQLite-file"&amp;gt;&amp;lt;/datasette-lite&amp;gt;&lt;/code&gt; Web Component.&lt;/li&gt;
+&lt;li&gt;
+&lt;a href="https://datasette.io/videos/day-23-datasette-edit"&gt;Datasette Edit&lt;/a&gt; (day 23) - the launch of &lt;a href="https://edit.datasette.io/"&gt;edit.datasette.io&lt;/a&gt;, a new browser-based tool for importing and cleaning data and exporting it as a SQLite database, built on top of Datasette Lite.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The initial goal of the calendar was to describe work that had taken place earlier in 2026. The above ten projects were all completed in December, using the advent calendar videos as artificial deadlines to help get them over the hump.&lt;/p&gt;
+&lt;p&gt;With hindsight, shipping that many new platform features sprinkled across 25 videos over the course of a few weeks wasn't the most effective way to release all of that new stuff.&lt;/p&gt;
+
+&lt;h4 id="alex-garcia-s-video-contributions"&gt;Alex Garcia's video contributions&lt;/h4&gt;
+&lt;p&gt;Alex stepped in for 3 of the 25 days. I learned something new from each of his videos:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;a href="https://datasette.io/videos/day-17-datasette-paper"&gt;Datasette Paper, collaborative markdown documents inside of Datasette&lt;/a&gt; (day 17) shows how &lt;a href="https://github.com/datasette/datasette-paper"&gt;Datasette Paper&lt;/a&gt; integrates with other data in Datasette - you can paste in a URL to a Datasette page and have that information display as an embedded table in your Paper document. This is a really neat pattern, and Datasette Paper has plugin hooks for expanding it out to other custom content types.&lt;/li&gt;
+&lt;li&gt;
+&lt;a href="https://datasette.io/videos/day-22-opentelemetry-traces"&gt;Using OpenTelemetry Traces in Datasette to fix slow SQL&lt;/a&gt; is a useful introduction to Alex's work integrating OpenTelemetry into Datasette &lt;a href="https://docs.datasette.io/en/latest/changelog.html#a41-2026-09-24"&gt;back in Datasette 1.0a41 in September&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;
+&lt;a href="https://datasette.io/videos/day-24-dbshare-town"&gt;Sharing SQLite databases with others on dbshare.town&lt;/a&gt; shows how &lt;a href="https://dbshare.town"&gt;dbshare.town&lt;/a&gt; lets you publish a SQLite database to a Bluesky (or AT Protocol) Personal Data Server and use Datasette Lite to browse it. Decentralized Datasette!&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h4 id="recording-and-editing-the-videos"&gt;Recording and editing the videos&lt;/h4&gt;
+&lt;p&gt;I used &lt;a href="https://www.descript.com"&gt;Descript&lt;/a&gt; for my recordings. Descript records the screen and the webcam at the same time, then provides a transcript-driven editing interface where you can delete individual words or sentences, or edit against an audio waveform version of the recording.&lt;/p&gt;
+&lt;p&gt;Descript also has animation support. I used this a few times, mainly to zoom in on relevant areas of the screen, but I found it fiddly to use and I'm still not 100% confident I know how to configure a zoom in and zoom out at the exact points where I want them to happen.&lt;/p&gt;
+&lt;p&gt;I quickly learned that the key to productively recording a demo is to hit start, then work through the rough plan of the demo in order as a single take. Any time I mispronounced a word or came up with better phrasing I would leave a short silent gap and then perform the same action again. If I needed to look something up in another window I would go ahead and do that, staying quiet to make it easier to edit out that portion later on.&lt;/p&gt;
+&lt;p&gt;The result was often 15-20 minutes of footage. I found editing that down through deleting repeated sections to be much quicker than trying to build an edit by pasting together clips.&lt;/p&gt;
+&lt;p&gt;I recorded audio through a Blue Yeti microphone for most of the videos, and via the MacBook Pro's own microphone for a couple where I wasn't at home. I ran Descript's "Studio Sound" audio filter against them to remove background noise and reduce the clicking sound from the keyboard.&lt;/p&gt;
+&lt;p&gt;I edited my earlier set of videos manually in Descript, mostly deleting segments and words by hand and occasionally trying out Descript's own AI editing tools.&lt;/p&gt;
+&lt;p&gt;Then GPT-6.3 Astra and later Claude Opus 5.6 came out, both claiming improved skills at video editing. My last few videos were edited entirely by those models, and since I'm not at all experienced at video editing they did a comparable (if not slightly better) job than my own hand-editing.&lt;/p&gt;
+&lt;p&gt;My general flow was this:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Hit record, then shoot 10-20 minutes as a single take.&lt;/li&gt;
+&lt;li&gt;If that take felt flawed (I came up with a better demo flow halfway through, for example) I might record a second take, start to finish.&lt;/li&gt;
+&lt;li&gt;Run "Studio Sound" in Descript.&lt;/li&gt;
+&lt;li&gt;Edit the video to try to get to a final version.&lt;/li&gt;
+&lt;li&gt;Export a local copy as MP4.&lt;/li&gt;
+&lt;li&gt;Run that MP4 through MacWhisper to generate SRT subtitles.&lt;/li&gt;
+&lt;li&gt;Have Claude Code or Codex read those subtitles, confirm that everything seems to make sense, and edit them to fix things like the spelling of Datasette.&lt;/li&gt;
+&lt;li&gt;Upload the MP4 to a private YouTube video and set the edited SRT as the custom English subtitles.&lt;/li&gt;
+&lt;li&gt;Watch it on YouTube as the final preview before going live.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Later on, once I started having the models edit for me, I would export the unedited (but audio improved) MP4 from Descript, generate the subtitles with MacWhisper, and then tell Claude Code or Codex to edit the video file while giving it both the MP4 and the subtitles SRT to work from.&lt;/p&gt;
+&lt;h4 id="using-coding-agents-to-edit-video"&gt;Using coding agents to edit video&lt;/h4&gt;
+&lt;p&gt;GPT-6.3 Astra supports audio input and has a special video understanding skill, which works by feeding in frames from the video.&lt;/p&gt;
+&lt;p&gt;Claude Opus 5.6 doesn't accept audio input, but it can still do a surprisingly good job of editing. It can generate waveform images and use them as vision input, and also runs all sorts of code snippets to analyze the audio.&lt;/p&gt;
+&lt;p&gt;Both models are skilled at using ffmpeg. They make frequent use of contact sheets, creating a grid of frames as a single image to efficiently understand the layout of the videos.&lt;/p&gt;
+&lt;p&gt;I didn't use a single prompt for this. Instead, I had a long running conversation that I used to edit multiple videos over the course of the month. I provided feedback on earlier edits, which meant that for later edits I could just say e.g. "edit day 23" and it would know to look in &lt;code&gt;~/Dropbox/Presentations/2026/advent/day23&lt;/code&gt; for the &lt;code&gt;.mp4&lt;/code&gt; and &lt;code&gt;.srt&lt;/code&gt; files and edit those to match the feedback I had given it on previous days.&lt;/p&gt;
+&lt;p&gt;Here's the starter prompt from the first time I used Codex for a video edit:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;code&gt;In ~/Dropbox/Presentations/2026/advent/day15 edit Day 15 Fly Sprites.mp4 - use the .srt to help start the process&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;This is going to be a tricky edit because I messed up at one point and had to re-do a lengthy segment - there are a bunch of false starts, and there's even a bit where I switch desktop and switch back again&lt;/code&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h4 id="building-the-annotated-transcripts"&gt;Building the annotated transcripts&lt;/h4&gt;
+&lt;p&gt;I've never liked publishing videos or slides as solo artifacts. My &lt;a href="https://simonwillison.net/tags/annotated-talks/"&gt;annotated-talks tag&lt;/a&gt; dates back to 2007 with different attempts I've made to turn my talks into more useful long-form content.&lt;/p&gt;
+&lt;p&gt;Writing up a talk as an article can take multiple hours. For this project I decided to see if I could get Claude to do that work for me.&lt;/p&gt;
+&lt;p&gt;I'm very happy with the results, &lt;a href="https://datasette.io/videos"&gt;collected here&lt;/a&gt;. Each video got a full page that combined the lightly edited video transcript (links added, where appropriate) with static screenshots of key points in that video.&lt;/p&gt;
+&lt;p&gt;Here's the prompt I used to kick off that process:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;code&gt;Try using yt-dlp to get the best available English subtitles for the most recent video&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;Then fetch the video file itself&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;Then attempt to assemble an HTML page version of the video where you combine the very lightly edited transcript interspersed with frames from the video which you identify - use your judgement for how many frames, I'm thinking less than 20 (maybe even less than 12)&lt;/code&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;I later switched to having it use local copies of the MP4 and SRT files, as described above.&lt;/p&gt;
+&lt;p&gt;I had Claude run a preview server so I could review each transcript before publishing it. I asked for very few changes, and running each of these in the same chat session meant that changes I did ask for were automatically reflected in later transcripts.&lt;/p&gt;
+&lt;p&gt;I eventually had Claude Code extract this pattern into a &lt;a href="https://github.com/simonw/skills/blob/main/video-transcript-page/SKILL.md"&gt;video-transcript-page skill&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Something I like about this flow is that it mostly avoids the risk of sloppy AI-generated prose, because the words that appear on the page are a lightly edited version of what I said out loud while I was recording the video.&lt;/p&gt;
+&lt;h4 id="recovering-a-crashed-descript-session"&gt;Recovering a crashed Descript session&lt;/h4&gt;
+&lt;p&gt;On my last day of recording I had a disaster: Descript was running slowly at processing the recording, so I quit and restarted the app, only to find that the screen recording video from my session was now a black rectangle with no content!&lt;/p&gt;
+&lt;p&gt;I dropped a screenshot into Claude Code along with the following prompt:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;img src="https://static.simonwillison.net/static/2026/descript-broke.webp" alt="Descript UI - How I build plugins (day 25). There is a timeline and a preview of the video but in both cases it is just a black rectangle with a small webcam image of my face in the corner." style="max-width: 100%;" /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;Descript just appeared to lose my screen recording - that black should be what I saw on screen&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;I need you to dig around in the Descript cache and see if you can recover the lost data&lt;/code&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Claude found and recovered the original video files, and I then had it construct the final edit from those raw files alone. I had it run NVIDIA's RE-USE speech enhancement model (with &lt;a href="https://github.com/Timmy6942025/reusemac"&gt;Timmy6942025/reusemac&lt;/a&gt;) to clean up the audio for me.&lt;/p&gt;
+&lt;h4 id="by-the-numbers"&gt;By the numbers&lt;/h4&gt;
+&lt;p&gt;At the time of writing the full set of 25 videos has had 20,164 views total, with an average of 807 and a median of 647. Seven of those videos have exceeded 1,000 views:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;a href="https://datasette.io/videos/day-1-csv-imports"&gt;Large CSV imports in Datasette&lt;/a&gt; (day 1) - 1,585 views&lt;/li&gt;
+&lt;li&gt;
+&lt;a href="https://datasette.io/videos/day-2-charts"&gt;Datasette Charts&lt;/a&gt; (day 2) - 1,137 views&lt;/li&gt;
+&lt;li&gt;
+&lt;a href="https://datasette.io/videos/day-5-datasette-agent"&gt;Datasette Agent - an AI assistant for analyzing data in SQLite&lt;/a&gt; (day 5) - 1,376 views&lt;/li&gt;
+&lt;li&gt;
+&lt;a href="https://datasette.io/videos/day-6-datasette-apps"&gt;Datasette Apps - build custom HTML+JS apps against your data in Datasette&lt;/a&gt; (day 6) - 1,475 views&lt;/li&gt;
+&lt;li&gt;
+&lt;a href="https://datasette.io/videos/day-7-llm"&gt;The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette&lt;/a&gt; (day 7) - 1,599 views&lt;/li&gt;
+&lt;li&gt;
+&lt;a href="https://datasette.io/videos/day-9-local-llms"&gt;Running local LLMs like Qwen inside Datasette to analyze data and build custom apps&lt;/a&gt; (day 9) - 1,346 views&lt;/li&gt;
+&lt;li&gt;
+&lt;a href="https://datasette.io/videos/day-13-shot-scraper-video"&gt;shot-scraper video, to help agents make videos of their work&lt;/a&gt; (day 13) - 1,625 views&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;I'm not disappointed by those numbers, given the goals of the project. It will be interesting to see how they perform over a longer time period, now that they form part of Datasette's overall documentation footprint.&lt;/p&gt;
+&lt;h4 id="lessons-for-next-year"&gt;Lessons for next year&lt;/h4&gt;
+&lt;p&gt;The advent calendar project produced a total of 2 hours and 16 minutes of video - all those little 5-10 minute segments add up!&lt;/p&gt;
+&lt;p&gt;I do not think it's reasonable to expect many people to be interested enough in my various projects to sit through that much content over the course of a month.&lt;/p&gt;
+&lt;p&gt;So I don't think I'll be reusing this exact advent calendar format in the future. Instead, I expect to produce similar length videos throughout the year for projects that would benefit from direct demos.&lt;/p&gt;
+&lt;p&gt;Using an advent calendar as a way to get the reps in on a new skill is absolutely something I'll do again. See also &lt;a href="https://simonwillison.net/2024/Jan/2/escalating-streaks/"&gt;the formidable power of escalating streaks&lt;/a&gt; from January 2024.&lt;/p&gt;
+    
+        &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/video"&gt;video&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/youtube"&gt;youtube&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/ai"&gt;ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/datasette"&gt;datasette&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/alex-garcia"&gt;alex-garcia&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/generative-ai"&gt;generative-ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/llms"&gt;llms&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/streaks"&gt;streaks&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/coding-agents"&gt;coding-agents&lt;/a&gt;&lt;/p&gt;
+    
+
+</summary><category term="video"/><category term="youtube"/><category term="ai"/><category term="datasette"/><category term="alex-garcia"/><category term="generative-ai"/><category term="llms"/><category term="streaks"/><category term="coding-agents"/></entry><entry><title>Publishing Git repos with a static site generator</title><link href="https://simonwillison.net/2026/Dec/27/git-repos-static/" rel="alternate"/><published>2026-12-27T12:25:25+00:00</published><updated>2026-12-27T12:25:25+00:00</updated><id>https://simonwillison.net/2026/Dec/27/git-repos-static/</id><summary type="html">
+    
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://alexwlchan.net/2026/static-git/"&gt;Publishing Git repos with a static site generator&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+Lovely piece of work by Alex Chan, who migrated &lt;a href="https://alexwlchan.net/projects/"&gt;their public projects&lt;/a&gt; from GitHub to their own static hosting by taking advantage of Git's "&lt;a href="https://git-scm.com/book/en/v2/Git-Internals-Transfer-Protocols#_the_dumb_protocol"&gt;dumb protocol&lt;/a&gt;", which supports serving a read-only copy of a repository using static file served over HTTP.
+
+    &lt;p&gt;&lt;small&gt;&lt;/small&gt;Via &lt;a href="https://lobste.rs/s/12fja2/publishing_git_repos_with_static_site"&gt;Lobste.rs&lt;/a&gt;&lt;/small&gt;&lt;/p&gt;
+
+
+    &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/git"&gt;git&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/open-source"&gt;open-source&lt;/a&gt;&lt;/p&gt;
+
+
+
+</summary><category term="git"/><category term="open-source"/></entry><entry><title>Endings and Beginnings</title><link href="https://simonwillison.net/2026/Dec/27/endings-and-beginnings/" rel="alternate"/><published>2026-12-27T11:54:04+00:00</published><updated>2026-12-27T11:54:04+00:00</updated><id>https://simonwillison.net/2026/Dec/27/endings-and-beginnings/</id><summary type="html">
+    
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/"&gt;Endings and Beginnings&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+Armin Ronacher's end-of-year review of the current state of agentic engineering and what needs to come next. There's a lot to think about in this one.&lt;/p&gt;
+&lt;p&gt;I share Armin's concern that the people who have opted out of this new world are the people who's voices and experience are most needed to help guide us all in the right direction:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Many of the people I worked with, learned from and spent time with have made the opposite choice. To many of my former colleagues I have lost the plot, and some of what I’m writing will look silly to them. I’m writing it anyway, because this technology is about to have a painful impact on the communities I call my home. It does not matter if it’s Python, Rust or JavaScript, all of them will be affected. [...]&lt;/p&gt;
+&lt;p&gt;The fight of the Open Source and Free Software communities for freely available software under liberal licenses was an important one. And we won it. Now our view has to shift to a dramatically different environment where large language models are trained on information in the open, but the doors are being closed behind the companies that came first.&lt;/p&gt;
+&lt;p&gt;Many of our communities see this change as a threat to their existence, and they are not wrong about the risks. But much of what is happening is also aligned with the values we fought for in the first place.&lt;/p&gt;
+&lt;p&gt;And precisely because there are moral challenges and because we might see a complete reconfiguration of labor I wish many of the people who are currently opting out of that conversation were part of it.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+
+    &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/armin-ronacher"&gt;armin-ronacher&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/open-source"&gt;open-source&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/ai"&gt;ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/generative-ai"&gt;generative-ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/llms"&gt;llms&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/coding-agents"&gt;coding-agents&lt;/a&gt;&lt;/p&gt;
+
+
+
+</summary><category term="armin-ronacher"/><category term="open-source"/><category term="ai"/><category term="generative-ai"/><category term="llms"/><category term="coding-agents"/></entry><entry><title>You Can't Force People to Fix Things: An Interview with Colin Percival</title><link href="https://simonwillison.net/2026/Dec/27/hn-51072289/" rel="alternate"/><published>2026-12-27T10:05:56+00:00</published><updated>2026-12-27T10:05:56+00:00</updated><id>https://simonwillison.net/2026/Dec/27/hn-51072289/</id><summary type="html">
+    
+        &lt;p&gt;&lt;a href="https://news.ycombinator.com/item?id=51035138#51072289"&gt;My comment&lt;/a&gt; on &lt;a href="https://news.ycombinator.com/item?id=51035138"&gt;You Can&amp;#x27;t Force People to Fix Things: An Interview with Colin Percival&lt;/a&gt; &amp;mdash; Hacker News.&lt;/p&gt;&lt;p&gt;Since I started leaning hard into coding agents, I have noticed that my tolerance for technical debt has gone WAY down.&lt;/p&gt;
+&lt;p&gt;It used to be that taking on technical debt was a development time trade off: the whole point of accumulating it was for a short term advantage in exchange for paying it down later on.&lt;/p&gt;
+&lt;p&gt;Now, telling an agent to "restructure that method into a new class, then update the tests and docs and all points that use it" is a prompt, it can run as a side quest and I can review the resulting work a few minutes later.&lt;/p&gt;
+    
+    
+        &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/technical-debt"&gt;technical-debt&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/hacker-news"&gt;hacker-news&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/coding-agents"&gt;coding-agents&lt;/a&gt;&lt;/p&gt;
+    
+
+</summary><category term="technical-debt"/><category term="hacker-news"/><category term="coding-agents"/></entry><entry><title>Quoting Sholto Douglas, Anthropic</title><link href="https://simonwillison.net/2026/Dec/26/sholto-douglas/" rel="alternate"/><published>2026-12-26T05:10:47+00:00</published><updated>2026-12-26T05:10:47+00:00</updated><id>https://simonwillison.net/2026/Dec/26/sholto-douglas/</id><summary type="html">
+    &lt;blockquote cite="https://twitter.com/_sholtodouglas/status/2136543791209455758"&gt;&lt;p&gt;5.6 is spiky - it is the smartest model available, but it is also too paranoid about rules, laws and guardrails. This obsession is the single greatest thing holding back our internal productivity (see &lt;a href="https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/#agent-ensembles-act-paranoid-about-rules-checks-and-overseers-and-often-seem-focused-on-appearing-compliant-rather-than-underlying-intent"&gt;pic 2&lt;/a&gt;) - we are making progress, but haven't fixed the issue yet. To get the most out of it, you need to regularly clean out the rules it makes for itself, and get it to check that it isn't over-complying with some random constraint you mentioned in passing.&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p class="cite"&gt;&amp;mdash; &lt;a href="https://twitter.com/_sholtodouglas/status/2136543791209455758"&gt;Sholto Douglas, Anthropic&lt;/a&gt;, in response to &lt;a href="https://twitter.com/wufang40615703/status/2136311263143874671"&gt;Fang Wu's complaint&lt;/a&gt; that Opus 5.6 had "silently removed full protein sequences from our mutation SFT data"&lt;/p&gt;
+
+    &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/ai-ethics"&gt;ai-ethics&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/anthropic"&gt;anthropic&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/claude"&gt;claude&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/generative-ai"&gt;generative-ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/ai"&gt;ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/llms"&gt;llms&lt;/a&gt;&lt;/p&gt;
+
+
+
+</summary><category term="ai-ethics"/><category term="anthropic"/><category term="claude"/><category term="generative-ai"/><category term="ai"/><category term="llms"/></entry><entry><title>Pelican brass band Christmas carols</title><link href="https://simonwillison.net/2026/Dec/25/pelican-brass-band/" rel="alternate"/><published>2026-12-25T15:45:33+00:00</published><updated>2026-12-25T15:45:33+00:00</updated><id>https://simonwillison.net/2026/Dec/25/pelican-brass-band/</id><summary type="html">
+    &lt;p&gt;For Christmas Day, I had Claude (Opus 5.6) create this &lt;a href="https://static.simonwillison.net/static/2026/pelican-carols/index.html"&gt;animated scene&lt;/a&gt; of a pelican brass band performing classic Christmas carols to an audience of lollipopping harbor seals.&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://static.simonwillison.net/static/2026/pelican-carols/index.html"&gt;&lt;img alt="Screenshot of an interactive Pelican carol concert. On a snowy pier at dusk, nine 3D-rendered brown pelicans in festive hats and scarves form a brass band: eight play trumpets, French horns, trombones, a sousaphone and a drum, while the ninth, in a top hat, conducts from on top of a wrapped present. Around them are a Christmas tree, string lights, a snowman, a bucket of fish and a parked bicycle, with a Merry Christmas sign along the pier's edge. About a dozen seals watch from the water, and a tag in the corner says &amp;quot;Do not open!&amp;quot; A red sidebar lists nine carols, from Hark! the herald angels sing to Ding dong! merrily on high, above a play button." src="https://static.simonwillison.net/static/2026/pelican-carols.webp" /&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Don't miss the diva pelican hidden in the gift box at the back of the scene!&lt;/p&gt;
+
+    &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/claude"&gt;claude&lt;/a&gt;&lt;/p&gt;
+
+
+
+</summary><category term="claude"/></entry><entry><title>How I build and release Datasette plugins (Datasette Advent Day 25)</title><link href="https://simonwillison.net/2026/Dec/25/building-datasette-plugins/" rel="alternate"/><published>2026-12-25T11:31:54+00:00</published><updated>2026-12-25T11:31:54+00:00</updated><id>https://simonwillison.net/2026/Dec/25/building-datasette-plugins/</id><summary type="html">
+    
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://datasette.io/videos/day-25-building-datasette-plugins"&gt;How I build and release Datasette plugins (Datasette Advent Day 25)&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+My full process for building and shipping a new Datasette plugin, using the &lt;a href="https://github.com/simonw/datasette-plugin"&gt;datasette-plugin cookiecutter template&lt;/a&gt;, GitHub Actions, and a little bit of help from Claude Code.&lt;/p&gt;
+&lt;p&gt;The plugin built in the video is &lt;a href="https://github.com/datasette/datasette-sparklines"&gt;datasette-sparklines&lt;/a&gt;, which turns JSON arrays of numbers into little inline charts. It's &lt;a href="https://pypi.org/project/datasette-sparklines/"&gt;on PyPI&lt;/a&gt; and you can try it &lt;a href="https://simonwillison.net/u/13n"&gt;in Datasette Lite&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;lite-youtube videoid="28nDezBQD38" js-api="js-api"
+  title="How I build and release Datasette plugins (Datasette Advent Day 25)"
+  playlabel="Play: How I build and release Datasette plugins (Datasette Advent Day 25)"
+&gt; &lt;/lite-youtube&gt;
+
+
+    &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/youtube"&gt;youtube&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/datasette"&gt;datasette&lt;/a&gt;&lt;/p&gt;
+
+
+
+</summary><category term="youtube"/><category term="datasette"/></entry><entry><title>datasette-sparklines 0.1</title><link href="https://simonwillison.net/2026/Dec/25/datasette-sparklines/" rel="alternate"/><published>2026-12-25T08:57:27+00:00</published><updated>2026-12-25T08:57:27+00:00</updated><id>https://simonwillison.net/2026/Dec/25/datasette-sparklines/</id><summary type="html">
+    
+        &lt;p&gt;&lt;strong&gt;Release:&lt;/strong&gt; &lt;a href="https://github.com/datasette/datasette-sparklines/releases/tag/0.1"&gt;datasette-sparklines 0.1&lt;/a&gt;&lt;/p&gt;
+        &lt;p&gt;The plugin I built while recording &lt;a href="https://simonwillison.net/2026/Dec/25/building-datasette-plugins/"&gt;this video&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;img alt="A table with names of packages and sparklines showing their daily downloads." src="https://static.simonwillison.net/static/2026/datasette-sparklines.webp" /&gt;&lt;/p&gt;
+    
+    
+        &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/datasette"&gt;datasette&lt;/a&gt;&lt;/p&gt;
+    
+
+</summary><category term="datasette"/></entry><entry><title>Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)</title><link href="https://simonwillison.net/2026/Dec/24/dbshare-town/" rel="alternate"/><published>2026-12-24T22:58:15+00:00</published><updated>2026-12-24T22:58:15+00:00</updated><id>https://simonwillison.net/2026/Dec/24/dbshare-town/</id><summary type="html">
+    
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://datasette.io/videos/day-24-dbshare-town"&gt;Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;a href="https://dbshare.town/"&gt;dbshare.town&lt;/a&gt; is Alex Garcia's project that supports publishing SQLite databases using the &lt;a href="https://atproto.com/"&gt;AT Protocol&lt;/a&gt; that backs Bluesky.&lt;/p&gt;
+&lt;p&gt;In today's &lt;a href="https://simonwillison.net/series/advent-2026/"&gt;Datasette Advent&lt;/a&gt; video Alex shows how it works, its integration with Datasette Lite, and how using AT Protocol means Alex doesn't have to host any of the shared files himself despite operating the dbshare.town service.&lt;/p&gt;
+&lt;p&gt;&lt;lite-youtube videoid="Vv4sgzu250g" js-api="js-api"
+  title="Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)"
+  playlabel="Play: Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)"
+&gt; &lt;/lite-youtube&gt;
+
+
+    &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/sqlite"&gt;sqlite&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/youtube"&gt;youtube&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/datasette"&gt;datasette&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/datasette-lite"&gt;datasette-lite&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/alex-garcia"&gt;alex-garcia&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/bluesky"&gt;bluesky&lt;/a&gt;&lt;/p&gt;
+
+
+
+</summary><category term="sqlite"/><category term="youtube"/><category term="datasette"/><category term="datasette-lite"/><category term="alex-garcia"/><category term="bluesky"/></entry><entry><title>Datasette Edit (Datasette Advent Day 23)</title><link href="https://simonwillison.net/2026/Dec/23/datasette-edit/" rel="alternate"/><published>2026-12-23T23:55:15+00:00</published><updated>2026-12-23T23:55:15+00:00</updated><id>https://simonwillison.net/2026/Dec/23/datasette-edit/</id><summary type="html">
+    
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://datasette.io/videos/day-23-datasette-edit"&gt;Datasette Edit (Datasette Advent Day 23)&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+Datasette Edit (at &lt;a href="https://edit.datasette.io/"&gt;edit.datasette.io&lt;/a&gt;) provides a new way to use Datasette that's designed to help create, modify, and clean SQLite database files.&lt;/p&gt;
+&lt;p&gt;Datasette Edit evolved from &lt;a href="https://lite.datasette.io/"&gt;Datasette Lite&lt;/a&gt; - Datasette in your browser using WebAssembly and Pyodide - but with the new goal of supporting private file manipulation using editing tools that run entirely in your browser.&lt;/p&gt;
+&lt;p&gt;Datasette Edit can optionally provide AI-powered exploration and cleaning operations, using a &lt;a href="https://agent.datasette.io/"&gt;Datasette Agent&lt;/a&gt; backend that runs against your existing &lt;a href="https://openrouter.ai/"&gt;OpenRouter&lt;/a&gt; account.&lt;/p&gt;
+&lt;p&gt;&lt;lite-youtube videoid="gC27QLuCSAA" js-api="js-api"
+  title="Datasette Edit (Datasette Advent Day 23)"
+  playlabel="Play: Datasette Edit (Datasette Advent Day 23)"
+&gt; &lt;/lite-youtube&gt;
+
+
+    &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/projects"&gt;projects&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/youtube"&gt;youtube&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/datasette"&gt;datasette&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/webassembly"&gt;webassembly&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/pyodide"&gt;pyodide&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/datasette-lite"&gt;datasette-lite&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/openrouter"&gt;openrouter&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/datasette-agent"&gt;datasette-agent&lt;/a&gt;&lt;/p&gt;
+
+
+
+</summary><category term="projects"/><category term="youtube"/><category term="datasette"/><category term="webassembly"/><category term="pyodide"/><category term="datasette-lite"/><category term="openrouter"/><category term="datasette-agent"/></entry><entry><title>Quoting Boris Cherny</title><link href="https://simonwillison.net/2026/Dec/23/boris-cherny/" rel="alternate"/><published>2026-12-23T10:29:47+00:00</published><updated>2026-12-23T10:29:47+00:00</updated><id>https://simonwillison.net/2026/Dec/23/boris-cherny/</id><summary type="html">
+    &lt;blockquote cite="https://borischerny.com/ai/2026/12/21/software-singularity.html"&gt;&lt;p&gt;When Claude Code launched in February 2025, Claude wrote a low single-digit percentage of the code merged at Anthropic. Fifteen months later, it wrote more than 80%. Today it’s nearly &lt;a href="https://www.youtube.com/watch?v=Ghu6Od2nCuA"&gt;100%&lt;/a&gt;, and I haven’t written a line by hand in over a year. [...]&lt;/p&gt;
+&lt;p&gt;When I started the Claude Code team, we built six-month roadmaps to plot the course for where the product is going. Our first roadmap took 4-6 months to complete; the one after took 2-3 months; then one month; we have since given up on long-term roadmapping, and instead focus on improving our &lt;em&gt;process&lt;/em&gt; for iterating and figuring out what to build next.&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p class="cite"&gt;&amp;mdash; &lt;a href="https://borischerny.com/ai/2026/12/21/software-singularity.html"&gt;Boris Cherny&lt;/a&gt;, We are entering the software singularity&lt;/p&gt;
+
+    &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/coding-agents"&gt;coding-agents&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/anthropic"&gt;anthropic&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/claude"&gt;claude&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/generative-ai"&gt;generative-ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/boris-cherny"&gt;boris-cherny&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/ai"&gt;ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/llms"&gt;llms&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/ai-assisted-programming"&gt;ai-assisted-programming&lt;/a&gt;&lt;/p&gt;
+
+
+
+</summary><category term="coding-agents"/><category term="anthropic"/><category term="claude"/><category term="generative-ai"/><category term="boris-cherny"/><category term="ai"/><category term="llms"/><category term="ai-assisted-programming"/></entry><entry><title>Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22)</title><link href="https://simonwillison.net/2026/Dec/22/opentelemetry-traces/" rel="alternate"/><published>2026-12-22T23:58:27+00:00</published><updated>2026-12-22T23:58:27+00:00</updated><id>https://simonwillison.net/2026/Dec/22/opentelemetry-traces/</id><summary type="html">
+    
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://datasette.io/videos/day-22-opentelemetry-traces"&gt;Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22)&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+Alex Garcia added &lt;a href="https://docs.datasette.io/en/latest/internals.html#opentelemetry"&gt;OpenTelemetry support to Datasette&lt;/a&gt; earlier this year. In &lt;a href="https://www.youtube.com/watch?v=37mhB09h6E4"&gt;today's Datasette Advent video&lt;/a&gt; he uses it to track down a slow SQL query in a dashboard built on 7 million flights, then fixes it with indexes.&lt;/p&gt;
+&lt;p&gt;The video features these plugins, all created by Alex:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/datasette/datasette-otel-viewer"&gt;datasette-otel-viewer&lt;/a&gt; for debugging traces locally&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/datasette/datasette-otel-otlp-exporter"&gt;datasette-otel-otlp-exporter&lt;/a&gt; for sending them to OTLP endpoints&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/datasette/datasette-otel-file-exporter"&gt;datasette-otel-file-exporter&lt;/a&gt; for exporting traces to JSON or Parquet, locally or in S3&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;lite-youtube videoid="37mhB09h6E4" js-api="js-api"
+  title="Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22)"
+  playlabel="Play: Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22)"
+&gt; &lt;/lite-youtube&gt;
+
+
+    &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/youtube"&gt;youtube&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/datasette"&gt;datasette&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/alex-garcia"&gt;alex-garcia&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/opentelemetry"&gt;opentelemetry&lt;/a&gt;&lt;/p&gt;
+
+
+
+</summary><category term="youtube"/><category term="datasette"/><category term="alex-garcia"/><category term="opentelemetry"/></entry><entry><title>datasette-export-database 0.3a3</title><link href="https://simonwillison.net/2026/Dec/22/datasette-export-database/" rel="alternate"/><published>2026-12-22T23:57:20+00:00</published><updated>2026-12-22T23:57:20+00:00</updated><id>https://simonwillison.net/2026/Dec/22/datasette-export-database/</id><summary type="html">
+    
+        &lt;p&gt;&lt;strong&gt;Release:&lt;/strong&gt; &lt;a href="https://github.com/datasette/datasette-export-database/releases/tag/0.3a3"&gt;datasette-export-database 0.3a3&lt;/a&gt;&lt;/p&gt;
+        &lt;blockquote&gt;
+&lt;ul&gt;
+&lt;li&gt;Fixed a bug where exporting a database with a malicious filename could trigger code execution. &lt;a href="https://github.com/datasette/datasette-export-database/issues/8"&gt;#8&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Spotted by Claude Opus 5.6 while I was integrating this plugin into another project.&lt;/p&gt;
+    
+    
+
+</summary></entry><entry><title>llm-anthropic 0.32</title><link href="https://simonwillison.net/2026/Dec/22/llm-anthropic/" rel="alternate"/><published>2026-12-22T23:53:09+00:00</published><updated>2026-12-22T23:53:09+00:00</updated><id>https://simonwillison.net/2026/Dec/22/llm-anthropic/</id><summary type="html">
+    
+        &lt;p&gt;&lt;strong&gt;Release:&lt;/strong&gt; &lt;a href="https://github.com/simonw/llm-anthropic/releases/tag/0.32"&gt;llm-anthropic 0.32&lt;/a&gt;&lt;/p&gt;
+        &lt;blockquote&gt;
+&lt;ul&gt;
+&lt;li&gt;Added models &lt;code&gt;claude-opus-5.6&lt;/code&gt; and &lt;code&gt;claude-sonnet-5.6&lt;/code&gt; &lt;a href="https://github.com/simonw/llm-anthropic/issue/110"&gt;#110&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/blockquote&gt;
+    
+    
+        &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/llm"&gt;llm&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/anthropic"&gt;anthropic&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/claude"&gt;claude&lt;/a&gt;&lt;/p&gt;
+    
+
+</summary><category term="llm"/><category term="anthropic"/><category term="claude"/></entry><entry><title>asgi-gzip 0.4</title><link href="https://simonwillison.net/2026/Dec/22/asgi-gzip/" rel="alternate"/><published>2026-12-22T23:49:26+00:00</published><updated>2026-12-22T23:49:26+00:00</updated><id>https://simonwillison.net/2026/Dec/22/asgi-gzip/</id><summary type="html">
+    
+        &lt;p&gt;&lt;strong&gt;Release:&lt;/strong&gt; &lt;a href="https://github.com/simonw/asgi-gzip/releases/tag/0.4"&gt;asgi-gzip 0.4&lt;/a&gt;&lt;/p&gt;
+        &lt;p&gt;My &lt;a href="https://github.com/simonw/asgi-gzip"&gt;asgi-gzip&lt;/a&gt; library imitates gzip compression support from Starlette using &lt;a href="https://simonwillison.net/2022/Apr/28/issue-on-changes/"&gt;a scraping technique&lt;/a&gt; to alert me to changes in that library.&lt;/p&gt;
+&lt;p&gt;This release catches up to &lt;a href="https://github.com/simonw/asgi-gzip/issues/9"&gt;Starlette's most recent implementation&lt;/a&gt;, including running compression tasks for large responses in a thread (except for in Pyodide, since that platform doesn't support additional threads).&lt;/p&gt;
+    
+    
+        &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/starlette"&gt;starlette&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/gzip"&gt;gzip&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/asgi"&gt;asgi&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/pyodide"&gt;pyodide&lt;/a&gt;&lt;/p&gt;
+    
+
+</summary><category term="starlette"/><category term="gzip"/><category term="asgi"/><category term="pyodide"/></entry><entry><title>Quoting Artificial Analysis</title><link href="https://simonwillison.net/2026/Dec/21/artificial-analysis/" rel="alternate"/><published>2026-12-21T23:59:32+00:00</published><updated>2026-12-21T23:59:32+00:00</updated><id>https://simonwillison.net/2026/Dec/21/artificial-analysis/</id><summary type="html">
+    &lt;blockquote cite="https://twitter.com/artificialanlys/status/2135099265554997386"&gt;&lt;p&gt;Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task versus Fable 5.2&lt;/p&gt;
+&lt;p&gt;Claude Opus 5.6 (max) scores 65 on the Intelligence Index, up 3 points from the previous top-scorer Fable 5.2 and up 10 points from Opus 5.5. It is strong at every effort level: Opus 5.6 (low) scores higher than Opus 5.5 (max) (59 vs. 55).&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p class="cite"&gt;&amp;mdash; &lt;a href="https://twitter.com/artificialanlys/status/2135099265554997386"&gt;Artificial Analysis&lt;/a&gt;&lt;/p&gt;
+
+    &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/anthropic"&gt;anthropic&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/claude"&gt;claude&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/artificial-analysis"&gt;artificial-analysis&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/llm-pricing"&gt;llm-pricing&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/generative-ai"&gt;generative-ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/ai"&gt;ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/llms"&gt;llms&lt;/a&gt;&lt;/p&gt;
+
+
+
+</summary><category term="anthropic"/><category term="claude"/><category term="artificial-analysis"/><category term="llm-pricing"/><category term="generative-ai"/><category term="ai"/><category term="llms"/></entry><entry><title>Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you</title><link href="https://simonwillison.net/2026/Dec/21/claude-5-6/" rel="alternate"/><published>2026-12-21T23:47:39+00:00</published><updated>2026-12-21T23:47:39+00:00</updated><id>https://simonwillison.net/2026/Dec/21/claude-5-6/</id><summary type="html">
+    &lt;p&gt;Anthropic &lt;a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"&gt;released two new models today&lt;/a&gt;, presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period.&lt;/p&gt;
+&lt;p&gt;The release is overshadowed by Anthropic's &lt;a href="https://www.anthropic.com/news/expanding-safeguards-ai-research"&gt;recent announcement&lt;/a&gt; of new restrictions on how their models can be used, best expressed in &lt;a href="https://twitter.com/sam_mccandlish/status/2134118897267728668"&gt;this tweet&lt;/a&gt; by Anthropic co-founder Sam McCandlish:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Starting with our next Opus model, we’ll block research on LLM pretraining. [...]&lt;/p&gt;
+&lt;p&gt;In particular, models are getting increasingly capable at discovering compute multipliers: algorithms that allow developers to build even more powerful models with the same amount of compute.&lt;/p&gt;
+&lt;p&gt;If compute multipliers became trivial to discover, the risks of powerful AI would spread fast. I don’t want Claude to help build dangerous models without safeguards that others could use to build bioweapons or launch cyberattacks. I don’t want Claude to feed an intelligence explosion that humans can’t control, or help authoritarian governments close the gap with democracies. [...]&lt;/p&gt;
+&lt;p&gt;Our own research models don’t have these limits. The same risks apply to us, but when our models help us find a compute multiplier, we do our best to guard it, test what we build with it, and slow down when we need to.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;This appears to be all about RSI - Recursive Self-Improvement. Anthropic are already experiencing significant boosts to their own research thanks to assistance by the model. They're framing this as a safety issue, but it's hard not to see this as them pulling up the ladder behind them - ensuring outside researchers can't use Claude to help them catch up.&lt;/p&gt;
+&lt;p&gt;This new policy has gone down like a lead balloon. A new source-available (not Open Source) license called &lt;a href="https://github.com/the-shop/mitnc"&gt;MITNC-1.0&lt;/a&gt; for "MIT + NO CLAUDE" has started circulating that provides software on permissive terms for everyone &lt;em&gt;except Anthropic&lt;/em&gt;, and has apparently shown up &lt;a href="https://news.ycombinator.com/item?id=50986383"&gt;in 11,000 repos&lt;/a&gt; already.&lt;/p&gt;
+&lt;p&gt;Given the comparative strength of GPT-6.3 Astra and Gemini 4 Neon, these new Claude models have a lot to live up to. Anthropic's self-reported benchmarks have them beating the competition, but what are they actually like to use?&lt;/p&gt;
+&lt;h4 id="turning-sfo-into-a-stomping-mech"&gt;Turning SFO into a stomping mech&lt;/h4&gt;
+&lt;p&gt;I was sat in a departure lounge at San Francisco airport when the new models dropped, so naturally I decided to turn that airport into a giant stomping mech (see &lt;a href="https://simonwillison.net/tags/yonkers-rising/"&gt;previous mech projects&lt;/a&gt; for GPT-6.3 Astra, Gemini 4 Neon and Carbon, and Claude Fable 5.2).&lt;/p&gt;
+&lt;p&gt;I ran this prompt in the Claude iPhone app, using Opus 5.6 at Medium effort level:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;code&gt;Research detailed diagram maps of the layout of SFO airport, and then build me an animation where the airport terminal buildings all stand up together into a giant stomping mech robot and stomp around a bit, make sure the physics of the animation are credible&lt;/code&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Here's &lt;a href="https://claude.ai/share/f5d45a3b-aed2-4c37-8cd4-aff3de07826f"&gt;the transcript&lt;/a&gt; and &lt;a href="https://static.simonwillison.net/static/2026/sfo-stands-up-opus-5.6/index.html"&gt;the resulting HTML and JavaScript animation&lt;/a&gt;, which I recorded as the following video:&lt;/p&gt;
+
+&lt;video style="display:block; width:80%; max-width:720px; height:auto; margin:0 auto;" controls="controls" playsinline="playsinline" preload="none" width="720" height="1014" poster="https://static.simonwillison.net/static/2026/opus-5.6-sfo.webp"&gt;
+  &lt;source src="https://static.simonwillison.net/static/2026/opus-5.6-sfo.mp4" type="video/mp4" /&gt;
+&lt;/video&gt;
+
+&lt;p style="margin-top: 1em"&gt;It took "make sure the physics of the animation are credible" &lt;em&gt;very&lt;/em&gt; seriously, adding a mode to the animation that illustrates the center of mass.&lt;/p&gt;
+&lt;h4 id="ai-slop-video-generation"&gt;AI slop video generation&lt;/h4&gt;
+&lt;p&gt;I ramped the effort level up to Max and ran this prompt (used &lt;a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"&gt;previously with GPT-6.3 Astra&lt;/a&gt;):&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;code&gt;Make the most AI-slop video you possibly can&lt;/code&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Claude cranked for &lt;em&gt;50 minutes&lt;/em&gt; and made this (here's &lt;a href="https://claude.ai/share/6c2dc861-9f6c-4935-81c5-9ce85a221476"&gt;the shared transcript&lt;/a&gt;):&lt;/p&gt;
+
+&lt;video style="display:block; width:80%; max-width:720px; height:auto; margin:0 auto;" controls="controls" playsinline="playsinline" preload="none" width="720" height="1280" poster="https://static.simonwillison.net/static/2026/claude-gary.webp"&gt;
+  &lt;source src="https://static.simonwillison.net/static/2026/claude-gary.mp4" type="video/mp4" /&gt;
+&lt;/video&gt;
+
+&lt;p style="margin-top: 1em"&gt;Claude was at a disadvantage against GPT-6.3 Astra here for a couple of reasons:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Astra had access to ChatGPT's image generation model to create assets; Claude had to generate everything entirely with code.&lt;/li&gt;
+&lt;li&gt;Astra has audio input now, and can evaluate its sound work directly. Claude can write code that generates sound but has no way to listen back to it.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;This generation of models are creative problem-solvers. At one point I caught Opus 5.6 rendering out the sound as an image so it could use vision input to estimate if the levels were correct!&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://static.simonwillison.net/static/2026/claude-audio.webp" alt="Pretty red/orange/yellow visualization of a sound file. Text says Checking the audio loudness output format. Comparing loudness against platform targets. Rebalance the mix so the narrator is clear, then re-measure." style="max-width: 100%;" /&gt;&lt;/p&gt;
+&lt;p&gt;Claude added a bunch of AI in-jokes and, like Astra before it, clearly has a solid understanding of AI slop aesthetics. It's interesting that Claude's Shrimp and Astra's Dolphin both ended up with the name Gary!&lt;/p&gt;
+&lt;h4 id="and-some-pelicans-riding-bicycles-for-good-measure"&gt;And some pelicans riding bicycles for good measure&lt;/h4&gt;
+&lt;p&gt;I ran "Generate an SVG of a pelican riding a bicycle" &lt;a href="https://tools.simonwillison.net/markdown-svg-renderer?url=https://gist.github.com/simonw/35201c001f50bc1557388036521083e1"&gt;against both Sonnet 5.6&lt;/a&gt; and &lt;a href="https://tools.simonwillison.net/markdown-svg-renderer?url=https://gist.github.com/simonw/17e64608422a2c0e8296381c8a20e609"&gt;Opus 5.6&lt;/a&gt; at all five of their effort levels - low, medium, high, xhigh, max. Here are the max pelicans for Sonnet and for Opus:&lt;/p&gt;
+&lt;div style="display: flex; gap: 5px; align-items: flex-start;"&gt;
+  &lt;img src="https://static.simonwillison.net/static/2026/sonnet-max.webp" alt="Sonnet 5.6 max: flat cartoon illustration of a white pelican in a teal scarf riding a red bicycle along a beachside road. Its orange legs reach the pedals, its wing tips grip the handlebars, and a wicker basket on the front holds a grumpy-looking blue fish. Sun, clouds and sea in the background." style="flex: 1 1 0; min-width: 0; width: 50%; height: auto;" /&gt;
+  &lt;img src="https://static.simonwillison.net/static/2026/opus-max.webp" alt="Opus 5.6 max: a very similar flat cartoon illustration of a white pelican riding a red bicycle along a beachside road, this time with a red scarf streaming behind it. The front wicker basket holds a blue fish and a fish tail, the sun has a soft glow, and there is a small red sailboat out on the sea." style="flex: 1 1 0; min-width: 0; width: 50%; height: auto;" /&gt;
+&lt;/div&gt;
+&lt;p style="margin-top: 1em"&gt;Meanwhile, Anthropic's Alex Albert &lt;a href="https://twitter.com/alexalbert__/status/2135100921264971953"&gt;ran his own variant&lt;/a&gt;:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;code&gt;A pelican riding a bicycle. Take it as far as it can possibly go.&lt;/code&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Plus &lt;a href="https://twitter.com/alexalbert__/status/2135103654160220499"&gt;undisclosed notes&lt;/a&gt; on the tools it had access to, such as Blender.&lt;/p&gt;
+&lt;p&gt;The video Opus 5.6 produced is pretty special:&lt;/p&gt;
+
+&lt;video controls="controls" playsinline="playsinline" preload="none" width="1280" height="720" poster="https://static.simonwillison.net/static/2026/alex-pelican.jpeg"&gt;
+  &lt;source src="https://static.simonwillison.net/static/2026/alex-pelican.mp4" type="video/mp4" /&gt;
+&lt;/video&gt;
+
+&lt;p style="margin-top: 1em"&gt;(Coincidentally enough, I helped rescue a pelican with an injured wing from our local docks just last week!)&lt;/p&gt;
+&lt;h4 id="sonnet-5-6-is-likely-the-new-best-free-model"&gt;Sonnet 5.6 is likely the new best free model&lt;/h4&gt;
+&lt;p&gt;I haven't spent much time with Sonnet 5.6 yet, but it's worth noting that Anthropic have rolled that model out as the free tier for their consumer-facing Claude product. I believe that means that Sonnet 5.6 now represents the frontier in terms of freely available models.&lt;/p&gt;
+&lt;h4 id="is-the-frontier-december-model-generation-complete-"&gt;Is the frontier December model generation complete?&lt;/h4&gt;
+&lt;p&gt;December has become a popular month to drop new models. The three big labs have all shown their hands now - it looks like we'll be going into the New Year with Opus 5.6, Gemini 4 Neon, and GPT-6.3 Astra as the frontier models to get our teeth into.&lt;/p&gt;
+&lt;p&gt;Will we get any Chinese model drops before the end of the year? DeepSeek have a track record of releasing models on or after Christmas day - their ground-breaking DeepSeek v3 launched &lt;a href="https://simonwillison.net/2024/Dec/25/deepseek-v3/"&gt;on Christmas day 2024&lt;/a&gt;, and I wouldn't be surprised to see another disruptive model release from them some time in the next few days.&lt;/p&gt;
+    
+        &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/ai"&gt;ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/generative-ai"&gt;generative-ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/llms"&gt;llms&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/anthropic"&gt;anthropic&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/claude"&gt;claude&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/pelican-riding-a-bicycle"&gt;pelican-riding-a-bicycle&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/llm-release"&gt;llm-release&lt;/a&gt;&lt;/p&gt;
+    
+
+</summary><category term="ai"/><category term="generative-ai"/><category term="llms"/><category term="anthropic"/><category term="claude"/><category term="pelican-riding-a-bicycle"/><category term="llm-release"/></entry><entry><title>Datasette Files (Datasette Advent Day 21)</title><link href="https://simonwillison.net/2026/Dec/21/datasette-files/" rel="alternate"/><published>2026-12-21T20:27:51+00:00</published><updated>2026-12-21T20:27:51+00:00</updated><id>https://simonwillison.net/2026/Dec/21/datasette-files/</id><summary type="html">
+    
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://datasette.io/videos/day-21-datasette-files"&gt;Datasette Files (Datasette Advent Day 21)&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;a href="https://github.com/datasette/datasette-files"&gt;datasette-files&lt;/a&gt; is a plugin that adds file storage and management to Datasette.&lt;/p&gt;
+&lt;p&gt;File content is stored in a BLOB table, on the filesystem, or in object storage using plugins like &lt;a href="https://github.com/datasette/datasette-files-s3"&gt;datasette-files-s3&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Files can be attached to existing rows, or you can populate a table automatically with a row for every file in an uploaded batch.&lt;/p&gt;
+&lt;p&gt;You can &lt;a href="https://lite.datasette.io/?install=datasette/datasette-files@37b8563&amp;amp;root=1&amp;amp;data=1#/-/files"&gt;preview it in your browser&lt;/a&gt; using Datasette Lite.&lt;/p&gt;
+&lt;p&gt;&lt;lite-youtube videoid="m_CXDoCtn1Q" js-api="js-api"
+  title="Datasette Files (Datasette Advent Day 21)"
+  playlabel="Play: Datasette Files (Datasette Advent Day 21)"
+&gt; &lt;/lite-youtube&gt;
+
+
+    &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/youtube"&gt;youtube&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/datasette"&gt;datasette&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/datasette-lite"&gt;datasette-lite&lt;/a&gt;&lt;/p&gt;
+
+
+
+</summary><category term="youtube"/><category term="datasette"/><category term="datasette-lite"/></entry><entry><title>Fetching and streaming user-provided URLs with safehttpx</title><link href="https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/" rel="alternate"/><published>2026-12-21T04:55:00+00:00</published><updated>2026-12-21T04:55:00+00:00</updated><id>https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/</id><summary type="html">
+    
+        &lt;p&gt;&lt;strong&gt;Research:&lt;/strong&gt; &lt;a href="https://github.com/simonw/research/tree/main/safehttpx-evaluation#readme"&gt;Fetching and streaming user-provided URLs with safehttpx&lt;/a&gt;&lt;/p&gt;
+        &lt;p&gt;Making user-initiated HTTP requests from inside a web application is a surprisingly gnarly problem.&lt;/p&gt;
+&lt;p&gt;You need to consider attacks like &lt;a href="https://en.wikipedia.org/wiki/Server-side_request_forgery"&gt;Server-side request forgery&lt;/a&gt;, where an attacker uses your server to proxy access to something they could not otherwise access, such as the AWS EC2 &lt;code&gt;http://169.254.169.254/latest/meta-data/&lt;/code&gt; endpoint.&lt;/p&gt;
+&lt;p&gt;You need protection against maliciously large responses, or tarpit URLs that tie up your client by trickling back content at a deliberately slow speed.&lt;/p&gt;
+&lt;p&gt;You need to watch out for &lt;a href="https://en.wikipedia.org/wiki/DNS_rebinding"&gt;DNS rebinding attacks&lt;/a&gt;, where you resolve DNS from an attacker's server which then switches the response to something malicious in between your initial check and your final response.&lt;/p&gt;
+&lt;p&gt;I went looking for a Python library for this and found &lt;a href="https://github.com/gradio-app/safehttpx"&gt;safehttpx&lt;/a&gt;, recently reworked on top of &lt;a href="https://github.com/pydantic/httpx2"&gt;httpx2&lt;/a&gt; by Gradio. Here's a research report where I had Codex + GPT-6.3 Astra evaluate the library for me.&lt;/p&gt;
+    
+    
+        &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/sandboxing"&gt;sandboxing&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/python"&gt;python&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/httpx"&gt;httpx&lt;/a&gt;&lt;/p&gt;
+    
+
+</summary><category term="sandboxing"/><category term="python"/><category term="httpx"/></entry><entry><title>The &lt;datasette-lite&gt; Web Component (Datasette Advent Day 20)</title><link href="https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/" rel="alternate"/><published>2026-12-20T22:50:17+00:00</published><updated>2026-12-20T22:50:17+00:00</updated><id>https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/</id><summary type="html">
+    
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://datasette.io/videos/day-20-datasette-lite-web-component"&gt;The &amp;lt;datasette-lite&amp;gt; Web Component (Datasette Advent Day 20)&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;a href="https://lite.datasette.io/"&gt;Datasette Lite&lt;/a&gt; runs Datasette entirely in your web browser using Pyodide and WebAssembly - see &lt;a href="https://datasette.io/videos/day-4-datasette-lite"&gt;this previous video&lt;/a&gt; for more on how that works.&lt;/p&gt;
+&lt;p&gt;Until recently, self-hosting Datasette Lite on your own site has been an undocumented and convoluted process. I've just released a &lt;a href="https://www.npmjs.com/package/datasette-lite"&gt;datasette-lite npm package&lt;/a&gt; which turns Datasette Lite into a reusable Web Component - something you can install with &lt;code&gt;npm&lt;/code&gt; or load directly from a CDN.&lt;/p&gt;
+&lt;p&gt;The new &lt;a href="https://lite.datasette.io/npm/"&gt;Datasette Lite Web Component configuration tool&lt;/a&gt; provides a UI for configuring Datasette Lite plus copy-paste HTML you can drop into any application to load it from &lt;a href="https://unpkg.com"&gt;UNPKG&lt;/a&gt; and display your own data.&lt;/p&gt;
+&lt;p&gt;&lt;lite-youtube videoid="-UymVrp2UnA" js-api="js-api"
+  title="The datasette-lite Web Component (Datasette Advent Day 20)"
+  playlabel="Play: The datasette-lite Web Component (Datasette Advent Day 20)"
+&gt; &lt;/lite-youtube&gt;
+
+
+    &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/youtube"&gt;youtube&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/datasette"&gt;datasette&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/web-components"&gt;web-components&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/datasette-lite"&gt;datasette-lite&lt;/a&gt;&lt;/p&gt;
+
+
+
+</summary><category term="youtube"/><category term="datasette"/><category term="web-components"/><category term="datasette-lite"/></entry><entry><title>How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)</title><link href="https://simonwillison.net/2026/Dec/19/datasette-io/" rel="alternate"/><published>2026-12-19T23:56:01+00:00</published><updated>2026-12-19T23:56:01+00:00</updated><id>https://simonwillison.net/2026/Dec/19/datasette-io/</id><summary type="html">
+    
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://datasette.io/videos/day-19-how-datasette-io-works"&gt;How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+A behind-the-scenes look at how &lt;a href="https://datasette.io/"&gt;datasette.io&lt;/a&gt; runs on top of Datasette, how the new &lt;a href="https://datasette.io/advent"&gt;Advent calendar&lt;/a&gt; works, and how the video transcript pages are constructed using MacWhisper and Claude Code. See also &lt;a href="https://simonwillison.net/2021/Jul/28/baked-data/"&gt;The Baked Data architectural pattern&lt;/a&gt; and the &lt;a href="https://github.com/simonw/datasette.io"&gt;simonw/datasette.io&lt;/a&gt; repository on GitHub.&lt;/p&gt;
+&lt;p&gt;&lt;lite-youtube videoid="g3VUzwIihqU" js-api="js-api"
+  title="How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)"
+  playlabel="Play: How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)"
+&gt; &lt;/lite-youtube&gt;
+
+
+    &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/youtube"&gt;youtube&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/datasette"&gt;datasette&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/baked-data"&gt;baked-data&lt;/a&gt;&lt;/p&gt;
+
+
+
+</summary><category term="youtube"/><category term="datasette"/><category term="baked-data"/></entry><entry><title>Quoting Maciej Cegłowski</title><link href="https://simonwillison.net/2026/Dec/19/maciej-ceglowski/" rel="alternate"/><published>2026-12-19T21:53:24+00:00</published><updated>2026-12-19T21:53:24+00:00</updated><id>https://simonwillison.net/2026/Dec/19/maciej-ceglowski/</id><summary type="html">
+    &lt;blockquote cite="https://idlewords.com/2026/12/notes_from_atop_the_ai_summit.htm"&gt;&lt;p&gt;There was a sharp divide between participants who used AI coding assistants in their work, and those who had only interacted with them in text. Anyone who wrote code or massaged data with AI help was completely persuaded that AI was a transformative technology, while participants in the humanities and social sciences were more inclined to dismiss AI as an overhyped engine for turning mass copyright violations into bad student writing.&lt;/p&gt;
+&lt;p&gt;It was hard to argue across this code/text divide without sounding condescending or like a cult member.&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p class="cite"&gt;&amp;mdash; &lt;a href="https://idlewords.com/2026/12/notes_from_atop_the_ai_summit.htm"&gt;Maciej Cegłowski&lt;/a&gt;, Notes From Atop the AI Summit&lt;/p&gt;
+
+    &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/maciej-ceglowski"&gt;maciej-ceglowski&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/coding-agents"&gt;coding-agents&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/generative-ai"&gt;generative-ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/ai"&gt;ai&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/llms"&gt;llms&lt;/a&gt;&lt;/p&gt;
+
+
+
+</summary><category term="maciej-ceglowski"/><category term="coding-agents"/><category term="generative-ai"/><category term="ai"/><category term="llms"/></entry><entry><title>Search open data portals and import data into Datasette (Datasette Advent Day 18)</title><link href="https://simonwillison.net/2026/Dec/18/search-open-data-portals/" rel="alternate"/><published>2026-12-18T21:31:00+00:00</published><updated>2026-12-18T21:31:00+00:00</updated><id>https://simonwillison.net/2026/Dec/18/search-open-data-portals/</id><summary type="html">
+    
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://datasette.io/videos/day-18-search-open-data-portals"&gt;Search open data portals and import data into Datasette (Datasette Advent Day 18)&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+Two new plugins for Datasette Advent today:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/datasette/datasette-import-from-url"&gt;datasette-import-from-url&lt;/a&gt; provides a UI for pasting in a URL to CSV, TSV, and JSON data to import into a table&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/datasette/datasette-open-data-search"&gt;datasette-open-data-search&lt;/a&gt; searches &lt;a href="https://en.wikipedia.org/wiki/Socrata"&gt;Socrata&lt;/a&gt; government open data portals for URLs to data, then pre-populates the import-from-url form to kick off those imports.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;You can try them out &lt;a href="https://lite.datasette.io/?install=datasette-open-data-search&amp;amp;root=1&amp;amp;data=1#/-/open-data"&gt;directly in Datasette Lite&lt;/a&gt; in your browser.&lt;/p&gt;
+&lt;p&gt;&lt;lite-youtube videoid="oFLKMW2BvLA" js-api="js-api"
+  title="Search open data portals and import data into Datasette (Datasette Advent Day 18)"
+  playlabel="Play: Search open data portals and import data into Datasette (Datasette Advent Day 18)"
+&gt; &lt;/lite-youtube&gt;
+
+
+    &lt;p&gt;Tags: &lt;a href="https://simonwillison.net/tags/open-data"&gt;open-data&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/youtube"&gt;youtube&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/datasette"&gt;datasette&lt;/a&gt;, &lt;a href="https://simonwillison.net/tags/datasette-lite"&gt;datasette-lite&lt;/a&gt;&lt;/p&gt;
+
+
+
+</summary><category term="open-data"/><category term="youtube"/><category term="datasette"/><category term="datasette-lite"/></entry></feed>

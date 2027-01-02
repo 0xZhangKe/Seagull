@@ -1,0 +1,11 @@
+{
+  "id": "bb0100be073d982c4ee58175",
+  "title": "WireGuard VPN on DD-WRT router with dynamic IP",
+  "summary": "WireGuard is a great network tunnel/VPN, very fast and reliable, but for me it has one downside: I have to update the config file every time I reboot my router or modem, because the IP from my ISP change every time. So I solved this trouble using a dynamic DNS service provider (in my case noIP), so now every time the router/modem change the WAN IP, my iPhon…",
+  "content": "<p>WireGuard is a great network tunnel/VPN, very fast and reliable, but for me it has one downside: I have to update the config file every time I reboot my router or modem, because the IP from my ISP change every time.\nSo I solved this trouble using a dynamic DNS service provider (in my case noIP), so now every time the router/modem change the WAN IP, my iPhone and Macbook change the WireGuard configuration and they can connect automatically to the new IP of my home router and I’m connected to my home LAN plus I can use my Pi-Hole adblocker also via mobile or outside my home.\nFirst of all you need a router flashed with DD-WRT, then activate the WireGuard tunnel with your configs, here’s mine:</p>",
+  "image": null,
+  "publishedAt": "2021-08-03T00:00:00Z",
+  "sourceId": "6c554f37530d6ee2",
+  "sourceTitle": "etcetera",
+  "link": "https://giuliomagnifico.blog/post/2021-08-03-wireguard-dd-wrt-dynamic-ip/"
+}

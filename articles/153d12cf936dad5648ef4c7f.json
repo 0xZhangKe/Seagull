@@ -1,0 +1,11 @@
+{
+  "id": "153d12cf936dad5648ef4c7f",
+  "title": "Backdoor in Debian Linux",
+  "summary": "Google just discovered a backdoor in Debian Linux: During an audit of Debian packages, we discovered a backdoor in anacron affecting versions 2.3-46 through 2.3-53. This backdoor allows an attacker to run a 4KB payload matching a specific sha256 hash as root. The specific payload is unknown, but presumably is a stager that runs additional code. This backdoo…",
+  "content": "<p>Google just discovered a <a href=\"https://www.openwall.com/lists/oss-security/2026/12/24/12\" target=\"_blank\" rel=\"noopener noreferrer\">backdoor</a> in Debian Linux:</p>\n<blockquote><p>During an audit of Debian packages, we discovered a backdoor in anacron affecting versions 2.3-46 through 2.3-53. This backdoor allows an attacker to run a 4KB payload matching a specific sha256 hash as root. The specific payload is unknown, but presumably is a stager that runs additional code.</p>\n<p>This backdoor was added in<br>\n<a href=\"https://salsa.debian.org/debian/anacron/-/commit/2ae4c0027845700e4ac8a9031c1804a0b318c8eb\" target=\"_blank\" rel=\"noopener noreferrer\">https://salsa.debian.org/debian/anacron/-/commit/2ae4c0027845700e4ac8a9031c1804a0b318c8eb</a><br>\nto fix <a href=\"https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1120956\" target=\"_blank\" rel=\"noopener noreferrer\">https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1120956</a>, a bug<br>\nreported by the author of the commit. The bug fix adds support for checking the hashes of anacron files, but hides a backdoor in the new code.</p></blockquote>\n<p>That’s one year between when the backdoor was inserted and when it was discovered. One of my hopes for automatic AI vulnerability finding is that it will become a lot harder to slip backdoors into software.</p>\n<p>Slashdot <a href=\"https://it.slashdot.org/story/26/12/27/0626242/debian-anacron-backdoor-discovered-in-recent-security-audit\" target=\"_blank\" rel=\"noopener noreferrer\">thread</a>.</p>",
+  "image": null,
+  "publishedAt": "2026-12-28T12:03:41Z",
+  "sourceId": "785b58e8749bd508",
+  "sourceTitle": "Schneier on Security",
+  "link": "https://www.schneier.com/blog/archives/2026/12/backdoor-in-debian-linux.html"
+}

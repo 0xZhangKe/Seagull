@@ -1,0 +1,165 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" media="screen" href="/~files/atom-premium.xsl"?>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:feedpress="https://feed.press/xmlns" xmlns:media="http://search.yahoo.com/mrss/" xmlns:podcast="https://podcastindex.org/namespace/1.0">
+  <feedpress:locale>en</feedpress:locale>
+  <link rel="hub" href="https://feedpress.superfeedr.com/"/>
+  <title>Allen Pike</title>
+  <link href="https://www.allenpike.com/"/>
+  <link type="application/atom+xml" rel="self" href="https://feeds.allenpike.com/feed/"/>
+  <updated>2026-12-31T23:45:30+00:00</updated>
+  <id>https://allenpike.com/</id>
+  <author>
+    <name>Allen Pike</name>
+  </author>
+  <icon>https://www.allenpike.com/apple-touch-icon.png</icon>
+  <entry>
+    <id>https://allenpike.com/2026/cloudflare-workers-surprise</id>
+    <link type="text/html" rel="alternate" href="https://www.allenpike.com/2026/cloudflare-workers-surprise"/>
+    <title>Cloudflare Workers' Surprising Tokens</title>
+    <updated>2026-12-31T23:45:30+00:00</updated>
+    <author>
+      <name>Allen Pike</name>
+      <uri>https://allenpike.com/</uri>
+    </author>
+    <content type="html"><![CDATA[<p>Welcome to 2027. We’re all security engineers now?</p>
+<p>Luckily, Cloudflare makes a lot of security stuff surprisingly pleasant and easy. Almost too easy!</p>
+<p>You can turn on DNSSEC with one switch. I don’t know how it works exactly either, but Cloudflare does. You can ensconce your web app in Cloudflare’s Security Rules, rejecting a lot of bot nonsense<sup id="footnote-1" role="doc-noteref"><a href="https://www.allenpike.com#fn:1" class="footnote" rel="footnote">1</a></sup>. Rate limiting, DDoS protection, all sorts of wholesome stuff.</p>
+<p>Use Cloudflare’s platform for long, and you’ll get to thinking. “Well, this is a whole lot nicer than AWS. And it’s less NextJS-brained than Vercel. What else can I move to Cloudflare?” And the answer is, a lot!<sup id="footnote-2" role="doc-noteref"><a href="https://www.allenpike.com#fn:2" class="footnote" rel="footnote">2</a></sup></p>
+<h2 id="and-it-ll-be-super-secure-right" tabindex="-1">And it’ll be super secure, right?</h2>
+<p>My favourite security principle is to make things simpler. And what’s simpler than a static site?</p>
+<p>With Workers Builds you just push to git and your site’s live. No runtime for attackers to probe. No need to pass credentials to a separate CI build. Simple systems! Narrow access! Cloudflare all the things! Great!</p>
+<p>But recently I noticed something about Workers that was <em>not</em> great. One of my unrelated Cloudflare resources had an evil all-bucket API token associated with it. Boo!</p>
+<div class="centered">
+<img style='max-width: 100%' src="https://www.allenpike.com/images/2026/cloudflare-workers-token.png" alt="Cloudflare lists a Workers Builds token with Admin Read &amp; Write permission for all buckets." />
+<span class="caption">-10 points for creating an overbroad token, +5 points for calling attention to it.</span>
+</div>
+<p>Worse, this token could act as me, an admin! Worse, it had a horde of other permissions I didn’t even recognize! Worse, it was auto-created by Cloudflare!</p>
+<p>Before things get even worse, a brief explanation.</p>
+<h2 id="a-greedy-default-loaded-and-aimed-at-one-s-foot" tabindex="-1">A greedy default, loaded and aimed at one’s foot</h2>
+<p>During setup, Workers Builds creates and uses an API token so it can deploy your Workers when a git push happens. The default token <a href="https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#api-token">is documented as being broad</a> but in my testing is now even broader<sup id="footnote-3" role="doc-noteref"><a href="https://www.allenpike.com#fn:3" class="footnote" rel="footnote">3</a></sup>, granting 28 permissions including some on all zones and accounts.</p>
+<p>In 2025, we might have said, sweet. Cloudflare defaults to creating a token for you, so you can deploy things. And it’s holding the token, so no sweat. Refreshing really, a much better experience than AWS IAM’s Giant Ball of Rusty Spikes.</p>
+<p>But in the year since, roving packs of AI agents have started trying to hack everybody’s junk. We’re inundated with “here’s how attackers used our CI against us” blog posts. As such, founders’ list of things to contemplate in the shower newly includes “how can we defend customer data, even if malicious code got pushed to our repo?”</p>
+<p>Now, you might propose the approach of “don’t merge malicious code, dummy.” And yes, good policy, very wise.</p>
+<p>But escalating “our designer’s GitHub token merged a hacked dependency to staging.fajita.co” into “attacker read the secret fajita recipe databases and has sold them to our mortal enemies” violates at least four security principles<sup id="footnote-4" role="doc-noteref"><a href="https://www.allenpike.com#fn:4" class="footnote" rel="footnote">4</a></sup>.</p>
+<p>So yeah, all things being equal, <em>maybe don’t give Workers CI a token with account-wide admin access to your storage</em>.</p>
+<h2 id="okay-so-just-trim-the-credential-yeesh" tabindex="-1">Okay so just trim the credential, yeesh</h2>
+<p>Sounds good, let’s trim the Workers Builds API token, removing permissions it doesn’t need. It’s a little tricky to tell what it needs, but apparently a simple static build with Workers Builds succeeds as long as the token has “<strong>Workers: Edit</strong>”, so that’s all they get from me.</p>
+<p>Doing this <em>greatly</em> reduces the access a compromised Workers Builds process would get! Except.</p>
+<p>Except…</p>
+<p><strong>Workers: Edit.</strong> The build can… edit itself? <em>Does that include editing what it can access?</em></p>
+<p>Yes! It’s <a href="https://developers.cloudflare.com/workers/authorization/#bindings">documented</a>:</p>
+<blockquote>
+<p>To deploy a Worker that has <a href="https://developers.cloudflare.com/workers/runtime-apis/bindings/">bindings</a> to resources like Workers KV, R2, or D1, you need Editor access to the Worker. You do not need separate permissions on the bound resources to deploy the Worker.</p>
+</blockquote>
+<p>So any user or token with <strong>Editor</strong> on a Worker can edit the Worker to bind it to, say, your R2 bucket and all your fajita recipes. <strong>Which means, today, any user or pushed code that can build any Worker on an account can also, basically, read your account’s junk.<sup id="footnote-5" role="doc-noteref"><a href="https://www.allenpike.com#fn:5" class="footnote" rel="footnote">5</a></sup></strong></p>
+<p>It seems like you <em>should</em> be able to close this off – and Claude will certainly coach you into creating narrower tokens that will, unfortunately, still have this problem<sup id="footnote-6" role="doc-noteref"><a href="https://www.allenpike.com#fn:6" class="footnote" rel="footnote">6</a></sup>. You can sort of mitigate it, but I haven’t found a satisfying solution yet.</p>
+<p>One workaround is to create a separate Cloudflare account, as long as the Workers CI you’re trying to isolate uses a separate domain?</p>
+<p>So for now, the situation with Workers is:</p>
+<ol>
+<li>To deploy any Worker, a token necessarily needs to be able to add bindings from that Worker to any storage in the Cloudflare account.</li>
+<li>Treat your Workers: Edit permissions, build triggers, and Cloudflare storage accordingly</li>
+</ol>
+<h2 id="don-t-panic" tabindex="-1">Don’t Panic</h2>
+<p>The default token is poorly configured, and not being able to restrict a deploy token’s account-wide binding privileges is annoying. On the other hand:</p>
+<ol>
+<li>It’s documented behaviour,</li>
+<li>It’s only exploitable if you have another security breach first,</li>
+<li>Cloudflare being thoughtful about adding permission complexity is part of why it’s easier to work with than AWS.</li>
+</ol>
+<p>New, <a href="https://blog.cloudflare.com/workers-granular-authorization/">finer-grained Workers access tokens</a> did ship in September and are “<a href="https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#api-token">coming soon</a>” to Workers Builds, at which time I expect they’ll improve the default deploy token’s scoping.</p>
+<p>For the “anyone who can deploy a Worker can also bind it to any storage” issue, I’ll also send <a href="https://github.com/apike/cf-workers-binding-demo">a GitHub project that illustrates it</a> to a couple of the fine folks at Cloudflare, and will report back if I learn of any further mitigations or improvements. AWS already has two separate defenses against this<sup id="footnote-7" role="doc-noteref"><a href="https://www.allenpike.com#fn:7" class="footnote" rel="footnote">7</a></sup>, so it can be done!</p>
+<p>And one final point: I know it’s scary out there. But the underlying security principles haven’t changed. By working together, with help from folks like Cloudflare, we’ll all get better software with safer defaults, up and down the stack. We’ll build a better internet.</p>
+<p><em>Then</em> we’ll break out that secret fajita recipe.</p>
+<div class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn:1" role="doc-endnote">
+<p>NB: Cloudflare’s WAF and other Security Rules only protect you from traffic that actually goes through them. Your wrapped origins can reject non-Cloudflare IPs, but attackers occasionally get Cloudflare user accounts, so you need to verify that traffic to your origin actually went through your Zone. <a href="https://www.allenpike.com#footnote-1" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:2" role="doc-endnote">
+<p>While Workers (their Lambda-like) and R2 (their S3-like) are well-known, Cloudflare also has D1 (a Turso-like hosted SQLite), KV (a DynamoDB-like), Containers and Queues (50 points for straightforward product naming), and a cavalcade of others. <a href="https://www.allenpike.com#footnote-2" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:3" role="doc-endnote">
+<p>Testing today, a default token got Edit on Workers Scripts, R2, KV, D1, Queues, Vectorize, Hyperdrive, Secrets Store, Containers, Cloudchamber, Workers AI, AI Gateway, AI Search, Browser Run, Artifacts, and Pipelines, plus Connectivity Directory Bind, for the whole account. On “All zones across all accounts”, it got Edit on Workers Routes, SSL and Certificates, and Email Routing Rules. So, a lot. <a href="https://www.allenpike.com#footnote-3" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:4" role="doc-endnote">
+<p>“Defense in depth”, “principle of least privilege”, “secure by default”, and “don’t store priceless recipes in R2 dude, if they’re so secret put them in 1Password or something.” <a href="https://www.allenpike.com#footnote-4" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:5" role="doc-endnote">
+<p>This binding issue applies to most, but not all Cloudflare storage. For one, you can’t bind info like account admin or domain settings to a Worker at all. For Secrets Store and Workers VPC specifically, binding a Worker requires extra permissions. For other storage, the Worker Editor needs to know the name or ID of the asset it wants to read before it can be bound, so there can be some security through obscurity – as long as Workers: Edit doesn’t let them read the IDs from some other Worker in the account. <a href="https://www.allenpike.com#footnote-5" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:6" role="doc-endnote">
+<p>One interesting narrower token that can deploy a Worker is the newer Account-level token, which can be scoped to only Edit one Worker. Obviously these are preferable to User-level tokens, but they’re still only “<a href="https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#api-token">coming soon</a>” for Workers Builds. You can use the new tokens from your own CI, <em>but</em> these tokens can still Edit the Worker they’re used to deploy – meaning that by binding, they can expand what the Worker in question is able to read to most storage in the Cloudflare account. 🫠 <a href="https://www.allenpike.com#footnote-6" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:7" role="doc-endnote">
+<p>A Lambda’s access credentials are defined separately from its deployment, and for S3 a bucket policy can add additional conditions before access is allowed. <a href="https://www.allenpike.com#footnote-7" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+  </ol>
+</div>
+]]></content>
+  </entry>
+  <entry>
+    <id>https://allenpike.com/2026/how-mcps-became-connectors</id>
+    <link type="text/html" rel="alternate" href="https://www.allenpike.com/2026/how-mcps-became-connectors"/>
+    <title>Nobody Knows What to Call an MCP</title>
+    <updated>2026-12-29T22:38:00+00:00</updated>
+    <author>
+      <name>Allen Pike</name>
+      <uri>https://allenpike.com/</uri>
+    </author>
+    <content type="html"><![CDATA[<p>I did so much research for <a href="https://www.instagram.com/p/DhSC2AesnkV/">a video on why MCPs are usually not called MCPs</a> that I had to turn it into a post on the Powerplant blog – which led to more research, and… let’s just say there’s a good reason most AI engineers can’t explain <a href="https://usepowerplant.com/blog/how-mcps-became-connectors/">the difference between an integration and a connector.</a></p>
+<blockquote>
+<p>For its part, ChatGPT went with calling remote MCPs “Apps” instead. So in a gesture of cooperation, 3 days later Claude switched to also calling them “Apps”.</p>
+<p>Just kidding! They called them “Plugins”.</p>
+</blockquote>
+<p>I’d totally forgotten about half of these. Cripes.</p>
+]]></content>
+  </entry>
+  <entry>
+    <id>https://allenpike.com/2026/five-logins-and-naming-things</id>
+    <link type="text/html" rel="alternate" href="https://www.allenpike.com/2026/five-logins-and-naming-things"/>
+    <title>The Curse of Six Logins</title>
+    <updated>2026-11-30T23:45:30+00:00</updated>
+    <author>
+      <name>Allen Pike</name>
+      <uri>https://allenpike.com/</uri>
+    </author>
+    <content type="html"><![CDATA[<p>A large, venerable Rails monolith was finally getting a new, modern authentication system. Turbocharged by the power of agents, this work was meant to move 10x faster than it would have before AI.</p>
+<p>And some of it was indeed moving quickly! But there was a problem.</p>
+<p><strong>The agents didn’t know what a login was.</strong></p>
+<p>Sure, there was a user’s <code>login</code> – their username. But there was also their <code>logins</code> – their active sessions. There was also a frontend login form where users entered their <code>login</code> and created a <code>login</code> managed by a JavaScript <code>LoginController</code>. This all ran through a different, massive, server-side <code>LoginsController</code>, not to be confused with the <code>Login</code> model, which in some cases could be instantiated without having a <code>login</code> at all – say, via Google. On top of that were years of accreted login concepts from dependencies and acquisitions, plus a half-finished attempt to modernize auth back in ’21 called <code>login-service</code> – alongside its dutiful companion <code>LoginService</code>.</p>
+<p>There were a lot of logins – and agents kept conflating them, making untrue assumptions.</p>
+<p>Now, humans have some tolerance for muddy, ambiguous terms. We have to work out the difference between “to”, “too”, and “two” by the time we’re 2.</p>
+<p>But even at age 42, we struggle with it. Adults still get into heated arguments about whether broken UX counts as a bug, even if it conforms to the spec.<sup id="footnote-1" role="doc-noteref"><a href="https://www.allenpike.com#fn:1" class="footnote" rel="footnote">1</a></sup> Without shared vocabulary, teams struggle to communicate or persuade.</p>
+<p>Computers, born to think symbolically, have it even worse. Transformers helped (<a href="https://blog.google/products-and-platforms/products/search/search-language-understanding-bert/">Google’s 2019 blog post about introducing BERT to search</a> highlights how awful disambiguation was before them) but fundamentally, LLMs struggle with ambiguous and inconsistent nouns. Give coding agents different terms for the same thing, mixed with different things that use the same term, and you’re gonna have a bad time.<sup id="footnote-2" role="doc-noteref"><a href="https://www.allenpike.com#fn:2" class="footnote" rel="footnote">2</a></sup></p>
+<h2 id="your-mission-if-you-choose-to-accept-it" tabindex="-1">Your mission, if you choose to accept it</h2>
+<p>We know that AI has made certain coding skills unimportant, but <a href="https://www.youtube.com/watch?v=v4F1gFy-hqg">architecture fundamentals are more important than ever</a>. Perhaps the most important of the remaining human responsibilities is naming things.</p>
+<p>As one of <a href="https://martinfowler.com/bliki/TwoHardThings.html">the two hard problems</a>, it’s perhaps unsurprising that LLMs aren’t great at naming things.</p>
+<p>They’re good at brainstorming potential ideas for names for things, asking questions that refine clear naming criteria, and – in the case of Fable 5 – making up metaphorical neologisms off the top of their head and threading those through your codebase like brainrot spaghetti. But having the awareness to insist on clear and consistent naming, and maintaining this across a project? That’s a core human responsibility.</p>
+<p>Now. I know a few of you Domain-Driven Design folks have your hands up, insistently up, like you’re kind of wiggling in your seat and need to hold your upright arm with your other hand for support. You’re saying something like, “Good grief, Allen, we’ve been telling you that rigorous modelling of domain terminology is necessary for 20 years!” And it’s true. You have been saying that.</p>
+<p>And for like 17 of those years I would have said, “That’s all good in theory, but it’s a lot of work, and we have a lot of code to type over here, and of course we work to choose good names and address noun confusion when it comes up, but rigorously renaming things across a large repo is a lot of busywork, and it’s not like some massively parallel agent is poised to rapidly spread, distort, and compound the unclear terminology in our codebase like a raging wildfire.”</p>
+<p>But now there is such a menace. And renaming things has never been easier. Thus, human attention spent on clarity and architecture is now higher leverage.</p>
+<p>So let’s get our house in order.</p>
+<h2 id="ubiquitous-language-by-any-other-name" tabindex="-1">Ubiquitous language by any other name</h2>
+<p>The core workhorse is a term definition doc – also called a Glossary, or if you want to be genuine DDD™, “ubiquitous language”. It’s the set of nouns your team, code, and agents consistently use throughout a part of your system.</p>
+<p>While Matt Pocock (naturally) has <a href="https://www.aihero.dev/skills-grill-with-docs">a skill for creating GLOSSARY.md files</a>, you can get pretty far just with asking Claude to review the code and ask you questions about a feature or domain until it can write a concise and minimal set of terms in simple English. Once you and your agent agree it’s clear and as simple as can be, likewise work through it with another team member.</p>
+<p>When we were building Powerplant, our model for usage – how much a given session, PR, or recurring agent mistake had cost – grew complex as we added support for more vendors’ and harnesses’ reporting of usage. (For example, Anthropic and OpenAI disagree on whether <code>input_tokens</code> includes cached input, which led us into parallel implementations instead of a normalized underlying model.) Only when we worked through a simple but rigorous <code>cost-terms.md</code> did the system’s unnecessary complexity fall away, making us far faster at improving it.</p>
+<p>While it can feel frustratingly slow to iterate terminology docs and assess potential misunderstandings when you could be yeeting new features into the PR backlog, these docs pay off rapidly on teams that push coding agents hard. Not only can Claude rapidly fix and help prevent future inconsistencies in naming, but consistency and clarity will help team members write clearer prompts.</p>
+<p>That’s because with this sharper mental model, your team and agents will have less <a href="https://leaddev.com/ai/ai-coding-creates-two-kinds-of-debt-youre-only-measuring-one">comprehension debt</a>. Not just because it’s easier to understand what’s in the codebase, but because clarity makes it easier to build simpler, more elegant systems. Without consistent nouns, agents are unsure how things work, which spurs them to avoid changing what’s there and instead add parallel almost-identical concepts to your repo, compounding the illegibility of your system.</p>
+<p>And while software can’t formally verify that we’ve chosen clear, unambiguous nouns for our domain, it can help us apply these terms consistently, and it can <em>really</em> help turn them into a state machine or other formalization. We all dream of a system where invalid states can’t be represented at all – even when Steve, desperate after having blown his weekly Claude limit on Fable, attempts to elicit a PR from wee Haiku.</p>
+<h2 id="go-forth-and-name" tabindex="-1">Go forth and name</h2>
+<p>If you’re somebody who has traditionally seen discussions about defining terms and choosing component names as a pedantic waste of time, it’s time to reconsider your priors. Meanwhile, if you’re a pedantic person who always revelled in working out exactly what difference in term definitions was the root of a given disagreement, well… don’t let this new era go to your head.</p>
+<p>While our code-typing skills don’t matter anymore, our code governance matters more than ever. Governance? Well yes, but “governance” implies policy, where here I mean more like, responsibility. Or stewardship, since it’s a mix of care and responsibility. Yeah. Stewardship.</p>
+<div class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn:1" role="doc-endnote">
+<p>It does. <a href="https://www.allenpike.com#footnote-1" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:2" role="doc-endnote">
+<p>This is before you get to the fact that naming confusion screws up search and replace with <code>grep</code>, which agents are awesome at but only if your terms are consistent. <a href="https://www.allenpike.com#footnote-2" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+  </ol>
+</div>
+]]></content>
+  </entry>
+</feed>

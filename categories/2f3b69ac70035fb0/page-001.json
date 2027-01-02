@@ -1,0 +1,224 @@
+{
+  "items": [
+    {
+      "id": "863b3f9fb5886afa6742634c",
+      "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
+      "summary": "Standard prefill-decode disaggregation falls short for serving multimodal LLMs at scale. Here’s how we disaggregated the tokenizer and vision encoder to enable more efficient routing and greater throughput.",
+      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01MAJ6HRKC25689X276V1CN1VY.png",
+      "publishedAt": "2026-12-23T20:11:04Z",
+      "sourceId": "2f3b69ac70035fb0",
+      "sourceTitle": "The Cloudflare Blog",
+      "link": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "detailPath": "articles/863b3f9fb5886afa6742634c.json"
+    },
+    {
+      "id": "d0496f741bcdaa16354c0ad1",
+      "title": "Introducing Autonomous WAF: The attack is in the pattern",
+      "summary": "AI agents probe applications with requests that look harmless one at a time. Autonomous WAF watches how a zone's traffic behaves over minutes, spots attack campaigns and anomalies, and recommends a rule to stop them. It’s available in closed beta and will be an optional feature of Cloudflare WAF.",
+      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01MAFQB27PK20VCWVA8A9YXPAW.png",
+      "publishedAt": "2026-12-22T20:50:57Z",
+      "sourceId": "2f3b69ac70035fb0",
+      "sourceTitle": "The Cloudflare Blog",
+      "link": "https://blog.cloudflare.com/autonomous-waf/",
+      "detailPath": "articles/d0496f741bcdaa16354c0ad1.json"
+    },
+    {
+      "id": "2de5a098a82c4d91cc254313",
+      "title": "How we built UDP flood protection for Cloudflare Realtime",
+      "summary": "Cloudflare Realtime powers global, high-performance real-time products. After a traffic burst caused an incident in 2025, we built our own anti-DoS protection using eBPF socket filters at the edge.",
+      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01MAFFRWFRMCK943B4DKW7HVQF.png",
+      "publishedAt": "2026-12-22T18:28:16Z",
+      "sourceId": "2f3b69ac70035fb0",
+      "sourceTitle": "The Cloudflare Blog",
+      "link": "https://blog.cloudflare.com/dos-protection-stun-turn/",
+      "detailPath": "articles/2de5a098a82c4d91cc254313.json"
+    },
+    {
+      "id": "d01f411b11dedcaee391c97c",
+      "title": "Lessons from the front lines: Defending against AI-powered cyber attacks",
+      "summary": "Incident response calls have jumped 3,000% since December 1 as attackers deploy agentic frameworks against non-production sites, APIs, and stolen tokens. Here is how those attacks unfold and how to block them.",
+      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01MAFBE61HY3EWQ0STG87FT6KC.png",
+      "publishedAt": "2026-12-22T17:10:18Z",
+      "sourceId": "2f3b69ac70035fb0",
+      "sourceTitle": "The Cloudflare Blog",
+      "link": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+      "detailPath": "articles/d01f411b11dedcaee391c97c.json"
+    },
+    {
+      "id": "c4dd88d9b76c004a78f562aa",
+      "title": "Introducing global rate limiting",
+      "summary": "Cloudflare's new global rate limiting protects origin servers from highly distributed attacks. Learn how we built a tiered, push-based replication system to synchronize counters across our edge network without sacrificing performance.",
+      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01MA5RPWYA9WAV7ZK7EX43MSGN.png",
+      "publishedAt": "2026-12-21T14:00:00Z",
+      "sourceId": "2f3b69ac70035fb0",
+      "sourceTitle": "The Cloudflare Blog",
+      "link": "https://blog.cloudflare.com/global-rate-limiting/",
+      "detailPath": "articles/c4dd88d9b76c004a78f562aa.json"
+    },
+    {
+      "id": "418a0d97878e6bfc8fe44a6a",
+      "title": "Observing BGP during an RPKI outage",
+      "summary": "On November 18, 2026, the RIPE NCC published a renewed RPKI Trust Anchor certificate that caused an RPKI outage for some networks. Here we take a look at how this RPKI outage impacted BGP, and suggest mitigations for the future.",
+      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01MA5051ZK2Z7HG3N0AJFVK868.png",
+      "publishedAt": "2026-12-18T16:45:08Z",
+      "sourceId": "2f3b69ac70035fb0",
+      "sourceTitle": "The Cloudflare Blog",
+      "link": "https://blog.cloudflare.com/bgp-during-rpki-outage/",
+      "detailPath": "articles/418a0d97878e6bfc8fe44a6a.json"
+    },
+    {
+      "id": "4235214ebc6455e8ae7a8de0",
+      "title": "A year in milliseconds: 2026 Radar Year in Review",
+      "summary": "Bots became the majority of HTML requests, a World Cup final moved global traffic, Starlink reached remote corners of the map, and the Internet got more secure. Here's what Cloudflare Radar saw in 2026.",
+      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01M9XX5C0TG4M506VGWSYYBA3F.png",
+      "publishedAt": "2026-12-16T14:01:07Z",
+      "sourceId": "2f3b69ac70035fb0",
+      "sourceTitle": "The Cloudflare Blog",
+      "link": "https://blog.cloudflare.com/radar-2026-year-in-review/",
+      "detailPath": "articles/4235214ebc6455e8ae7a8de0.json"
+    },
+    {
+      "id": "7d67d2d882afc4c72f459d55",
+      "title": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
+      "summary": "Authenticate Workers to AWS, Google Cloud, Anthropic, and OpenAI with zero static keys, and without exposing OIDC JWTs or short-lived access tokens to your code, logs, or dependencies.",
+      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01M9Y4A19P58G7A74QPKAJRWP2.png",
+      "publishedAt": "2026-12-16T14:00:00Z",
+      "sourceId": "2f3b69ac70035fb0",
+      "sourceTitle": "The Cloudflare Blog",
+      "link": "https://blog.cloudflare.com/oidc-workers-bindings/",
+      "detailPath": "articles/7d67d2d882afc4c72f459d55.json"
+    },
+    {
+      "id": "fa6fc8919adb61bb62b67012",
+      "title": "So much crawling goes to waste. We looked at how to make it smarter.",
+      "summary": "About one in three crawler requests fetches something the crawler already has. Here's what we measured, why it happens, and what would help crawlers come back only when something has changed.",
+      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01MA0830F64FT4GD50V0G3RP2V.01MA0830RK6H82HGS7W3FN2D1E.png",
+      "publishedAt": "2026-12-16T14:00:00Z",
+      "sourceId": "2f3b69ac70035fb0",
+      "sourceTitle": "The Cloudflare Blog",
+      "link": "https://blog.cloudflare.com/crawler-waste-freshness/",
+      "detailPath": "articles/fa6fc8919adb61bb62b67012.json"
+    },
+    {
+      "id": "91efcbe247461986e3e461c6",
+      "title": "Building for the next era: Updates to Cloudflare’s Privacy Policy and Subscription Agreements",
+      "summary": "AI-driven attacks now move in minutes. We’ve updated our agreements, including to clarify how we power real-time defenses while keeping our customer privacy commitments intact.",
+      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01M9KZBZND6Z7KGMQ6ZZ4FAYXF.png",
+      "publishedAt": "2026-12-14T17:16:25Z",
+      "sourceId": "2f3b69ac70035fb0",
+      "sourceTitle": "The Cloudflare Blog",
+      "link": "https://blog.cloudflare.com/terms-and-privacy-policy-update/",
+      "detailPath": "articles/91efcbe247461986e3e461c6.json"
+    },
+    {
+      "id": "3d862bde756d9b70feea507f",
+      "title": "Programmable Flow Protection is now generally available",
+      "summary": "Programmable Flow Protection is now GA for Magic Transit, letting you filter custom UDP traffic with C programs verified via pfp-verifier. Test logic locally, replay PCAPs, and roll out rules safely for gaming, media, QUIC, and VPNs.",
+      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01M9KRMDEX31ZGY8Q4TSC7V8HR.png",
+      "publishedAt": "2026-12-14T14:00:00Z",
+      "sourceId": "2f3b69ac70035fb0",
+      "sourceTitle": "The Cloudflare Blog",
+      "link": "https://blog.cloudflare.com/programmable-flow-protection-ga/",
+      "detailPath": "articles/3d862bde756d9b70feea507f.json"
+    },
+    {
+      "id": "85205c613311506091b5e015",
+      "title": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
+      "summary": "Newly disclosed cryptographic weaknesses are driving an urgent migration to post-quantum cryptography, and browsers will start rejecting P-256 CA keys starting in March 2027. Here is how Cloudflare is protecting your domains today and steps you can take for better security.",
+      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01M9GSDSWYS5EDW5H21G0WXNAJ.png",
+      "publishedAt": "2026-12-11T15:59:41Z",
+      "sourceId": "2f3b69ac70035fb0",
+      "sourceTitle": "The Cloudflare Blog",
+      "link": "https://blog.cloudflare.com/pq-your-domain/",
+      "detailPath": "articles/85205c613311506091b5e015.json"
+    },
+    {
+      "id": "c5b69d68ffbfac0026e2fe8c",
+      "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
+      "summary": "We built Infire in Rust with disaggregated prefill over RDMA to push GPU efficiency, achieving up to 44% faster prefill than SGLang on Kimi K2.7 Code. Now, we’re open-sourcing it as a reference implementation and sharing what we learned.",
+      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01M9EA2HBFR9G2HWTERVFCYB2D.png",
+      "publishedAt": "2026-12-11T14:00:00Z",
+      "sourceId": "2f3b69ac70035fb0",
+      "sourceTitle": "The Cloudflare Blog",
+      "link": "https://blog.cloudflare.com/open-sourcing-infire/",
+      "detailPath": "articles/c5b69d68ffbfac0026e2fe8c.json"
+    },
+    {
+      "id": "3b45f9712e5d3009fda44d3d",
+      "title": "What we learned from scaling Git to 40 million repos in 3 months",
+      "summary": "Cloudflare Artifacts is now Generally Available (GA) and on the free tier. Here's what we learned from scaling it to more than 40 million repos.",
+      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01M9G40R3CVPVX3JY7KCBWCBQR.01M9G40REJA8PAYZ22WVT622KK.png",
+      "publishedAt": "2026-12-10T14:02:57Z",
+      "sourceId": "2f3b69ac70035fb0",
+      "sourceTitle": "The Cloudflare Blog",
+      "link": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
+      "detailPath": "articles/3b45f9712e5d3009fda44d3d.json"
+    },
+    {
+      "id": "87c8b405ec92a5675557b80f",
+      "title": "Introducing Cloud Workload Security: A policy check before cloud changes",
+      "summary": "Most tools find cloud misconfigurations after they're live. Cloud Workload Security prevents them, blocking risky AWS, Google Cloud, and Cloudflare API calls before they take effect.",
+      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01M9BK9H1XS7D0JPHFYMCA8ECB.png",
+      "publishedAt": "2026-12-10T14:00:00Z",
+      "sourceId": "2f3b69ac70035fb0",
+      "sourceTitle": "The Cloudflare Blog",
+      "link": "https://blog.cloudflare.com/introducing-cloud-workload-security/",
+      "detailPath": "articles/87c8b405ec92a5675557b80f.json"
+    },
+    {
+      "id": "36a70dea8f81ea3823374998",
+      "title": "Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium",
+      "summary": "On January 9, 2027, as a result of a recent court order, Cloudflare will stop offering its public DNS resolver 1.1.1.1 to users in Belgium. We have serious concerns about the impact this will have on Internet users in Belgium, and about the broader implications for the open Internet. We are making this announcement now to try to raise awareness of the issue…",
+      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01M9E8ZCXZ0MWQ85DAKYE14RSP.png",
+      "publishedAt": "2026-12-10T10:00:00Z",
+      "sourceId": "2f3b69ac70035fb0",
+      "sourceTitle": "The Cloudflare Blog",
+      "link": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+      "detailPath": "articles/36a70dea8f81ea3823374998.json"
+    },
+    {
+      "id": "ceda1bb8252eb85a8099e590",
+      "title": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
+      "summary": "Our open source security-audit skill has a new version. It finds bugs that other open source tools miss, runs on any modern frontier model, and is built from everything we’ve learned finding bugs at scale.",
+      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01M9E1GHQPFS2YHCMV16098QJY.png",
+      "publishedAt": "2026-12-09T20:27:24Z",
+      "sourceId": "2f3b69ac70035fb0",
+      "sourceTitle": "The Cloudflare Blog",
+      "link": "https://blog.cloudflare.com/new-security-audit-skill/",
+      "detailPath": "articles/ceda1bb8252eb85a8099e590.json"
+    },
+    {
+      "id": "9142003fc09ccd884829a325",
+      "title": "Bringing consent-aware real user monitoring to Cloudflare Zaraz",
+      "summary": "Cloudflare RUM now integrates with our tag manager Zaraz, letting you collect performance data with visitor consent, including in the European Economic Area, the UK, and Switzerland. RUM excludes these regions by default on Free plans.",
+      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01M992HZDMQKWFN9QSZVT937GV.png",
+      "publishedAt": "2026-12-09T14:00:00Z",
+      "sourceId": "2f3b69ac70035fb0",
+      "sourceTitle": "The Cloudflare Blog",
+      "link": "https://blog.cloudflare.com/consent-aware-rum-zaraz/",
+      "detailPath": "articles/9142003fc09ccd884829a325.json"
+    },
+    {
+      "id": "0169d814594118b180ec2b31",
+      "title": "Why Cloudflare supports Freedom House's Freedom on the Net",
+      "summary": "Global Internet freedom has declined for 16 consecutive years, and funding cuts threaten independent monitoring. Starting in 2027, Cloudflare will become the first private-sector lead sponsor of Freedom House’s Freedom on the Net report.",
+      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01M8VY9D9THPBAVY8NPF4J5SX9.png",
+      "publishedAt": "2026-12-09T14:00:00Z",
+      "sourceId": "2f3b69ac70035fb0",
+      "sourceTitle": "The Cloudflare Blog",
+      "link": "https://blog.cloudflare.com/freedom-on-the-net/",
+      "detailPath": "articles/0169d814594118b180ec2b31.json"
+    },
+    {
+      "id": "77e73f718b6488e233c32a02",
+      "title": "Making sites using Cloudflare easier to find",
+      "summary": "Our pilot helped discover hundreds of millions of new pages using just 1% of our network. Now we're bringing the same benefit to every site using Cloudflare.",
+      "image": "https://blog.cloudflare.com/_emdash/api/media/file/01M9BARZNR2915GD421HBAZJQ5.png",
+      "publishedAt": "2026-12-08T19:06:08Z",
+      "sourceId": "2f3b69ac70035fb0",
+      "sourceTitle": "The Cloudflare Blog",
+      "link": "https://blog.cloudflare.com/ai-discovery/",
+      "detailPath": "articles/77e73f718b6488e233c32a02.json"
+    }
+  ]
+}

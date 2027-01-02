@@ -1,0 +1,11 @@
+{
+  "id": "0e9e0d6a921b220a9f8e026f",
+  "title": "My homelab setup without public internet exposure",
+  "summary": "This post explains how I operate my homelab with no public WAN exposure, using WireGuard to stay permanently connected to my home network from all my devices, while only routing selected subnets instead of all traffic. Why this matters Simply because any publicly exposed service increases the attack surface, even when protected by TLS, authentication layers…",
+  "content": "<p>This post explains how I operate my homelab with no public WAN exposure, using WireGuard to stay permanently connected to my home network from all my devices, while only routing selected subnets instead of all traffic.</p>\n<h2>Why this matters</h2>\n<p>Simply because any publicly exposed service increases the attack surface, even when protected by TLS, authentication layers or access control lists.</p>\n<p>By avoiding WAN exposure entirely, the homelab behaves like a private network extension rather than a public service, thus from the outside, nothing exists.</p>",
+  "image": null,
+  "publishedAt": "2026-01-02T00:00:00Z",
+  "sourceId": "6c554f37530d6ee2",
+  "sourceTitle": "etcetera",
+  "link": "https://giuliomagnifico.blog/post/2026-01-02-homelab-stack-lan/"
+}

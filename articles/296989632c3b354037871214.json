@@ -1,0 +1,11 @@
+{
+  "id": "296989632c3b354037871214",
+  "title": "Remove the apk banner to OpenWrt 25.12",
+  "summary": "Just a quick tip. In OpenWrt 25.12, the package manager switched from opkg to apk (Alpine Package Manager), that I love as it’s present on all my servers with Alpine Linux. However it introduced an unpleasant “banner” upon device login. To restore the old clean banner, modify these files. First, disable the loaded “apk-cheatsheet.sh” file: mv /etc/profile.d…",
+  "content": "<p>Just a quick tip.</p>\n<p>In OpenWrt 25.12, the package manager switched from opkg to apk (Alpine Package Manager), that I love as it’s present on all my servers with Alpine Linux. However it introduced an unpleasant “banner” upon device login.</p>\n<img src=\"https://giuliomagnifico.blog/banner_7895844621920399563_hu_ea446788425d0635.webp\" alt=\"Banner original\">\n<p>To restore the old clean banner, modify these files. First, disable the loaded “apk-cheatsheet.sh” file:</p>\n<p><code>mv /etc/profile.d/apk-cheatsheet.sh /etc/profile.d/apk-cheatsheet.sh.disabled</code></p>\n<p>then comment the fourth line of <code>/etc/profile</code>:</p>\n<p><code>#[ -n &quot;$FAILSAFE&quot; ] &amp;&amp; cat /etc/banner.failsafe</code></p>",
+  "image": "https://giuliomagnifico.blog/banner_7895844621920399563_hu_ea446788425d0635.webp",
+  "publishedAt": "2026-03-21T00:00:00Z",
+  "sourceId": "6c554f37530d6ee2",
+  "sourceTitle": "etcetera",
+  "link": "https://giuliomagnifico.blog/post/2026-03-21-apk-banner-openwrt/"
+}

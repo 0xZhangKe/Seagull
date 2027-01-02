@@ -1,0 +1,11 @@
+{
+  "id": "06236763361f63a9b9062d55",
+  "title": "利用本地模型校对错别字",
+  "summary": "我写 blog 时经常出现错别字，一些读者也在留言中提醒我改过来。 今天打算写一篇关于最近玩的游戏体验的 blog ，动笔之前想到其实我可以借助 ollama 的本地模型帮我校对一下错别字。有上次用本地模型做 ocr 的经验，我花半天时间写了个小工具。 这次想学点新东西。研究了一下 ollama 利用 Structured Outputs（结构化输出） 实现的 Constrained Decoding 。因为规范了输出格式，才好把模型处理的结果交给程序脚本做进一步自动化处理。...",
+  "content": "<p>我写 blog 时经常出现错别字，一些读者也在留言中提醒我改过来。</p>\n\n<p>今天打算写一篇关于最近玩的游戏体验的 blog ，动笔之前想到其实我可以借助 ollama 的本地模型帮我校对一下错别字。有上次<a href=\"https://github.com/cloudwu/cardocr\" target=\"_blank\" rel=\"noopener noreferrer\">用本地模型做 ocr</a> 的经验，<a href=\"https://github.com/cloudwu/proofread\" target=\"_blank\" rel=\"noopener noreferrer\">我花半天时间写了个小工具</a>。</p>\n\n<p>这次想学点新东西。研究了一下 ollama 利用 Structured Outputs（结构化输出） 实现的 Constrained Decoding 。因为规范了输出格式，才好把模型处理的结果交给程序脚本做进一步自动化处理。</p>\n\n        <p>在测试的时候发现，如果一次给模型太多文本，它（qwen3）的输出结果还是老出问题。我估计是上下文太多 prompt 难以严格贯彻的缘故。不过，既然只是找错别字，其实未必需要把整篇文章一次送进去。用代码，本就可以方便的一次送一小段交给模型处理。</p>\n\n<p>一开始，我想让模型输出出现错别字的准确位置。后来发现这种精确的活很容易出错。不如输出文本，然后在后期脚本中做查找匹配，再推算出位置更为准确。</p>\n\n<p>或许是我写提示词经验不足，怎么调模型都还是有一定几率出错。不过，我只打算用它辅助我的文本书写，做成 editplus 的插件刚好了。</p>\n\n<hr>\n\n<p>我用它分析了<a href=\"https://blog.codingnow.com/2026/11/random_notes.html\" target=\"_blank\" rel=\"noopener noreferrer\">上一篇 blog</a> ，它找到了两处笔误：</p>\n\n<pre>\nC:\\Users\\Cloud\\Documents\\randomnotes.txt(3,24) : 像给 RIME 写插件这件事上，LLM 对我是[即|既]有帮助的。\nC:\\Users\\Cloud\\Documents\\randomnotes.txt(21,38) : LLM [的的|的]辅助分析又加深了误导\n</pre>\n\n<p>第一处“即有帮助”应该是“极有帮助”。没有改对，但定位到了；第二处多敲了一个“的”。</p>",
+  "image": null,
+  "publishedAt": "2026-12-08T10:11:22Z",
+  "sourceId": "64ba70840e06d623",
+  "sourceTitle": "云风的 BLOG",
+  "link": "https://blog.codingnow.com/2026/12/proofread.html"
+}

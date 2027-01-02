@@ -1,0 +1,11 @@
+{
+  "id": "5b2cda9ae96a460806a568ff",
+  "title": "還是將主 blog 網站的 Hugo Stack 主題更新到 v4 了",
+  "summary": "之前我在這裡寫過一篇發文，講到 我主 blog 網站使用的 Hugo Stack 主題在今年更新到了 v4.x 版本 。 我在那篇發文講到： 我自己是覺得之前在用的 3.31.0 版本已經夠我用了，而且我也不想再處理那些程式碼架構大改所衍生出來的一堆技術問題了，再加上我先前出於自身需求而有對主題程式碼作一些自訂的修改（雖說沒有到很重大），所以我是決定 不會 將該網站主題升級至最新版本了。 嗯，這篇發文是又一次的 「真香」時間 到來。 事情是這樣的：最近 Hugo 更新到了 v0.165.0 之後的版本後，推出了一些對我而言有用的新 methods 。但與此同時，這些更新也帶來了許多影響基於舊版本 Hugo 建立的舊版主題的 breaking changes（破壞性變更）。這也包括了我之前用的 v3.x 版 H…",
+  "content": "<p>之前我在這裡寫過一篇發文，講到<a href=\"https://microblog.ttheng.com/hugo-stack-theme-v4-upgrade/\" target=\"_blank\" rel=\"noopener noreferrer\">我主 blog 網站使用的 Hugo Stack 主題在今年更新到了 <code>v4.x</code> 版本</a>。</p>\n<p>我在那篇發文講到：</p>\n<blockquote>\n<p>我自己是覺得之前在用的 <code>3.31.0</code> 版本已經夠我用了，而且我也不想再處理那些程式碼架構大改所衍生出來的一堆技術問題了，再加上我先前出於自身需求而有對主題程式碼作一些自訂的修改（雖說沒有到很重大），所以我是決定<strong>不會</strong>將該網站主題升級至最新版本了。</p>\n</blockquote>\n<p>嗯，這篇發文是又一次的<a href=\"https://microblog.ttheng.com/webp-is-not-that-bad-actually/\" target=\"_blank\" rel=\"noopener noreferrer\">「真香」時間</a>到來。</p>\n<hr>\n<p>事情是這樣的：最近 <a href=\"https://gohugo.io/\" target=\"_blank\" rel=\"noopener noreferrer\">Hugo</a> 更新到了 <code>v0.165.0</code> 之後的版本後，推出了一些對我而言有用的新 <a href=\"https://gohugo.io/quick-reference/methods/\" target=\"_blank\" rel=\"noopener noreferrer\">methods</a>。但與此同時，這些更新也帶來了許多影響基於舊版本 Hugo 建立的舊版主題的 breaking changes（破壞性變更）。這也包括了我之前用的 <code>v3.x</code> 版 <a href=\"https://stack.cai.im/\" target=\"_blank\" rel=\"noopener noreferrer\">Hugo Stack</a> 主題。</p>\n<p>所以呢，與其重造輪子，倒不如就套用人家已經做好的 <code>v4.x</code> 新改版主題程式碼，比較輕鬆方便。</p>\n<p>反正這樣一來，到最後就只是按照<a href=\"https://stack.cai.im/guide/upgrade-to-v4\" target=\"_blank\" rel=\"noopener noreferrer\">人家特地寫好的遷移指示</a>作相應的 <code>config</code>（設定）文件等方面的調整就好了。至於最麻煩的 <code>yaml</code> 轉 <code>toml</code> 部分，現成的強大自動轉換工具（例如 <a href=\"https://github.com/sclevine/yj\" target=\"_blank\" rel=\"noopener noreferrer\"><code>yj</code></a>）早已存在，最多就是執行像 <code>cat zh-hant.yaml | yj -yt &gt; zh-hant.toml</code> 那樣的一行終端機程式碼就搞定了。</p>\n<p>總而言之，按照說明作更動後，遷移至新版本的過程也順利地完成了。所謂的「順利」，就是不用因突如其來的詭異 bug 而搞到自己的心流被截斷並爲此感到煩躁，而這一點也是最重要的。</p>",
+  "image": null,
+  "publishedAt": "2026-12-02T15:57:00Z",
+  "sourceId": "a93d4f2e98fafcbe",
+  "sourceTitle": "All posts | 所有貼文 on ttheng's microblog. | 侃侃而隨想極短文。",
+  "link": "https://microblog.ttheng.com/actually-upgraded-hugo-stack-theme-to-v4/"
+}

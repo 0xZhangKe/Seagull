@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-TW">
+  <id>https://blog.linyuchin.com</id>
+  <title>蟬噪林愈靜</title>
+  <subtitle>太空旅行時代前的人類記錄</subtitle>
+  <updated>2026-12-31T11:25:33.980750+00:00</updated>
+  <author>
+    <name>linyuchin</name>
+  </author>
+  <link href="https://blog.linyuchin.com/" rel="alternate" type="text/html"/>
+  <link href="https://blog.linyuchin.com/feed/" rel="self" type="application/atom+xml"/>
+  <generator uri="https://bearblog.dev">Bear Blog</generator>
+  <entry>
+    <id>https://blog.linyuchin.com/right-single-quotation-mark/</id>
+    <title>It’s U+2019</title>
+    <link href="https://blog.linyuchin.com/right-single-quotation-mark/" rel="alternate" type="text/html"/>
+    <published>2026-12-27T08:09:00+00:00</published>
+    <updated>2026-12-30T05:55:47.939022+00:00</updated>
+    <content type="html" xml:base="https://blog.linyuchin.com/right-single-quotation-mark/">&lt;h2 id=前情提要&gt;前情提要&lt;/h2&gt;&lt;p&gt;（給 RSS 閱讀器讀者：閱讀本篇需要載入字型，敬請於網頁瀏覽器開啟）&lt;/p&gt;
+&lt;p&gt;讀了 YangBear〈&lt;a href='https://yangbear.bearblog.dev/burogu-no-na-wa/' target='_blank'&gt;我的部落格名稱&lt;/a&gt;〉與 Tian-Yan〈&lt;a href='https://tianyanfeng.blog/a-tick-of-difference/' target='_blank'&gt;一撇之差&lt;/a&gt;〉講關於 &lt;code&gt;’s&lt;/code&gt; 的撇號應該要打 U+2019 的&lt;code&gt;’&lt;/code&gt;，而非 U+0027 的&lt;code&gt;'&lt;/code&gt;。我也決定之後都打「it’s」不打「it's」&lt;sup class="footnote-ref" id="fnref-1"&gt;&lt;a href="#fn-1"&gt;1&lt;/a&gt;&lt;/sup&gt;。&lt;/p&gt;
+&lt;p&gt;不過，因為字型設定的不可控，我常會在各種網站上看到 &lt;code&gt;’&lt;/code&gt; 後面跟著怪異的空白。比如以下截圖&lt;sup class="footnote-ref" id="fnref-2"&gt;&lt;a href="#fn-2"&gt;2&lt;/a&gt;&lt;/sup&gt;的 doesn’t、I’ve：&lt;br /&gt;
+&lt;img src="https://bear-images.sfo2.cdn.digitaloceanspaces.com/linyuchin/apostrophe_with_fullwidth.webp" alt="apostrophe_with_blankspace" /&gt;&lt;/p&gt;
+&lt;p&gt;用滑鼠選取看看就會發現空白部分也是同一個字元（不是多打一個空白鍵造成的）。明顯是那個標點符號被弄成跟漢字一樣的&lt;ruby&gt;全寬&lt;rt&gt;全形寬度&lt;/rt&gt;&lt;/ruby&gt;了。但是怎麼會？&lt;/p&gt;
+&lt;p&gt;先幫 Tian-Yan 在〈一撇〉文中列出的三個符號補充一下。若還沒看過那篇的話，三個符號分別是&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;'&lt;/code&gt; 撇號（U+0027 Apostrophe &lt;a href='https://zi-hi.com/sp/uni/0027' target='_blank'&gt;字嗨&lt;/a&gt;）&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;’&lt;/code&gt; 右單引號（U+2019 Right Single Quotation Mark &lt;a href='https://zi-hi.com/sp/uni/2019' target='_blank'&gt;字嗨&lt;/a&gt;）（排版上用這個當撇號寫在 it’s 比較正確。為了避免混淆，以下仍稱「右單引號」或直接打符號&lt;code&gt;’&lt;/code&gt;出來）&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;′&lt;/code&gt; 角分（U+2032 Prime &lt;a href='https://zi-hi.com/sp/uni/2032' target='_blank'&gt;字嗨&lt;/a&gt;）&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;字嗨的連結是我加上去的，點進去會看到它們的技術規格，並且裡面有個稱為東亞寬度的欄位。&lt;/p&gt;
+&lt;h2 id=東亞寬度&gt;東亞寬度&lt;/h2&gt;&lt;p&gt;Unicode 當中，每個字元都有個稱為&lt;a href='https://zi-hi.com/%E6%9D%B1%E4%BA%9E%E5%AF%AC%E5%BA%A6' target='_blank'&gt;東亞寬度&lt;/a&gt;的值，用來表示文字是全形或半形。比如：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;永字八法的「永」東亞寬度為 W，代表 Wide，電腦讀到就會「當成全形來處理」&lt;/li&gt;
+&lt;li&gt;Script 的「i」東亞寬度為 Na，代表 Narrow，「當成半形來處理」&lt;/li&gt;
+&lt;li&gt;片假名「ア」則有全形（ア）與半形（ｱ）兩種版本，東亞寬度分別是 F 與 H&lt;/li&gt;
+&lt;li&gt;還有一般不出現在東亞傳統字集的阿拉伯文，東亞寬度就是中立的 N（Neutral）&lt;/li&gt;
+&lt;li&gt;情況比較複雜的則有代表「模稜兩可」的 A&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=模稜兩可&gt;模稜兩可&lt;/h2&gt;&lt;blockquote&gt;
+&lt;p&gt;所以 it’s 應該是英文的半形符號，怎麼會有符號虛胖變全形的問題？&lt;br /&gt;
+難道它的東亞寬度不是 Na 或 H 嗎？&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;我搜尋過「為什麼 it's 的撇號看起來這麼寬」，有查到過一篇同樣疑問的知乎發問，回答的人說：「那是你打了全形的撇號。」他說的有可能是對的，撇號確實也有一個全形字元的版本，不過我的疑問並不在這。&lt;/p&gt;
+&lt;p&gt;在&lt;a href='https://zi-hi.com/sp/uni/2019#:~:text=%E6%A8%A1%E7%A8%9C%E5%85%A9%E5%8F%AF' target='_blank'&gt;U+2019 - 字嗨&lt;/a&gt;可以看到，它的東亞寬度值既非 Na，也非 H，更不是 W。而是&lt;ruby&gt;模稜兩可&lt;rt&gt;AMBIGUOUS&lt;/rt&gt;&lt;/ruby&gt;的 A。&lt;/p&gt;
+&lt;p&gt;欸？え？&lt;/p&gt;
+&lt;h2 id=簡體中文的引號&gt;簡體中文的引號&lt;/h2&gt;&lt;p&gt;我們在繁中熟悉的，直書橫書都用的&lt;code&gt;「&lt;/code&gt; &lt;code&gt;『&lt;/code&gt; &lt;code&gt;』&lt;/code&gt; &lt;code&gt;」&lt;/code&gt;（直角引號），換到使用簡中的地方的話，不知什麼原因，他們改用 &lt;code&gt;“&lt;/code&gt; &lt;code&gt;‘&lt;/code&gt; &lt;code&gt;’&lt;/code&gt; &lt;code&gt;”&lt;/code&gt;（歐式引號）來排印和書寫。&lt;del&gt;但反正簡體並不像繁體會寫直書，大概對他們來說就這樣用也行吧。&lt;/del&gt;&lt;/p&gt;
+&lt;p&gt;因此，為了讓歐式引號用於簡體中文（也包含在四個引號之一的右單引號 &lt;code&gt;’&lt;/code&gt;）時可以跟中文的其他標點符號一樣是全寬，它們的東亞寬度數值就被設成了模稜兩可的 A。這個 A 的意思是電腦可以依套用的字型、語系環境，來顯示對應寬度&lt;sup class="footnote-ref" id="fnref-3"&gt;&lt;a href="#fn-3"&gt;3&lt;/a&gt;&lt;/sup&gt;。&lt;/p&gt;
+&lt;p&gt;比如將 &lt;code&gt;’&lt;/code&gt; 套用微軟正黑體或思源宋体 SC 的話，就會顯示成全寬，也就是像上面的截圖那樣；套用 Helvetica 的話則不會（本網站使用的&lt;a href='https://github.com/ButTaiwan/genyo-font' target='_blank'&gt;源起明體&lt;/a&gt;也不會）。&lt;/p&gt;
+&lt;p&gt;那我又好奇了：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;可是用繁體中文的話，我們又不會拿西式的引號來夾註中文，為何像是思源宋體 TC 這種做給繁中用的字型也把 &lt;code&gt;’&lt;/code&gt; 做成全寬呢？&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;我也不知道確切是為什麼。但我在猜，字型製作的時候應該有許多都是先做簡中字集，之後再沿用共同的字元來擴充成繁中版本。如果是這樣的話，全寬的歐式引號被這樣沿用過來機率是蠻高的。&lt;/p&gt;
+&lt;p&gt;不過這個問題也不是一直都沒人重視。在思源宋體的 GitHub 上，But Ko 就提出過 &lt;a href='https://github.com/adobe-fonts/source-han-serif/issues/73#issue-276123192' target='_blank'&gt;issue#73&lt;/a&gt; 這條關於繁中標點改善方式的建議。&lt;/p&gt;
+&lt;h2 id=有什麼關係&gt;有什麼關係&lt;/h2&gt;&lt;p&gt;可是也奇怪，右單引號是「引號」，引號歸引號，撇號歸撇號，用撇號打「it's」不好嗎？還是說，我們有沒有一個萬國通用的標準來說明該怎麼做？&lt;/p&gt;
+&lt;p&gt;有，&lt;ruby&gt;Unicode&lt;rt&gt;萬國碼&lt;/rt&gt;&lt;/ruby&gt; 官方的文件也建議&lt;a href='https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/#G8392#:~:text=RIGHT%20SINGLE%20QUOTATION%20MARK%20is%20preferred%20as%20apostrophe' target='_blank'&gt;應該拿右單引號來當撇號&lt;/a&gt;。雖然這個建議聽起來完全違反了「名符其實」的邏輯，但其中確實有一段故事淵源。&lt;/p&gt;
+&lt;h3 id=apostrophe-u0027&gt;不往左撇的撇號 Apostrophe U+0027&lt;/h3&gt;&lt;p&gt;這跟打字機的發明有關。&lt;/p&gt;
+&lt;p&gt;在打字機之前，人類寫的撇號一直是長得像逗點一樣，尾巴往左撇的 &lt;code&gt;’&lt;/code&gt; 這個外型。印刷排版也是，因為右單引號 &lt;code&gt;’&lt;/code&gt; 外觀跟它一樣，推測在當時這兩個符號大概共用的也是同一個造型的&lt;a href='https://en.wikipedia.org/wiki/Composing_stick' target='_blank'&gt;活字&lt;/a&gt;。&lt;/p&gt;
+&lt;p&gt;而打字機發明後，由於鍵盤空間有限，引號左右成對的造型就被精簡成一個，並且也兼用在打 &lt;code&gt;’s&lt;/code&gt; 時的撇號，以 &lt;code&gt;'&lt;/code&gt; 的外型做到一字多用的效果。電腦發明以後，這個情形也延續下來。在早期只有英文字母跟一些基本符號的 ASCII 時代，直線形的 &lt;code&gt;'&lt;/code&gt; 繼承了&lt;ruby&gt;撇號&lt;rt&gt;Apostrophe&lt;/rt&gt;&lt;/ruby&gt;的名稱和它身兼多職的身分。Unicode 文件裡有寫道&lt;sup class="footnote-ref" id="fnref-4"&gt;&lt;a href="#fn-4"&gt;4&lt;/a&gt;&lt;/sup&gt;：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;For historical reasons, U+0027 is a particularly overloaded character. In ASCII, it is used to represent a punctuation mark (such as right single quotation mark, left single quotation mark, apostrophe punctuation, vertical line, or prime)...&lt;br /&gt;
+出於歷史因素，U+0027 算是個過勞的字元。在 ASCII 中，像是右單引號、左單引號、撇號、鉛直線、Prime 都算是它作為標點符號的工作範圍⋯⋯&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;之後，左右單引號的電腦字元也被製作出來了，Unicode 的文件裡也就建議在打 It’s 之類的單字時，應該回歸以使用 U+2019 的右單引號為主，也就是最開始原本的這個 &lt;code&gt;’&lt;/code&gt;。&lt;/p&gt;
+&lt;h3 id=right-single-quotation-mark-u2019&gt;右單引號 RIGHT SINGLE QUOTATION MARK U+2019&lt;/h3&gt;&lt;p&gt;所以在 LibreOffice Writer 或微軟 Word 之類文書處理軟體上，若打兩顆 &lt;kbd&gt;'&lt;/kbd&gt; 鍵，程式會自動將其轉換為頭尾成對的左右單引號 &lt;code&gt;‘&lt;/code&gt; &lt;code&gt;’&lt;/code&gt;（U+2018、U+2019）。
+同樣的，在 Word 上打 &lt;kbd&gt;i&lt;/kbd&gt; &lt;kbd&gt;t&lt;/kbd&gt; &lt;kbd&gt;'&lt;/kbd&gt; &lt;kbd&gt;s&lt;/kbd&gt; ，則其中的 &lt;kbd&gt;'&lt;/kbd&gt; 會打出右單引號 &lt;code&gt;’&lt;/code&gt;（U+2019）。&lt;/p&gt;
+&lt;p&gt;但也是如此一來，當我們在電腦排版時套用中文字型，右單引號就被一些字型認定成要用在中文：「中文也拿這個當引號用嘛～幫你顯示成全寬，不客氣！」&lt;del&gt;多謝你的雞婆，&lt;/del&gt;前面提到會自動變成全形寬度就是這樣來的。&lt;/p&gt;
+&lt;p&gt;或許在某些網站也有像 Word 一樣會自動把 &lt;code&gt;'&lt;/code&gt; 轉換為左右單引號 &lt;code&gt;‘&lt;/code&gt; &lt;code&gt;’&lt;/code&gt; 的程式腳本（或是作者起初撰稿時就使用  Word，打完再拿來貼上）導致了像&lt;a href='https://uptogo.com.tw/%E6%95%99%E8%82%B2/%E8%8B%B1%E8%AA%9E%E5%AD%B8%E7%BF%92/%E8%8B%B1%E6%96%87%E6%92%87%E8%99%9F%E6%80%8E%E9%BA%BC%E6%89%93%EF%BC%9F/' target='_blank'&gt;這個網站&lt;/a&gt;的情形。&lt;/p&gt;
+&lt;h2 id=所以怎麼辦&gt;所以怎麼辦&lt;/h2&gt;&lt;p&gt;請先看到&lt;a href='https://zi-hi.com/sp/uni/2019#:~:text=%E5%AD%97%E5%9E%8B%E6%94%B6%E9%8C%84' target='_blank'&gt;字嗨 U+2019 頁面最下方「字型收錄」&lt;/a&gt;。裡面有列出 &lt;code&gt;’&lt;/code&gt; 套用各種中文字型時的樣子。就像下圖這樣&lt;br /&gt;
+&lt;img src="https://bear-images.sfo2.cdn.digitaloceanspaces.com/linyuchin/rsquote_in_fonts.webp" alt="右單引號套用字型效果示意" /&gt;&lt;/p&gt;
+&lt;h3 id=身為讀者&gt;身為讀者&lt;/h3&gt;&lt;p&gt;若只能調整閱讀裝置（比如電腦系統、網頁瀏覽器）的字型設定，只要設定用不會把格子撐開成正方形的字型就好了。剩下沒跟著變的都是網站已經設定過自訂字型了，想改的話免不了要透過一些瀏覽器擴充元件之類的方式套另一款字型上去。&lt;/p&gt;
+&lt;h3 id=身為寫部落格的人&gt;身為寫部落格的人&lt;/h3&gt;&lt;p&gt;But Ko&lt;sup class="footnote-ref" id="fnref-5"&gt;&lt;a href="#fn-5"&gt;5&lt;/a&gt;&lt;/sup&gt; 以思源黑體、思源宋體改作的許多開源字型，大多有針對此問題處理過，比如&lt;a href='https://github.com/ButTaiwan/genyo-font#:~:text=%E7%89%B9%E5%AE%9A%E7%AC%A6%E8%99%9F%E6%AF%94%E4%BE%8B%E5%AF%AC' target='_blank'&gt;源樣明體 &amp; 源起明體&lt;/a&gt;。知名的字型製作公司 justfont 販售的字型基本上也都有相同的處理。想用原味的思源字體的話，挑字型名稱後面是 KR 的版本&lt;sup class="footnote-ref" id="fnref-6"&gt;&lt;a href="#fn-6"&gt;6&lt;/a&gt;&lt;/sup&gt;就行（JP 的漢字寫法會跟台港習慣的繁體中文差異較大）。&lt;/p&gt;
+&lt;p&gt;在幫網站內容設定中文字型前，也請先找能即時預覽字型效果的地方，貼上 &lt;code&gt;It’s&lt;/code&gt; 預覽看看。支援預覽的地方像是 &lt;a href='https://fonts.google.com/' target='_blank'&gt;Google Fonts&lt;/a&gt;、&lt;a href='https://font.emtech.cc/' target='_blank'&gt;Emfont&lt;/a&gt;、&lt;a href='https://chiaki.ch/fonts/huninn' target='_blank'&gt;jf open 粉圓&lt;/a&gt; 等都可以。&lt;/p&gt;
+&lt;p&gt;啊如果想用的字型就是無法避免會把它們顯示成全寬，也可以另外用 CSS 單獨指定 &lt;code&gt;“&lt;/code&gt; &lt;code&gt;‘&lt;/code&gt; &lt;code&gt;’&lt;/code&gt; &lt;code&gt;”&lt;/code&gt; 這些字元要套用不同的字型。跟機器人說：「寫一段 CSS 樣式，我要指定 U+2018, U+2019, U+201C, U+201D 這四個字元套用字型。字型名稱是（  ）。」應該就可以了。&lt;/p&gt;
+&lt;p&gt;雖然前面寫了這麼長，好像我很計較一定要用&lt;code&gt;’&lt;/code&gt;，還要用對字型。但我覺得，既然網站的載體是電腦裝置而非紙本出版物，在自己網站用 U+0027 &lt;code&gt;'&lt;/code&gt; 打 &lt;code&gt;'s&lt;/code&gt; 也是可以的（而且 &lt;code&gt;'&lt;/code&gt; 就比較沒有字型寬度的問題了）
+。這種事很主觀，取決於個人對自己的東西怎麼想，還有對自己選擇的載體相關脈絡熟不熟悉。再說 Herman's Blog 也是打 &lt;code&gt;'&lt;/code&gt; 。&lt;/p&gt;
+&lt;h2 id=還有其他辦法嗎&gt;還有其他辦法嗎？&lt;/h2&gt;&lt;p&gt;有。可以持續推廣適合中文使用的「直角引號」給簡體中文使用者，並祈禱有一天簡中的世界可以在文字上也做到中西分別，畢竟現在已經不追求&lt;a href='https://zh.wikipedia.org/wiki/%E6%B1%89%E5%AD%97%E6%8B%89%E4%B8%81%E5%8C%96%E8%BF%90%E5%8A%A8' target='_blank'&gt;漢字拉丁化&lt;/a&gt;了。&lt;/p&gt;
+&lt;p&gt;另外，前面提到字型不可控，不是完全沒有處理方法。如果使用 Firefox 瀏覽器的話，我讓機器人替我做了一個附加元件叫 &lt;a href='https://addons.mozilla.org/zh-TW/firefox/addon/quotefix-%E4%BF%AE%E5%BE%A9%E8%A5%BF%E6%96%87%E5%BC%95%E8%99%9F%E5%AD%97%E5%9E%8B/' target='_blank'&gt;QuoteFix&lt;/a&gt;，能指定網站上的歐文單雙引號 &lt;code&gt;“&lt;/code&gt; &lt;code&gt;‘&lt;/code&gt; &lt;code&gt;’&lt;/code&gt; &lt;code&gt;”&lt;/code&gt; 這四個字元，把它們設成歐文字型，算是一個勉強幫中文字型善後擦屁股的方案。可以的話還是希望各位在自己可以自訂 CSS 的網站上檢查或處理一下這個情形。&lt;/p&gt;
+&lt;p&gt;（其實也有做 Chromium 可以裝的版本，但上架到 Chrome Web Store 要先付保護費成為他們審查過的開發者。&lt;del&gt;但主要的程式是機器人在寫，我只負責出主意。&lt;/del&gt;反正先暫時擱置了。）&lt;/p&gt;
+&lt;p&gt;文章的最後感謝兩個人：&lt;br /&gt;
+感謝推廣簡中世界用中文引號的 &lt;a href='https://blog.yitianshijie.net/2018/03/13/chinese-quotation-marks-activism/' target='_blank'&gt;Lawrence Li 李如一&lt;/a&gt;。&lt;br /&gt;
+感謝在中文電腦字型界種樹給後人乘涼的 &lt;a href='https://but.tw' target='_blank'&gt;But Ko 柯志杰&lt;/a&gt;，文章裡提到的很多資料都來自這個人類。&lt;/p&gt;
+&lt;h2 id=後記&gt;後記&lt;/h2&gt;&lt;p&gt;自讀到開頭的兩篇文章起，這篇從十二月上旬寫到下旬，搜尋了一堆資料補充進來，又等待 &lt;a href='https://addons.mozilla.org/zh-TW/firefox/addon/quotefix-%E4%BF%AE%E5%BE%A9%E8%A5%BF%E6%96%87%E5%BC%95%E8%99%9F%E5%AD%97%E5%9E%8B/' target='_blank'&gt;QuoteFix&lt;/a&gt; 附加元件在 Firefox 的頁面上架，中間用詞也一度修修改改，可能導致句子不流暢，整篇讀起來也不盡連貫，還請讀者原諒。&lt;/p&gt;
+&lt;hr /&gt;
+&lt;p&gt;註：&lt;/p&gt;
+&lt;section class="footnotes"&gt;
+&lt;ol&gt;
+&lt;li id="fn-1"&gt;&lt;p&gt;怎麼打？在 Linux 上可以用快捷鍵 &lt;kbd&gt;Ctrl&lt;/kbd&gt; - &lt;kbd&gt;Shift&lt;/kbd&gt; - &lt;kbd&gt;u&lt;/kbd&gt; 進 Unicode 輸入模式，再打 2019 &lt;kbd&gt;Enter&lt;/kbd&gt;，或 &lt;kbd&gt;compose&lt;/kbd&gt; &lt;kbd&gt;&gt;&lt;/kbd&gt; &lt;kbd&gt;'&lt;/kbd&gt;。在 MacOS 上可以用快捷鍵 &lt;kbd&gt;option&lt;/kbd&gt; - &lt;kbd&gt;shift&lt;/kbd&gt; - &lt;kbd&gt;]&lt;/kbd&gt;。&lt;a href="#fnref-1" class="footnote"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;
+&lt;li id="fn-2"&gt;&lt;p&gt;&lt;a href='https://wordvice.cn/blog/topic/language-rules/apostrophes/'&gt;截圖來源&lt;/a&gt;&lt;a href="#fnref-2" class="footnote"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;
+&lt;li id="fn-3"&gt;&lt;p&gt;一些帶有聲調的字母也有類似情況。比如 Pokémon 的 é，也被用在漢語拼音（例如 chéng），在某些字型或是簡中環境設定下，就會以全形顯示，與維持半形的其他字母排在一起的話就會參差不齊。如果有看過在某些網站上寫的 Pokémon 看到中間 é 字母對不齊，大概都是這個原因。&lt;a href="#fnref-3" class="footnote"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;
+&lt;li id="fn-4"&gt;&lt;p&gt;U+0027 是過勞的字元&lt;a href='https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/#G8392#:~:text=For%20historical%20reasons,%20U+0027' target='_blank'&gt;來源&lt;/a&gt;。&lt;a href="#fnref-4" class="footnote"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;
+&lt;li id="fn-5"&gt;&lt;p&gt;&lt;a href='https://wumanzoo.com/author-but/' target='_blank'&gt;But Ko 的介紹&lt;/a&gt;、&lt;a href='https://github.com/ButTaiwan?tab=repositories' target='_blank'&gt;But Ko 的字型專案們&lt;/a&gt;、&lt;a href='https://but.tw' target='_blank'&gt;but.tw&lt;/a&gt;。&lt;a href="#fnref-5" class="footnote"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;
+&lt;li id="fn-6"&gt;&lt;p&gt;&lt;a href='https://zh.wikipedia.org/wiki/%E6%80%9D%E6%BA%90%E9%BB%91%E9%AB%94' target='_blank'&gt;思源黑體&lt;/a&gt;（Source Han Sans 或 Noto Sans CJK）、&lt;a href='https://zh.wikipedia.org/wiki/%E6%80%9D%E6%BA%90%E5%AE%8B%E4%BD%93' target='_blank'&gt;思源宋體&lt;/a&gt;（Source Han Serif 或 Noto Serif CJK）都有包含 CN、HK、JP、KR、TW 五種漢字的版本。韓文版本的漢字外形基本和台灣的繁體中文傳統字形一樣，並且沒有引號問題，雖然有些傳統字形跟教育部標準的寫法相左，但不是在上國小國語課的話倒不用在意。&lt;a href="#fnref-6" class="footnote"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/section&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://blog.linyuchin.com/new-new-chewing-ime/</id>
+    <title>如果能再也不用選字</title>
+    <link href="https://blog.linyuchin.com/new-new-chewing-ime/" rel="alternate" type="text/html"/>
+    <published>2026-12-26T14:42:00+00:00</published>
+    <updated>2026-12-28T10:39:00.402283+00:00</updated>
+    <content type="html" xml:base="https://blog.linyuchin.com/new-new-chewing-ime/">&lt;p&gt;倉頡輸入法發明人，中文電腦之父，&lt;a href='https://zh.wikipedia.org/wiki/%E6%9C%B1%E9%82%A6%E5%BE%A9' target='_blank'&gt;朱邦復&lt;/a&gt;先生於昨天二〇二六年十二月二十五日辭世。感謝朱邦復先生無私開放技術的精神和對電腦中文技術界的巨大貢獻，讓今天的你我可以在電腦和網路的世界用熟悉的文字溝通無阻。&lt;/p&gt;
+&lt;p&gt;這篇文也跟輸入法有關。&lt;/p&gt;
+&lt;p&gt;前天在網路散步的時候看到很可愛的&lt;a href='https://chiaki.ch/fonts/akitra' target='_blank'&gt;千秋式臺鐵客貨車標記文字&lt;/a&gt;，又透過作者&lt;sup class="footnote-ref" id="fnref-1"&gt;&lt;a href="#fn-1"&gt;1&lt;/a&gt;&lt;/sup&gt;網站裡&lt;a href='https://chiaki.ch/works/chiakey' target='_blank'&gt;千秋輸入法&lt;/a&gt;這個頁面發現一堆自己沒看過的注音輸入法，一瞬間覺得自己好像剛從洞穴出來的原始人一樣。&lt;/p&gt;
+&lt;p&gt;這些新的注音輸入法都主打能透過大語言模型&lt;del&gt;還有各種我也看不懂的新技術&lt;/del&gt;來推薦更精準的字詞，大幅減少手動選字的麻煩。除此之外也有好幾款主打可以「中英混打」，原來這是很受歡迎的功能嗎？但我覺得，打英文的時候如果螢幕上最先跳出來的字元是注音符號，感覺還蠻怪的，還是自己切換過去比較好。&lt;/p&gt;
+&lt;h2 id=新發現列表&gt;新發現列表&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Project Key &lt;a href='https://koukeneko.github.io/Project-Key/' target='_blank'&gt;koukeneko.github.io/Project-Key&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;靈犀注音 &lt;a href='https://0c.biggo.com/' target='_blank'&gt;0c.biggo.com&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;善解輸入法 &lt;a href='https://bopomola.dev/' target='_blank'&gt;bopomola.dev&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;千秋輸入法 &lt;a href='https://chiaki.ch/works/chiakey' target='_blank'&gt;chiaki.ch&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;琦琦輸入法 &lt;a href='https://polobread.github.io/KeyKeyWeb/' target='_blank'&gt;polobread.github.io/KeyKeyWeb&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;（一部分是在一個&lt;a href='https://koukeneko.github.io/Project-Key/benchmark.html' target='_blank'&gt;注音輸入法盲測評比&lt;/a&gt;的地方看到的）&lt;/p&gt;
+&lt;p&gt;域名（網址）看起來真的有差，叫「某某 點 github 點 io 」
+難免比較那個一點，明顯沒有自訂域名俐落清爽。雖然點進首頁看排版和文字的話，很多都還是會飄出一股 AI 味，尤其是那些語氣像在跟長官報告一樣的句子：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;「選字與學習紀錄皆在本機處理。」&lt;br /&gt;
+「它不憑空造字，有把握才換掉第一名。」&lt;br /&gt;
+「讓你少為挑字停下來；需要更正時，仍由你決定。」&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;嫌棄歸嫌棄，我還是裝了 Project Key 來用看看。這個輸入法能透過本機語言模型，在打完整句話的時候自動按前後文選好合理的字詞（幾乎吧）。實際用下來感覺需要手動選字的情況確實減到非常低了。比較不滿意的是比如還沒按聲調之前，想要不按 &lt;kbd&gt;backspace&lt;/kbd&gt; 直接用聲母覆寫聲母（比如按ㄆ直接換掉ㄅ），把打錯的符號蓋過去的話，常常是沒辦法的（因為全部留在組字緩衝區的 key 都會被保留下來組可能的數字、中文字詞或英文單字）。&lt;/p&gt;
+&lt;p&gt;不過，這樣就會要求自己盡量把字一次打好，也好。反正再不行的話就換回本來習慣的新酷音和&lt;a href='https://vchewing.github.io/' target='_blank'&gt;唯音&lt;/a&gt;。&lt;/p&gt;
+&lt;hr /&gt;
+&lt;p&gt;註：&lt;/p&gt;
+&lt;section class="footnotes"&gt;
+&lt;ol&gt;
+&lt;li id="fn-1"&gt;&lt;p&gt;我這時候才知道千秋也是 jf open 粉圓的&lt;a href='https://blog.justfont.com/2020/02/huninn-preview/#:~:text=%E9%96%8B%E8%B7%AF%E5%85%88%E9%8B%92' target='_blank'&gt;開路先鋒&lt;/a&gt;。&lt;a href="#fnref-1" class="footnote"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/section&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://blog.linyuchin.com/internet-friends-xkcd/</id>
+    <title>Internet Friends xkcd</title>
+    <link href="https://blog.linyuchin.com/internet-friends-xkcd/" rel="alternate" type="text/html"/>
+    <published>2026-12-18T17:09:00+00:00</published>
+    <updated>2026-12-28T10:40:02.987241+00:00</updated>
+    <content type="html" xml:base="https://blog.linyuchin.com/internet-friends-xkcd/">&lt;p&gt;值得收藏的一回 xkcd。&lt;/p&gt;
+&lt;p&gt;&lt;a href='https://xkcd.com/3338/' target='_blank'&gt;https://xkcd.com/3338/&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://blog.linyuchin.com/switching-imes-on-windows-os/</id>
+    <title>在 Windows 切換中英文輸入</title>
+    <link href="https://blog.linyuchin.com/switching-imes-on-windows-os/" rel="alternate" type="text/html"/>
+    <published>2026-12-16T07:33:00+00:00</published>
+    <updated>2026-12-28T10:40:45.235671+00:00</updated>
+    <content type="html" xml:base="https://blog.linyuchin.com/switching-imes-on-windows-os/">&lt;p&gt;雖然我現在已經沒使用 Windows 電腦，但一直以來我都主張在 Windows 上切換中英兩語輸入時，應該以「中文只用全形、英文只用半形」的方式一併切換符號的輸入。&lt;/p&gt;
+&lt;p&gt;舉例來說，大家都用過微軟新注音，在新注音按一下 &lt;kbd&gt;Shift&lt;/kbd&gt; 能切換成英數模式，再按一次能換回來對吧？但這種方式我不推薦，因為天曉得標點符號有沒有跟著切換成中文用的全形或英文用的半形&lt;sup class="footnote-ref" id="fnref-1"&gt;&lt;a href="#fn-1"&gt;1&lt;/a&gt;&lt;/sup&gt;。我猜如果在路上訪問十個人「中文用的全形標點符號怎麼打」，大概會有 24 種答案，然後有 3000 個人問「什麼是全形&lt;sup class="footnote-ref" id="fnref-2"&gt;&lt;a href="#fn-2"&gt;2&lt;/a&gt;&lt;/sup&gt;？」&lt;/p&gt;
+&lt;p&gt;我認為比較好的做法是這樣：&lt;br /&gt;
+首先把中文輸入的標點符號切換成全形，從此不再改動它。&lt;br /&gt;
+接著在系統設定＞時間與語言＞語言與地區＞「新增語言」安裝英文的語言套件&lt;br /&gt;
+最後看一下語言與地區是否變成了有英文和中文分別兩種語言，在兩種語言底下分別設定各自的鍵盤輸入法。&lt;/p&gt;
+&lt;p&gt;藉此，之後一律用 &lt;kbd&gt;Win&lt;/kbd&gt; - &lt;kbd&gt;Space&lt;/kbd&gt; 來切換中、英語言套件的輸入方式。這樣就能讓中文全形、英文半形的模式分開。&lt;/p&gt;
+&lt;h2 id=我自己呢&gt;我自己呢&lt;/h2&gt;&lt;p&gt;以前使用 Windows 的時候，我就是按照上述的方式設定語言和輸入，除此之外，我也用&lt;a href='https://chewing.im/download.html' target='_blank'&gt;新酷音&lt;/a&gt;取代新注音。用新酷音的話，標點符號就可以跟英文輸入的時候一樣，以按住 &lt;kbd&gt;Shift&lt;/kbd&gt; 的方式來快速打出全形的中文標點符號，而且在 Linux 和 MacOS 上也都是這樣，實在不明白為什麼 Windows 都要用跟人家不一樣的標準。&lt;/p&gt;
+&lt;p&gt;能在越多品牌的產品上通用的規格，在我來看就是越好的規格。&lt;/p&gt;
+&lt;h2 id=windows&gt;啊我又不使用 Windows&lt;/h2&gt;&lt;p&gt;我也不。那 Windows 要怎麼用又關我什麼事呢？可是我無法假裝 Windows 設計不良的地方不存在。只有 Microsoft 才會那樣。&lt;/p&gt;
+&lt;hr /&gt;
+&lt;p&gt;註：&lt;/p&gt;
+&lt;section class="footnotes"&gt;
+&lt;ol&gt;
+&lt;li id="fn-1"&gt;&lt;p&gt;在新注音以前，俗稱「ㄅ半」的&lt;em&gt;不新&lt;/em&gt;注音輸入法還有個標著「全／半」字灰底色方塊會顯示目前是全形還半形。&lt;a href="#fnref-1" class="footnote"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;
+&lt;li id="fn-2"&gt;&lt;p&gt;什麼是全形和半形？請見&lt;a href='https://zh.wikipedia.org/wiki/%E5%85%A8%E5%BD%A2%E5%92%8C%E5%8D%8A%E5%BD%A2' target='_blank'&gt;全形和半形 - 維基百科&lt;/a&gt;。順帶一提，全形和半形在日文、韓文、簡體中文稱為「全角和半角」。&lt;a href="#fnref-2" class="footnote"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/section&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://blog.linyuchin.com/help-ever-hurt-never/</id>
+    <title>同胞愛團結，團結真有力</title>
+    <link href="https://blog.linyuchin.com/help-ever-hurt-never/" rel="alternate" type="text/html"/>
+    <published>2026-11-29T07:10:00+00:00</published>
+    <updated>2026-11-29T07:22:08.935043+00:00</updated>
+    <content type="html" xml:base="https://blog.linyuchin.com/help-ever-hurt-never/">&lt;p&gt;在這個國家，我們能允許許多人跟自己意見不同、投跟自己不同的票，這是很值得驕傲的事。尤其這種事情在世界上的許多地方都還不是預設值，但是在我出生的時候就已經是我國的預設值了。&lt;/p&gt;
+&lt;p&gt;所以碰到有人立場跟我不一樣，我也提醒自己要對此心懷感恩，保持言行舉止的禮貌。這種機會在八十億人的地球上不是人人都有。&lt;/p&gt;
+&lt;p&gt;同時在地球上的許多不同地方，我們的國民給人的印象一直都很不錯。這件事也要時常提醒自己，不論如何都要一直保持下去。&lt;/p&gt;
+&lt;p&gt;我覺得這很重要。&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://blog.linyuchin.com/things-to-blog/</id>
+    <title>Cupola</title>
+    <link href="https://blog.linyuchin.com/things-to-blog/" rel="alternate" type="text/html"/>
+    <published>2026-11-26T14:53:00+00:00</published>
+    <updated>2026-12-28T10:41:41.146276+00:00</updated>
+    <summary>Things I write about and times when I imagine viewing from the window of the Cupola on ISS.</summary>
+    <content type="html" xml:base="https://blog.linyuchin.com/things-to-blog/">&lt;blockquote&gt;
+&lt;p&gt;本文投稿「&lt;a href='https://blogblog.club/party/' target='_blank'&gt;BlogBlog 同樂會 - 2026 年 11 月&lt;/a&gt;」。主題是「&lt;a href='https://blog.giveanornot.com/blogblogparty-blog-posts' target='_blank'&gt;部落格文章（與他們的產地）&lt;/a&gt;」，由 &lt;a href='https://blog.giveanornot.com/' target='_blank'&gt;資工小廢物的 JN&lt;/a&gt; 主持。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;比起 blog 為了什麼而寫，我更好奇人們對文章的想法和靈感從何而來，但我自己好像也回答不上來，只能零零散散舉些例子。&lt;/p&gt;
+&lt;h2 id=什麼時候浮現&gt;什麼時候浮現&lt;/h2&gt;&lt;p&gt;這些是我在各種時刻會冒出內在對話的範例，大概也就是我會想要寫點東西下來，然後修修改改嘗試理出一些頭緒的時刻：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;為什麼有人覺得不可以跟公車司機說謝謝？對這種人來說表達善意也是需要計較的嗎？&lt;/li&gt;
+&lt;li&gt;我們一般認為新的東西會比較好，算不算一種月暈效應？畢竟也常有舊東西反而比較好的例子。&lt;/li&gt;
+&lt;li&gt;讓壞人死掉的好人算不算一種壞人？對支持死刑的人來說，怎麼看待窮凶極惡之人的生命權呢？說別人「自以為聖母」的人都在想些什麼？他們覺得主張死刑廢除的人要被供奉在媽祖廟嗎？&lt;/li&gt;
+&lt;li&gt;小的時候某次要替班導師轉交文件，來到陌生班級的教室。見到對方老師後，我用「請問⋯」開頭，那位陌生老師一聽就劈頭對我吼道：「&lt;strong&gt;你以為&lt;/strong&gt;在跟誰講話！&lt;strong&gt;哪&lt;/strong&gt;個老師教出來的學生&lt;strong&gt;這&lt;/strong&gt;麼沒禮貌！&lt;strong&gt;不&lt;/strong&gt;會先叫老師嗎？」（我本來想講的是「請問是ㄉ老師嗎？這是ㄍ老師要給你的。」）&lt;/li&gt;
+&lt;li&gt;成語跟迷因有很多共同的特徵，如果成語也是一種迷因，或者迷因也是一種成語，數百年後人們也會把現在的迷因圖片、影片、音效拿來當考試時候要背誦用法、學習典故和練習造句的東西嗎？古人想過自己的軼聞和閒聊的幹話今天被怎樣使用嗎？&lt;/li&gt;
+&lt;li&gt;年長者在使用網路服務的時候常無法理解幹嘛一直打信箱註冊、輸入電話號碼、設定密碼。是否很多東西根本沒必要做登入功能？如果非得註冊帳號，用這些敏感個資真的有必要嗎？&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=寫的本身&gt;寫的本身&lt;/h2&gt;&lt;p&gt;自從讀了 Samantha Harvey 的《軌道》，我就很常想像太空人從國際太空站的窗戶&lt;sup class="footnote-ref" id="fnref-1"&gt;&lt;a href="#fn-1"&gt;1&lt;/a&gt;&lt;/sup&gt;往地球看去的景像。從那樣的距離看家鄉的地球會是什麼感覺？&lt;/p&gt;
+&lt;p&gt;生活中一直在經驗著各種有好有壞的事，但自己的感受或思考如果沒留下痕跡，那好像滿浪費的。時常去感受自己對哪些事有感覺、對哪些沒有，對我而言也是一種珍惜生命的方式。&lt;/p&gt;
+&lt;p&gt;寫就是想，想就是寫。就像在用筆在紙上散步、用手指在鍵盤上跳舞、用無聲的語言跟自己聊天。像我這種沒什麼寫作天份的人，在公開場合自顧自散步或跟人聊天，確實也不會特別思考為什麼要這樣做。這些事情的本身就很能讓人樂在其中，大概人類生來就是會這麼做吧。就像去閱讀厲害的人所寫的東西一樣，透過文字這種多少帶有噪點和時差、難免失真的質感了解他人，想像著有個活生生的人類在一字一句的道著自己在乎的事，這樣只屬於文字閱讀會有的體驗，本身就容易讓人沉迷其中。&lt;/p&gt;
+&lt;p&gt;所以寫 blog 可以幹嘛？好像真的也不能幹嘛。有時候看著螢幕，一邊鍵盤上敲敲打打修改文字，我也會一邊想像著有人正在從幾百公里外的太空站看著地球的感覺。&lt;/p&gt;
+&lt;p&gt;寫這些確實是不能幹嘛，但本來就沒有要幹嘛，就這樣去寫好像也不錯。&lt;/p&gt;
+&lt;hr /&gt;
+&lt;p&gt;註：&lt;/p&gt;
+&lt;section class="footnotes"&gt;
+&lt;ol&gt;
+&lt;li id="fn-1"&gt;&lt;p&gt;依維基百科的資料，在國際太空站（ISS）上，往外觀測的多功能艙叫做 &lt;a href='https://en.wikipedia.org/wiki/Cupola_(ISS_module)' target='_blank'&gt;Cupola&lt;/a&gt;，來自義大利文，由歐洲太空總署建造。搜尋「ISS Cupola」可以看到從這個艙體往地球拍攝的影像。&lt;a href="#fnref-1" class="footnote"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/section&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://blog.linyuchin.com/kirikane/</id>
+    <title>莫名其喵</title>
+    <link href="https://blog.linyuchin.com/kirikane/" rel="alternate" type="text/html"/>
+    <published>2026-11-13T23:16:00+00:00</published>
+    <updated>2026-12-28T10:42:02.862973+00:00</updated>
+    <content type="html" xml:base="https://blog.linyuchin.com/kirikane/">&lt;p&gt;昨天去&lt;a href='https://www.openstreetmap.org/node/13041333279#map=19/25.056190/121.513166' target='_blank'&gt;現流冊店&lt;/a&gt;取貨了預購的新書《截金》，店內是堆成山一樣的書籍包裝勞作現場，一座一座的小山。&lt;/p&gt;
+&lt;p&gt;如果哪天出現一個叫「&lt;a href='https://noa.bearblog.dev/6077/' target='_blank'&gt;黃麗群讀者&lt;/a&gt;俱樂部」的 &lt;a href='https://en.wikipedia.org/wiki/Webring' target='_blank'&gt;Webring&lt;/a&gt;，大概不會很奇怪。&lt;/p&gt;
+&lt;img src="https://bear-images.sfo2.cdn.digitaloceanspaces.com/linyuchin/kirikane.webp" alt="截金書籍封面" title="質感好好"&gt;
+&lt;p&gt;書腰上完整的字是「不消化，委頓終日。」&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://blog.linyuchin.com/eye-test/</id>
+    <title>視力測驗的故事</title>
+    <link href="https://blog.linyuchin.com/eye-test/" rel="alternate" type="text/html"/>
+    <published>2026-10-15T11:12:00+00:00</published>
+    <updated>2026-12-28T10:42:24.264588+00:00</updated>
+    <content type="html" xml:base="https://blog.linyuchin.com/eye-test/">&lt;p&gt;突然想起一個故事。&lt;/p&gt;
+&lt;p&gt;國小高年級到國中左右應該是最多身旁同學一個個戴上眼鏡的時候。而我一直有一個關於在學校量身高體重時做視力測驗的記憶：&lt;/p&gt;
+&lt;p&gt;場景是在每學年全班一起去量一次身高體重的保健室。有戴眼鏡矯正視力的人，在用測視力的上下左右搖桿機器時需要測兩次，一次裸視、一次戴眼鏡。&lt;/p&gt;
+&lt;p&gt;更早以前是沒有機器的，保健室阿姨或眼科醫師會給人一支黑色的「湯匙」遮一邊眼睛，要坐在固定距離以外回答海報上的符號上下左右。不過機器測量確切是在什麼時候開始引進的也不重要，對大家來說，重要的是量身高體重是少數大家能一起長時間離開教室的機會。畢竟在教室內是要保持無聊和沉悶的，到走廊上排隊則相反。&lt;/p&gt;
+&lt;p&gt;扯遠了。&lt;/p&gt;
+&lt;p&gt;那時在保健室，跟等著成群結隊回教室的同學們在旁聊天。其中一個同學一邊繼續接著話，一邊坐到機器前面準備開測。在裸視測第一回的時候，他每切換一次符號，就會冒出「白癡喔！太小看不到啦！」或是「等等，讓我觀察觀察～」之類的幹話。數次之後，機器另一邊的保健室阿姨說「好，把眼鏡戴起來。」&lt;/p&gt;
+&lt;p&gt;接著他移開原本靠著機器的臉、戴上眼鏡、靠回機器。&lt;/p&gt;
+&lt;p&gt;他按下按鍵，開始用遊玩 Tetris Battle&lt;sup class="footnote-ref" id="fnref-1"&gt;&lt;a href="#fn-1"&gt;1&lt;/a&gt;&lt;/sup&gt; 按上下左右的速度推著搖桿。安靜下來大約三秒後，突然他大聲喊出：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;「哈哈！我無敵啦！」&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;所以說會發出「請眼看視窗、手握搖桿。」語音提示的視力測驗機器，應該也可以算是一種 arcade 遊戲主機。&lt;/p&gt;
+&lt;hr /&gt;
+&lt;p&gt;註：&lt;/p&gt;
+&lt;section class="footnotes"&gt;
+&lt;ol&gt;
+&lt;li id="fn-1"&gt;&lt;p&gt;&lt;a href='https://zh.wikipedia.org/wiki/Tetris_Battle' target='_blank'&gt;Tetris Battle&lt;/a&gt; 是當時在 Facebook 上可以遊玩的俄羅斯方塊對戰遊戲。在我國小的時代很流行，並且很有可能是讓大家近視的元兇。&lt;del&gt;怎麼又是你啊，祖克柏&lt;/del&gt;&lt;a href="#fnref-1" class="footnote"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/section&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://blog.linyuchin.com/capslock-remap/</id>
+    <title>活用大寫鎖定鍵</title>
+    <link href="https://blog.linyuchin.com/capslock-remap/" rel="alternate" type="text/html"/>
+    <published>2026-10-15T08:48:00+00:00</published>
+    <updated>2026-12-28T10:45:13.510888+00:00</updated>
+    <content type="html" xml:base="https://blog.linyuchin.com/capslock-remap/">&lt;p&gt;活用 &lt;kbd&gt;CapsLock&lt;/kbd&gt; 鍵，把本來的大寫鎖定功能改掉，換成按一下時是 &lt;kbd&gt;Esc&lt;/kbd&gt;，按住時是 &lt;kbd&gt;Ctrl&lt;/kbd&gt;。以下是我設定的方式，都是很簡單就可以做到的。&lt;/p&gt;
+&lt;h2 id=linux&gt;Linux&lt;/h2&gt;&lt;ol&gt;
+&lt;li&gt;&lt;p&gt;安裝 &lt;a href='https://github.com/rvaiya/keyd' target='_blank'&gt;keyd&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;打開 keyd 的 &lt;ruby&gt;config file&lt;rt&gt;設定檔&lt;/rt&gt;&lt;/ruby&gt;，位置在&lt;code&gt;/etc/keyd/default.conf&lt;/code&gt;（沒有的話可以自己新增），並在裡面複製貼上這個：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="k"&gt;[ids]&lt;/span&gt;
+*
+
+&lt;span class="k"&gt;[main]&lt;/span&gt;
+&lt;span class="na"&gt;capslock&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s"&gt;overload(control, esc)&lt;/span&gt;
+&lt;/pre&gt;&lt;/div&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;啟動 keyd：打開終端機，執行以下啟動指令&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;sudo systemctl &lt;span class="nb"&gt;enable&lt;/span&gt; keyd --now
+&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;（&lt;code&gt;enable&lt;/code&gt; 改 &lt;code&gt;disable&lt;/code&gt; 就是關閉，如果某天改變心意想要改回來的話）&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;完成&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;以後如果還有改動設定檔的話，可以執行這個 reload 指令來讓設定檔套用&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;sudo keyd reload
+&lt;/pre&gt;&lt;/div&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=macintosh&gt;Macintosh&lt;/h2&gt;&lt;ol&gt;
+&lt;li&gt;&lt;p&gt;安裝 &lt;a href='https://karabiner-elements.pqrs.org/docs/getting-started/installation/' target='_blank'&gt;Karabiner-Elements&lt;/a&gt; 然後打開來設定&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;點擊 Complex Modifications 這個分頁，然後按 Add your own rule&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;拷貝貼上這個：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+    &lt;span class="nt"&gt;&amp;quot;description&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;caps lock 按一下是 esc，按住是 control&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
+    &lt;span class="nt"&gt;&amp;quot;manipulators&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt;
+        &lt;span class="p"&gt;{&lt;/span&gt;
+            &lt;span class="nt"&gt;&amp;quot;from&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+                &lt;span class="nt"&gt;&amp;quot;key_code&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;caps_lock&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
+                &lt;span class="nt"&gt;&amp;quot;modifiers&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="nt"&gt;&amp;quot;optional&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;any&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt; &lt;span class="p"&gt;}&lt;/span&gt;
+            &lt;span class="p"&gt;},&lt;/span&gt;
+            &lt;span class="nt"&gt;&amp;quot;to&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt;
+                &lt;span class="p"&gt;{&lt;/span&gt;
+                    &lt;span class="nt"&gt;&amp;quot;key_code&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;left_control&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
+                    &lt;span class="nt"&gt;&amp;quot;lazy&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="kc"&gt;true&lt;/span&gt;
+                &lt;span class="p"&gt;}&lt;/span&gt;
+            &lt;span class="p"&gt;],&lt;/span&gt;
+            &lt;span class="nt"&gt;&amp;quot;to_if_alone&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="p"&gt;[{&lt;/span&gt; &lt;span class="nt"&gt;&amp;quot;key_code&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;escape&amp;quot;&lt;/span&gt; &lt;span class="p"&gt;}],&lt;/span&gt;
+            &lt;span class="nt"&gt;&amp;quot;type&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;basic&amp;quot;&lt;/span&gt;
+        &lt;span class="p"&gt;}&lt;/span&gt;
+    &lt;span class="p"&gt;]&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;/pre&gt;&lt;/div&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;點 Save 完成&lt;br /&gt;
+（在這條新增好的 rule 上會有個開關可以點，想關閉的話切到關就可以了）&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;按照內建的方式，點 &lt;kbd&gt;control&lt;/kbd&gt; + &lt;kbd&gt;space&lt;/kbd&gt; 或最左下角的 &lt;kbd&gt;🌐️ fn&lt;/kbd&gt; 也可以切換輸入法。實際上這兩種方式也比較不容易誤觸。&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=windows&gt;Windows&lt;/h2&gt;&lt;blockquote&gt;
+&lt;p&gt;至於如果你用的系統不是 Linux 的話，我只能說：你難道不知道&lt;a href='https://wiwi.blog/blog/pianist-using-linux/' target='_blank'&gt;連鋼琴師都用 Linux&lt;/a&gt; 嗎？&lt;br /&gt;
+──出自 e89295〈&lt;a href='https://e89295.com/blog/2026-01-24.html#:~:text=%E8%87%B3%E6%96%BC%E5%A6%82%E6%9E%9C' target='_blank'&gt;我覺得 Compose 鍵很好&lt;/a&gt;〉&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;抱歉，我現在沒有 Windows 電腦，不過稍微搜尋一下「capslock key remap on windows」應該也可以找到很多資料，比如這個叫做 &lt;a href='https://learn.microsoft.com/en-us/sysinternals/downloads/ctrl2cap' target='_blank'&gt;Ctrl2Cap&lt;/a&gt; 的東東。&lt;/p&gt;
+&lt;h2 id=補充&gt;補充&lt;/h2&gt;&lt;p&gt;這個設定我已經用大概三、四年，現在也已經習慣了。&lt;/p&gt;
+&lt;p&gt;當時決定這麼改的起因是發現 MacBook 鍵盤上 &lt;kbd&gt;caps lock&lt;/kbd&gt; 功能和普遍 Windows 電腦不同。本來想把 Linux &lt;a href='https://wancat.cc/post/capslock/' target='_blank'&gt;改成跟 Mac 一樣&lt;/a&gt;，但查了一些資料後發現實際上 Linux、Macintosh、Windows 都能 &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;space&lt;/kbd&gt; 切換輸入法。基於希望盡量使用廣泛的、通用的標準來減少麻煩的原則，本來的打算也轉了個髮夾彎。&lt;/p&gt;
+&lt;p&gt;有趣的是在去日本旅遊的時候發現到原來 &lt;a href='https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MXCL3J?wid=1144&amp;hei=1144&amp;fmt=jpeg&amp;qlt=90&amp;.v=UjZHMUMyYjRwVGtaUWVlS1hBazlIakxJNzJtbW9WRzBUckZ4SDR0aldyMFY0ZGtxRm5nMGhUUUYyQ1NONFVVUmpoUUZmSUZodTNKQUtGWkFncDNsdGc' target='_blank'&gt;JIS 排列的 Apple 鍵盤&lt;/a&gt; 和 &lt;a href='https://hhkb.io/layout/' target='_blank'&gt;HHKB 鍵盤&lt;/a&gt; 也都是把 &lt;kbd&gt;Ctrl&lt;/kbd&gt; 放在這個位置。&lt;/p&gt;
+&lt;p&gt;前幾天我的 CachyOS 在全系統更新並重新開機後變成一片黑，進不到登入畫面。又，大概一兩年前聽說 Arch Linux 現在變很容易安裝，於是藉這次全部重新安裝和設定複習，順便記錄下來。還搜尋到好幾個同樣覺得 &lt;kbd&gt;CapsLock&lt;/kbd&gt; 該改掉的人類：&lt;a href='https://tux24.xyz/articles/a-few-advices-for-time-saving/' target='_blank'&gt;tux24&lt;/a&gt;、&lt;a href='https://blog.yorkxin.org/posts/ergonomic-control-key/' target='_blank'&gt;Yorkxin&lt;/a&gt;、&lt;a href='https://blog.giveanornot.com/mechanical-keyboard/' target='_blank'&gt;JN&lt;/a&gt;、&lt;a href='https://wiwi.blog/blog/caps-lock' target='_blank'&gt;Wiwi&lt;/a&gt;、&lt;a href='https://jmln.tw/blog/2020-02-05-caps-lock-as-ctrl.html' target='_blank'&gt;Jimmy Lin&lt;/a&gt;。&lt;/p&gt;
+&lt;p&gt;雖然幾乎是沒有情節連續上的關聯，不過這篇好像姑且可以當成&lt;a href='https://blog.linyuchin.com/capslock/'&gt;大寫鎖定鍵&lt;/a&gt;的某種續集。&lt;/p&gt;
+&lt;h2 id=參考資料&gt;參考資料&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;a href='https://github.com/rvaiya/keyd' target='_blank'&gt;keyd&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href='https://gist.github.com/tanyuan/55bca522bf50363ae4573d4bdcf06e2e' target='_blank'&gt;tanyuan/smart-caps-lock.md - GitHub Gist&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;在 Arch Wiki 的&lt;a href='https://wiki.archlinux.org/title/Input_remap_utilities' target='_blank'&gt;輸入重映射工具&lt;/a&gt;也收錄有許多可以做到同樣效果的程式&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://blog.linyuchin.com/manzoo-font-finder/</id>
+    <title>曼努的字型搜尋引擎</title>
+    <link href="https://blog.linyuchin.com/manzoo-font-finder/" rel="alternate" type="text/html"/>
+    <published>2026-08-11T06:00:00+00:00</published>
+    <updated>2026-12-28T11:02:57.142258+00:00</updated>
+    <content type="html" xml:base="https://blog.linyuchin.com/manzoo-font-finder/">&lt;blockquote&gt;
+&lt;p&gt;大部分我們遇到的問題，都有其他人碰過了。通常搜尋一下就能看到有人分享怎麼解決問題。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;記錄一下最近發現的酷東西：&lt;a href='https://wumanzoo.com/font-finder/' target='_blank'&gt;挑挑字體 - 懶惰的權利&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href='https://wumanzoo.com/' target='_blank'&gt;懶惰的權利&lt;/a&gt;是由「字型推坑專員」的曼努出於興趣而做的網站，不只有很豐富的字型跟設計相關知識文章，也有曼努個人關於生活的 blog。我是在陳建中的&lt;a href='https://kiantiong.com/jihing/nofontprime/#:~:text=%E6%9B%BC%E5%8A%AA' target='_blank'&gt;〈有關「字嶼」—劣跡中國字體公司的捲土重來〉&lt;/a&gt;這篇文章裡發現的。&lt;/p&gt;
+&lt;p&gt;在曾經整天做報告跟投影片的大學時期，我也收集過很多可以免費自由使用的電腦中文字型。那時開始就很喜歡看 &lt;a href='https://blog.justfont.com/' target='_blank'&gt;justfont blog&lt;/a&gt; 的各種關於「字」的知識教學文章&lt;sup class="footnote-ref" id="fnref-1"&gt;&lt;a href="#fn-1"&gt;1&lt;/a&gt;&lt;/sup&gt;，也會固定收聽他們的 Podcast 節目《&lt;a href='https://open.firstory.me/user/akof-by-justfont/episodes' target='_blank'&gt;字型腦補 A Knob of Font&lt;/a&gt;》，從中學習過不少關於字型和排版與一點點設計相關的知識。&lt;/p&gt;
+&lt;p&gt;那時候如果用 Google 搜尋「簡報 中文字體」，查到的往往是些看起來很可疑的網站。先不論上面寫「免費可商用」有多少真的跟 license 的授權一致，每次在報告的時候看到某些同學用投影片模板自帶的簡中字型缺一堆字，都有一種一言難盡的不適感。&lt;/p&gt;
+&lt;p&gt;所以我一直希望世界上有這樣的搜尋引擎，用更清楚、公開透明的方式收集各種中文字型，可以依照字體「明黑圓楷」分類，有說明對繁體中文的支援程度等等，而且最好可以查到的都是真的免費、按照授權的用途標示可以商用或是僅限非商用的。&lt;/p&gt;
+&lt;p&gt;沒想到真的有這樣的東西存在，網路真是太神奇了！&lt;/p&gt;
+&lt;hr /&gt;
+&lt;p&gt;時隔一個月後，我發現到還有 &lt;a href='https://font.emtech.cc/' target='_blank'&gt;font.emtech.cc&lt;/a&gt; 的存在。&lt;/p&gt;
+&lt;p&gt;還有 &lt;a href='https://zi-hi.com/' target='_blank'&gt;字嗨&lt;/a&gt; 的 &lt;a href='https://zi-hi.com/%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%E5%85%8D%E8%B2%BB%E5%AD%97%E5%9E%8B%E5%88%97%E8%A1%A8' target='_blank'&gt;繁體中文免費字型列表&lt;/a&gt; 跟 &lt;a href='https://zi-hi.com/%E6%94%AF%E6%8F%B4%E5%8F%B0%E5%AE%A2%E8%AA%9E%E5%AD%97%E5%9E%8B%E5%88%97%E8%A1%A8' target='_blank'&gt;支援台客語字型列表&lt;/a&gt;&lt;/p&gt;
+&lt;hr /&gt;
+&lt;p&gt;註：&lt;/p&gt;
+&lt;section class="footnotes"&gt;
+&lt;ol&gt;
+&lt;li id="fn-1"&gt;&lt;p&gt;比如這篇〈&lt;a href='https://blog.justfont.com/2019/10/about-optical-size/' target='_blank'&gt;為什麼新細明體不適合簡報&lt;/a&gt; 〉。這篇也是我有印象以來（撇除隨意窩、blogger 等平台之外）最早認真讀過的部落格文章。&lt;a href="#fnref-1" class="footnote"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/section&gt;
+</content>
+  </entry>
+</feed>

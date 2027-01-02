@@ -1,0 +1,11 @@
+{
+  "id": "ae34f5c1dc2f282e6c5ef85e",
+  "title": "Grafana on a new miniPC",
+  "summary": "tl;dr I migrated from a Raspberry Pi 5 to a mini PC powered by an AMD Ryzen 6600H with PCIe 4.0 x4 — running my full monitoring stack: Grafana, Prometheus, Mimir, Promtail, and Loki. After BIOS-level optimizations, the system now consumes just 10–12W at idle. The entire stack runs on Alpine Linux directly on bare metal — no Docker, no virtual machines. The…",
+  "content": "<p><strong>tl;dr</strong></p>\n<ul>\n<li>I migrated from a Raspberry Pi 5 to a mini PC powered by an AMD Ryzen 6600H with PCIe 4.0 x4 — running my full monitoring stack: Grafana, Prometheus, Mimir, Promtail, and Loki.</li>\n<li>After BIOS-level optimizations, the system now consumes just <strong>10–12W</strong> at idle.</li>\n<li>The entire stack runs on <strong>Alpine Linux</strong> directly on bare metal — no Docker, no virtual machines.</li>\n<li>The configuration remained unchanged: no data loss, and no major reconfiguration was needed.</li>\n<li>I refined the way I receive <strong>daily emails</strong> containing dashboard screenshots.</li>\n<li>Logs are now better integrated into Grafana, and the server sends <strong>push notifications</strong> when backups are completed or if any network issues occur.</li>\n<li>I also implemented a <strong>push notification system</strong> to alert me of available package updates.</li>\n</ul>\n<h2>Introduction</h2>\n<p>Taking advantage of a great deal on Amazon, I bought a new mini PC to act as a server for my monitoring and dashboard stack: Grafana, Prometheus, Mimir, Loki, and Promtail.</p>",
+  "image": null,
+  "publishedAt": "2025-06-19T00:00:00Z",
+  "sourceId": "6c554f37530d6ee2",
+  "sourceTitle": "etcetera",
+  "link": "https://giuliomagnifico.blog/post/2025-06-19-minipc-grafana/"
+}

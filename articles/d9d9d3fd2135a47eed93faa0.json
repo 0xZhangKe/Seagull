@@ -1,0 +1,11 @@
+{
+  "id": "d9d9d3fd2135a47eed93faa0",
+  "title": "Per-device traffic monitoring for OpenWrt in Grafana",
+  "summary": "I wanted to monitor the traffic of my home network directly inside my Grafana dashboards, but there was one annoying limitation: the standard OpenWrt Prometheus exporter can expose interfaces, NAT traffic and system metrics, but they don’t give me a simple per-device view, with the actual DHCP names of my devices. In practice, I could see traffic on interfa…",
+  "content": "<a href=\"https://giuliomagnifico.blog/_images/2026/nlbwmon-grafana/dashboard.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">\n  <img src=\"https://giuliomagnifico.blog/_images/2026/nlbwmon-grafana/dashboard.jpg\" alt=\"Dashboard Preview\">\n</a>\nI wanted to monitor the traffic of my home network directly inside my Grafana dashboards, but there was one annoying limitation: the standard OpenWrt Prometheus exporter can expose interfaces, NAT traffic and system metrics, but they don’t give me a simple per-device view, with the actual DHCP names of my devices.\n<p>In practice, I could see traffic on interfaces such as <em>pppoe-wan, br-lan, bond0, VLANs, even IP addresses</em>, but not a clean list like the traffic from: <em>MacBook, Archive server, Grafana server, iPad kiosk, HomePod, etc…</em></p>",
+  "image": "https://giuliomagnifico.blog/_images/2026/nlbwmon-grafana/dashboard.jpg",
+  "publishedAt": "2026-07-07T00:00:00Z",
+  "sourceId": "6c554f37530d6ee2",
+  "sourceTitle": "etcetera",
+  "link": "https://giuliomagnifico.blog/post/2026-07-07-monitor-openwrt-lan-traffic/"
+}

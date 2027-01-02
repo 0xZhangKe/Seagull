@@ -1,0 +1,11 @@
+{
+  "id": "e67a3e2a87a500d36ec5fc9d",
+  "title": "2027 开年就折腾",
+  "summary": "2026年最后2天， est.im 以及 *.est.im 被DNS污染 😭 😭 😭 😭 差点困在 🧱 里了 看了下域名废了，而且 sni socks5 一个都没放过，想了半天，发现可以自签名了 openssl req -x509 -nodes -newkey mldsa65 \\ -keyout \"$tmpkey\" \\ -out \"$tmpcrt\" \\ -days \"$DAYS\" \\ -subj \"/CN=$HOST\" \\ -addext \"subjectAltName=DNS:$HOST,DNS:*.$HOST\" \\ -addext \"basicConstraints=critical,CA:FALSE\" \\ -addext \"keyUsage=critical,digitalSignature\" \\ -a…",
+  "content": "<p>2026年最后2天， <code>est.im</code> 以及 <code>*.est.im</code> 被DNS污染 😭 😭 😭 😭 差点困在 🧱 里了</p>\n<p>看了下域名废了，而且 sni socks5 一个都没放过，想了半天，发现可以自签名了</p>\n<pre><code>openssl req -x509 -nodes -newkey mldsa65 \\\n    -keyout &quot;$tmpkey&quot; \\\n    -out &quot;$tmpcrt&quot; \\\n    -days &quot;$DAYS&quot; \\\n    -subj &quot;/CN=$HOST&quot; \\\n    -addext &quot;subjectAltName=DNS:$HOST,DNS:*.$HOST&quot; \\\n    -addext &quot;basicConstraints=critical,CA:FALSE&quot; \\\n    -addext &quot;keyUsage=critical,digitalSignature&quot; \\\n    -addext &quot;extendedKeyUsage=serverAuth&quot;\n</code></pre>\n<p>需要OpenSSL 3.5+，服务器Ubuntu v22 v24 这种 LTS 居然都不能apt升级。神了奇。</p>\n<p>chrome/edge 实测有效的办法为：</p>\n<p><code>--ignore-certificate-errors-spki-list=&#x27;BASE64&#x27; --host-resolver-rules=&#x27;MAP some-shit-domain IPv4, MAP *.other-shit-domain [IPv6]&#x27;</code></p>\n<p>另外实测 Astra 6.3， Qwen 4都已经上线了安全拦截，一问细节直接拒绝作答。我丢！短暂的窗口又要关上了么。还好买了独立部署的 Deepseek 订阅，得以快速解决问题。以后有背景的团队让AI全自动抓指纹，那以后民间彻底没得玩了。</p>\n<p>2027年动荡的一年啊。</p>",
+  "image": null,
+  "publishedAt": "2027-01-01T03:35:00Z",
+  "sourceId": "a864c53722a17b19",
+  "sourceTitle": "est's blog",
+  "link": "https://blog.est.im/2027/stdout.01"
+}
